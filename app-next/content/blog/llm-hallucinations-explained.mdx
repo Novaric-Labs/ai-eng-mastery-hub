@@ -1,0 +1,95 @@
+---
+title: "LLM Hallucinations Explained: Why AI Makes Things Up (and How to Reduce It)"
+description: "LLMs confidently produce text that is factually wrong — a problem called hallucination. Here's why it happens, when it matters most, and the practical techniques that actually reduce it."
+date: "2026-12-08"
+author: "Novacademy"
+tags: ["LLM", "Hallucinations", "Fundamentals"]
+draft: false
+---
+
+An LLM can cite a research paper that doesn't exist. It can describe a product feature that was never built. It can give you a confident, well-formatted answer that is completely wrong.
+
+This is **hallucination** — and it's not a bug that will be patched away. It's a consequence of how these models work. Understanding why it happens is the first step to building AI features that people can actually trust.
+
+## What "hallucination" means
+
+The word is a bit dramatic, but it has a specific meaning in the context of LLMs: the model generates text that is **fluent and confident but factually incorrect or ungrounded**. The model isn't lying — it has no intent. It's producing the most statistically plausible continuation of the prompt, and sometimes that continuation doesn't match reality.
+
+There are two flavors:
+
+- **Intrinsic hallucination** — the model contradicts information that *was* in its context. You paste in a document and ask a question; the model gives an answer that conflicts with what you just showed it.
+- **Extrinsic hallucination** — the model generates something that can't be verified against any source: invented names, fake citations, non-existent URLs.
+
+The second kind is harder to catch because there's nothing to compare it against.
+
+## Why it happens
+
+LLMs are trained to predict the next token given everything before it. During training, they see enormous volumes of text and learn patterns — which words follow which other words, in what contexts, with what structure.
+
+The model never learned to say "I don't know." It learned to produce plausible text. When a question falls outside what the model has reliable signal on, it doesn't stop — it generates the most plausible-sounding continuation anyway.
+
+A few specific triggers:
+
+- **Low-frequency facts** — if a topic appears rarely in training data, the model's internal representation is weak and errors creep in.
+- **Recency** — knowledge cutoffs are real. Anything that happened after the training cutoff is unknown to the model.
+- **Specificity pressure** — the more specific the question (exact dates, precise numbers, obscure proper nouns), the more likely a gap gets papered over with a confident-sounding guess.
+- **Long context** — models can lose track of earlier content in a long prompt, then confabulate rather than notice the gap.
+
+## When it matters most
+
+Not all hallucinations are equal. A creative writing assistant making up a fictional character's backstory is fine. A legal assistant inventing case citations is not.
+
+The stakes go up when:
+
+- The output is used directly by an end user without human review
+- The domain has clear right/wrong answers (medical, legal, financial, technical)
+- The model is asked to recall specific facts (names, figures, URLs) rather than reason about concepts
+- There's no mechanism for the user to verify the answer
+
+If your use case falls into these categories, treating hallucination as an edge case is a mistake. It needs to be part of your design from day one.
+
+## Practical ways to reduce hallucinations
+
+You can't eliminate hallucinations entirely, but you can reduce them significantly with the right architecture choices.
+
+**1. Ground the model with retrieval (RAG)**
+
+Instead of asking the model to recall facts from training, fetch the relevant documents and put them in the prompt. The model's job becomes reading and summarizing, not remembering. This is the single highest-leverage fix for factual domains. See [What Is RAG](/blog/what-is-rag) for the full picture.
+
+**2. Constrain the output format**
+
+Structured outputs reduce the surface area for hallucination. When the model returns JSON with defined fields instead of free prose, it's harder to slip in invented content. Ask for a specific schema:
+
+```json
+{
+  "answer": "...",
+  "confidence": "high | medium | low",
+  "source_quote": "..."
+}
+```
+
+Requesting a `source_quote` forces the model to anchor its answer to something in the context — which either works or makes the gap visible.
+
+**3. Explicitly permit "I don't know"**
+
+By default, the model tries to answer every question. Give it an escape hatch: "If you cannot find the answer in the provided context, say 'I don't have enough information.' Do not speculate." This sounds obvious but makes a measurable difference.
+
+**4. Use a lower temperature for factual tasks**
+
+Temperature controls how "creative" the sampling is. For factual queries, lower temperatures (0.0–0.3) reduce the chance the model wanders away from the highest-probability (and usually most accurate) path.
+
+**5. Evaluate, don't just eyeball**
+
+Manual review doesn't scale. The only way to know if your changes reduced hallucination rates is to measure them. Build a small eval set of questions where you know the ground truth, run your pipeline against it, and track changes over time. This is the difference between a demo and a product.
+
+> Rule of thumb: **if you're asking the model to recall specific facts, give it those facts.** Make retrieval do the remembering so the model only has to reason.
+
+## What you can't fix
+
+Some hallucinations are irreducible with current techniques. Models are probabilistic — even a well-grounded model can misread a retrieved passage or make a reasoning error. The goal isn't zero hallucinations; it's hallucinations that happen rarely and fail safely.
+
+Build with that in mind: show sources so users can verify, make uncertainty legible, and keep humans in the loop for high-stakes outputs.
+
+---
+
+Hallucination is one of the most searched-for LLM problems for a reason — it's what stands between a cool demo and a product you can ship with confidence. If you want to learn the full stack for building reliable AI features (retrieval, grounding, structured outputs, and the evals that catch regressions), that's exactly what our [AI Engineering course](/pricing) covers.
