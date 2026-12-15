@@ -1,0 +1,85 @@
+---
+title: "How to Evaluate LLM Outputs: A Practical Guide to Evals"
+description: "LLM evals are how you tell a demo from a product. A practical guide to the three types of evals, what to measure, and how to start without overengineering it."
+date: "2026-12-15"
+author: "Novacademy"
+tags: ["Evals", "LLM", "Testing"]
+draft: false
+---
+
+Most LLM features feel impressive in the demo and quietly degrade in production. The root cause is almost always the same: **nobody wrote evals**. Without a way to measure whether outputs are good, you can't tell when a prompt change breaks something, when a new model is actually better, or when your RAG pipeline is silently returning the wrong chunks.
+
+Evals are the difference between a demo and a product you can trust.
+
+## What an eval actually is
+
+An eval is any check that measures the quality of an LLM output. At its simplest, it's just a function that takes an input, the model's output, and (optionally) a reference answer — and returns a score or pass/fail.
+
+That's it. You don't need a fancy framework to get started. A spreadsheet of test cases and a script that runs them is a real eval.
+
+## The three types of evals
+
+Different problems call for different eval strategies.
+
+| Type | How it works | Best for |
+|---|---|---|
+| **Rule-based / exact match** | String matching, regex, schema validation | Structured outputs, format checks, known answers |
+| **Human review** | A person rates the output | Building ground truth, catching subtle failures |
+| **LLM-as-judge** | A second LLM scores the output | Subjective quality, fluency, helpfulness at scale |
+
+You'll usually use all three: rule-based checks catch hard failures fast, human review builds your gold dataset, and LLM-as-judge lets you scale coverage without hiring a labeling team.
+
+## Writing your first eval
+
+Start with the simplest case: a question you know the right answer to.
+
+```python
+# A minimal eval loop — no framework needed
+test_cases = [
+    {"input": "What is the capital of France?", "expected": "Paris"},
+    {"input": "What does RAG stand for?", "expected": "Retrieval-Augmented Generation"},
+]
+
+def run_eval(test_cases, model_fn):
+    results = []
+    for case in test_cases:
+        output = model_fn(case["input"])
+        passed = case["expected"].lower() in output.lower()
+        results.append({"input": case["input"], "passed": passed, "output": output})
+    return results
+```
+
+This is a toy example, but the pattern scales. You swap out the matcher for something smarter (semantic similarity, an LLM judge), grow the test set, and add more dimensions to the score. The structure stays the same.
+
+## What to measure
+
+Different features need different metrics. A few that come up often:
+
+- **Correctness** — does the output contain the right answer? (Use for factual Q&A)
+- **Faithfulness** — does the output stick to the provided context, or does it hallucinate? (Critical for RAG)
+- **Format compliance** — does the output match the expected schema? (Use for structured outputs)
+- **Tone / helpfulness** — is the response appropriate for the audience? (LLM-as-judge territory)
+
+For RAG specifically, also evaluate **retrieval quality** separately from generation quality. A retrieval failure — where the right chunk never makes it into the prompt — will tank your answers even if the model itself is working perfectly. This is one of the main things that [breaks RAG in production](/blog/rag-what-breaks-in-production).
+
+> Rule of thumb: **start with correctness on a small golden dataset**, then add format and faithfulness checks once you have coverage on the happy path.
+
+## The most common mistakes
+
+**Running evals only during development.** Evals are most valuable as a regression test. If you only run them while building the initial feature, you'll miss the moment a prompt tweak or model upgrade quietly breaks it.
+
+**Writing evals that overfit your prompts.** If you tune your prompt to pass your 10 test cases, you haven't evaluated — you've memorized. Build your eval set from real user queries, not from examples you invented while writing the prompt.
+
+**Skipping retrieval evals in RAG pipelines.** End-to-end evals that only score final answers hide retrieval failures. If chunk A was relevant but chunk B got returned instead, the final score might still look acceptable until it doesn't. Measure recall at the retrieval layer independently.
+
+**Waiting until the product is "done."** The earlier you write evals, the more useful they are. Even three well-chosen test cases give you a baseline to compare against. Write them when you write the feature.
+
+## How to get started today
+
+You don't need to pick an eval framework before writing a single test case. Start with a small dataset — ten to twenty questions with known good answers — and a simple pass/fail scorer. Iterate from there.
+
+The goal isn't a perfect eval suite on day one. It's a feedback loop that gets faster every time you change something.
+
+---
+
+Building evals into your LLM workflow is a core skill — one that separates engineers who can ship reliable AI features from those who are stuck in demo mode. If you want to learn the full stack — including how to write evals for RAG, agents, and structured outputs — that's exactly what we cover in our [courses](/pricing). New here? Start with [What Is RAG?](/blog/what-is-rag) for the foundation everything else builds on.
