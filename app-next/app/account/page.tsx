@@ -98,8 +98,7 @@ export default async function AccountPage() {
     <>
       <AccountHeader email={user.email ?? ""} />
       <main className="wrap" style={{ paddingTop: 40, paddingBottom: 72, maxWidth: 720 }}>
-        <p className="eyebrow">YOUR ACCOUNT</p>
-        <h1 style={{ fontSize: "clamp(26px, 4vw, 34px)", fontWeight: 600, letterSpacing: "-.02em", margin: "8px 0 6px" }}>
+        <h1 style={{ fontSize: "clamp(34px, 4.4vw, 46px)", fontWeight: 500, letterSpacing: "-.015em", margin: "8px 0 6px" }}>
           Membership
         </h1>
 
@@ -132,7 +131,7 @@ function MembershipCard({ live, degraded }: { live: Live; degraded: boolean }) {
   if (cancelAtPeriodEnd) {
     pill = { text: dateLabel ? `Cancels on ${dateLabel}` : "Canceling", color: "var(--amber)", border: "rgba(255,159,10,.4)" };
   } else if (active) {
-    pill = { text: "Active", color: "var(--green)", border: "rgba(52,199,89,.4)" };
+    pill = { text: "Active", color: "var(--green)", border: "var(--green)" };
   } else if (pastDue) {
     pill = { text: "Past due", color: "var(--amber)", border: "rgba(255,159,10,.4)" };
   } else {

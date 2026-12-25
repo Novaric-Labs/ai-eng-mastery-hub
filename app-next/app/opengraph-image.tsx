@@ -18,7 +18,7 @@ export default function OgImage() {
           flexDirection: "column",
           justifyContent: "center",
           padding: "80px",
-          background: "#0a0a0b",
+          background: "#101b3b",
           color: "#ffffff",
           fontFamily: "sans-serif",
         }}
@@ -29,16 +29,14 @@ export default function OgImage() {
             alignItems: "center",
             gap: 18,
             fontSize: 30,
-            color: "#9aa0aa",
-            letterSpacing: "0.12em",
-            textTransform: "uppercase",
+            color: "#f2f5fc",
           }}
         >
           {/* Brand mark — the Novacademy star, matching app/icon.svg. */}
           <svg width="44" height="44" viewBox="0 0 24 24">
             <path
               d="M12 4.2C12.6 8.5 14.8 10.7 19.1 11.3C14.8 11.9 12.6 14.1 12 18.4C11.4 14.1 9.2 11.9 4.9 11.3C9.2 10.7 11.4 8.5 12 4.2Z"
-              fill="#5b8cff"
+              fill="#ffd05a"
             />
           </svg>
           <span>Novacademy</span>
@@ -53,10 +51,10 @@ export default function OgImage() {
             letterSpacing: "-0.02em",
           }}
         >
-          Master the skills behind modern AI.
+          Learn AI by making the calls the job asks for.
         </div>
-        <div style={{ fontSize: 34, color: "#c4c8cf", marginTop: 28, maxWidth: 940 }}>
-          RAG, agents, evals, and the judgment to ship. One membership unlocks every course.
+        <div style={{ fontSize: 34, color: "#cdd6ed", marginTop: 28, maxWidth: 940 }}>
+          RAG, agents, evals, and the judgment to ship. One membership covers every course.
         </div>
       </div>
     ),

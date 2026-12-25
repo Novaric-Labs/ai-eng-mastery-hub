@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import SiteHeader from "@/components/SiteHeader";
+import SiteFooter from "@/components/SiteFooter";
 import JsonLd from "@/components/JsonLd";
 import Mdx from "@/components/blog/Mdx";
 import { getAllPosts, getPost, formatDate } from "@/lib/blog";
@@ -54,16 +55,14 @@ export default async function BlogPost({ params }: Props) {
       />
       <SiteHeader />
       <main className="wrap" style={{ paddingTop: 40, paddingBottom: 72, maxWidth: 720 }}>
-        <p className="eyebrow" style={{ marginBottom: 14 }}>
-          <Link href="/blog" style={{ color: "var(--accent)" }}>
-            ← All posts
-          </Link>
+        <p style={{ marginBottom: 14 }}>
+          <Link href="/blog">All guides</Link>
         </p>
-        <h1 style={{ fontSize: 32, fontWeight: 600, letterSpacing: "-.02em", lineHeight: 1.2 }}>
+        <h1 style={{ fontSize: "clamp(32px, 4.4vw, 44px)", fontWeight: 500, letterSpacing: "-.015em", lineHeight: 1.12, textWrap: "balance" }}>
           {post.title}
         </h1>
-        <p style={{ color: "var(--faint)", fontSize: 13.5, margin: "10px 0 4px" }}>
-          By {post.author} ·{" "}
+        <p style={{ color: "var(--dim)", fontSize: 15, margin: "10px 0 4px" }}>
+          By {post.author},{" "}
           <time dateTime={post.date}>{formatDate(post.date)}</time>
         </p>
 
@@ -73,9 +72,10 @@ export default async function BlogPost({ params }: Props) {
 
         <hr style={{ border: 0, borderTop: "1px solid var(--border)", margin: "36px 0 18px" }} />
         <p style={{ color: "var(--dim)", fontSize: 14 }}>
-          Want to go deeper? <Link href="/pricing">Explore Novacademy courses →</Link>
+          Want to go deeper? <Link href="/pricing">See Novacademy membership</Link>
         </p>
       </main>
+      <SiteFooter />
     </>
   );
 }

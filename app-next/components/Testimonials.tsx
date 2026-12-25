@@ -7,9 +7,9 @@ export default function Testimonials() {
   if (TESTIMONIALS.length === 0) return null;
 
   return (
-    <section className="wrap" style={{ paddingTop: 36, paddingBottom: 8, maxWidth: 760 }}>
-      <h2 style={{ fontSize: 22, textAlign: "center", marginBottom: 6 }}>What members say</h2>
-      <p style={{ textAlign: "center", color: "var(--dim)", fontSize: 14, marginBottom: 22 }}>
+    <section className="course">
+      <h2>What members say</h2>
+      <p style={{ color: "var(--dim)", marginBottom: 22 }}>
         Early members on what actually clicked.
       </p>
       <div
@@ -26,7 +26,7 @@ export default function Testimonials() {
             </blockquote>
             <figcaption style={{ marginTop: 12, color: "var(--dim)", fontSize: 12.5 }}>
               <b style={{ color: "var(--dim2)" }}>{t.name}</b>
-              {t.role && <span> · {t.role}</span>}
+              {t.role && <span>, {t.role}</span>}
             </figcaption>
           </figure>
         ))}

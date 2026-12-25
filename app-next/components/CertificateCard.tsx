@@ -56,8 +56,7 @@ export default function CertificateCard({
           <span style={{ fontSize: 16 }}>Novacademy</span>
         </div>
         <p
-          className="eyebrow"
-          style={{ marginTop: 14, display: "inline-flex", alignItems: "center", gap: 6, justifyContent: "center" }}
+          style={{ color: "var(--accent)", fontWeight: 600, marginTop: 14, display: "inline-flex", alignItems: "center", gap: 6, justifyContent: "center" }}
         >
           <Award size={14} strokeWidth={2} /> {tierLabel}
         </p>
