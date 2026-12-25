@@ -10,7 +10,7 @@ const Q = {
   o: [
     "Input token growth as longer conversation histories accumulate and re-send on every turn",
     "A prompt cache hit-rate regression triggered by the new prompt invalidating the cached prefix",
-    "Output tokens per response: detail means longer completions at 3–5× input price",
+    "Output tokens per response: detail means longer completions at 3–6× input price",
     "A quiet provider price increase on the model tier you're running, applied without notice",
   ],
   a: 2,
