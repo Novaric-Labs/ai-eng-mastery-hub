@@ -151,7 +151,7 @@ export default function Sidebar() {
                 <span style={{ overflow: "hidden", textOverflow: "ellipsis" }}>{b.name}</span>
               </span>
               <span className={`bm ${done ? "done" : ""}`} title={done ? "Block mastered" : `${bdone} of ${bmods.length} modules mastered`}>
-                {done ? "MASTERED" : `${bdone}/${bmods.length}`}
+                {done ? "Mastered" : `${bdone}/${bmods.length}`}
               </span>
             </button>
             {!isCollapsed && (

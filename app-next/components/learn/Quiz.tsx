@@ -130,11 +130,11 @@ export default function Quiz() {
             {correct}/{Q.items.length} correct{" "}
             {pass ? (
               <span className="badge pass">
-                {Q.mode === "quiz" ? "LIFTOFF — QUIZ PASSED" : "EXAM PASSED — BLOCK LOCKED IN"}
+                {Q.mode === "quiz" ? "Liftoff, quiz passed" : "Exam passed, block locked in"}
               </span>
             ) : (
               <span className="badge fail">
-                BELOW {Q.mode === "quiz" ? PASS_QUIZ : PASS_EXAM}% — REVIEW &amp; RETRY
+                Below {Q.mode === "quiz" ? PASS_QUIZ : PASS_EXAM}%, review and retry
               </span>
             )}
           </p>
@@ -218,7 +218,7 @@ export default function Quiz() {
               )}
             </div>
             <button className="btn" onClick={() => nextQ()}>
-              {Q.i === Q.items.length - 1 ? "Finish" : "Next →"}
+              {Q.i === Q.items.length - 1 ? "Finish" : "Next"}
             </button>
           </>
         )}

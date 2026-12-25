@@ -17,3 +17,9 @@ export const FOUNDING = {
   /** Machine deadline (matches the Stripe promo code's expires_at). */
   endsAtISO: "2026-07-04",
 } as const;
+
+/**
+ * Whether the site should advertise the offer. Static pages read this when they
+ * are built, so an offer that ends between deploys shows until the next one.
+ */
+export const foundingActive = Date.now() < Date.parse(FOUNDING.endsAtISO);

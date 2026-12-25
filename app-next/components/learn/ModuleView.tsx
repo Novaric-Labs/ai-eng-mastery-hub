@@ -128,7 +128,7 @@ export default function ModuleView({ id }: { id: string }) {
   const header = (
     <>
       <h2>{meta.title}</h2>{" "}
-      {mastered && <span className="badge pass">MASTERED</span>}
+      {mastered && <span className="badge pass">Mastered</span>}
       <p className="tagline">{meta.tag}</p>
     </>
   );

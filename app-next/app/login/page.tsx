@@ -45,22 +45,25 @@ export default function LoginPage() {
   }
 
   return (
-    <div className="hero-bg" style={{ minHeight: "100vh", display: "flex", alignItems: "center", justifyContent: "center", padding: "20px" }}>
+    <div style={{ minHeight: "100vh", display: "flex", alignItems: "center", justifyContent: "center", padding: "20px" }}>
       <div style={{ width: "100%", maxWidth: 380 }}>
-        <div className="brandmark brand" style={{ fontSize: 18, justifyContent: "center", marginBottom: 6 }}>
-          <NovaMark size={22} className="brand-mark" />
+        <div className="brandmark brand" style={{ display: "flex", fontSize: 26, justifyContent: "center", marginBottom: 10 }}>
+          <NovaMark size={26} className="brand-mark" />
           <span className="brand-word">Novacademy</span>
         </div>
-        <p style={{ color: "var(--dim)", fontSize: 13.5, marginBottom: 18, textAlign: "center" }}>
-          Sign in to continue to your AI Engineering course. New here? This also creates your account.
+        <p style={{ color: "var(--dim2)", fontSize: 16, marginBottom: 22, textAlign: "center" }}>
+          Sign in, or enter your email to create an account.
         </p>
         <div className="authcard">
           {msg && (
-            <div style={{ background: "var(--bg3)", border: "1px solid var(--border2)", borderRadius: "var(--r-md)", padding: "10px 12px", marginBottom: 14, fontSize: 13, color: "var(--dim2)" }}>
+            <div role="status" style={{ background: "var(--bg3)", border: "1px solid var(--border2)", borderRadius: "var(--r-md)", padding: "10px 12px", marginBottom: 14, fontSize: 13, color: "var(--dim2)" }}>
               {msg}
             </div>
           )}
+          <label htmlFor="email" style={{ display: "block", fontWeight: 600, fontSize: 15, marginBottom: 6 }}>Email</label>
           <input
+            id="email"
+            autoComplete="email"
             className="input"
             type="email"
             value={email}
@@ -68,14 +71,14 @@ export default function LoginPage() {
             placeholder="you@email.com"
             style={{ marginBottom: 10 }}
           />
-          <label style={{ display: "flex", alignItems: "center", gap: 8, fontSize: 12.5, color: "var(--dim2)", margin: "2px 2px 12px", cursor: "pointer", userSelect: "none" }}>
+          <label style={{ display: "flex", alignItems: "center", gap: 8, fontSize: 15, color: "var(--dim2)", margin: "2px 2px 12px", cursor: "pointer", userSelect: "none" }}>
             <input
               type="checkbox"
               checked={trusted}
               onChange={(e) => setTrusted(e.target.checked)}
               style={{ accentColor: "var(--accent)", width: 15, height: 15, flexShrink: 0 }}
             />
-            Trusted device — keep me signed in
+            Keep me signed in on this device
           </label>
           <button className="btn" style={{ width: "100%", justifyContent: "center", margin: 0 }} disabled={busy} onClick={magic}>
             {busy ? "Sending…" : "Email me a sign-in link"}

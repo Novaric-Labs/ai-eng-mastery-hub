@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { redirect } from "next/navigation";
-import { ArrowRight, Check, Clock, BarChart3, Layers, Lock, Sparkles, Settings } from "lucide-react";
+import { Check, Clock, BarChart3, Layers, Lock, Sparkles, Settings } from "lucide-react";
 import NovaMark from "@/components/NovaMark";
 import SignOutLink from "@/components/SignOutLink";
 import FunnelEvents from "@/components/FunnelEvents";
@@ -38,9 +38,8 @@ export default async function CoursesPage() {
       <SubscriptionSync />
       <CatalogHeader email={user.email ?? ""} member={member} />
       <main className="wrap" style={{ paddingTop: 40, paddingBottom: 72, maxWidth: 880 }}>
-        <p className="eyebrow">YOUR LIBRARY</p>
-        <h1 style={{ fontSize: "clamp(26px, 4vw, 34px)", fontWeight: 600, letterSpacing: "-.02em", margin: "8px 0 6px" }}>
-          Course catalog
+        <h1 style={{ fontSize: "clamp(34px, 4.4vw, 46px)", fontWeight: 500, letterSpacing: "-.015em", margin: "0 0 8px" }}>
+          Courses
         </h1>
         <p style={{ color: "var(--dim2)", fontSize: 16, marginBottom: 24, maxWidth: 560 }}>
           {isMember
@@ -60,8 +59,7 @@ export default async function CoursesPage() {
               gap: 16,
               flexWrap: "wrap",
               border: "1px solid var(--accent)",
-              boxShadow: "0 0 0 1px var(--accent), var(--shadow-2)",
-            }}
+                          }}
           >
             <div style={{ display: "flex", alignItems: "center", gap: 12, minWidth: 0 }}>
               <span style={{ display: "inline-flex", padding: 9, borderRadius: 10, background: "var(--accent-soft)", color: "var(--accent)", flexShrink: 0 }}>
@@ -75,7 +73,7 @@ export default async function CoursesPage() {
               </div>
             </div>
             <Link href="/pricing" className="btn" style={{ margin: 0, flexShrink: 0 }}>
-              See plans <ArrowRight size={16} strokeWidth={1.75} />
+              See plans
             </Link>
           </div>
         )}
@@ -115,16 +113,14 @@ function CourseCard({
         marginBottom: 0,
         padding: 24,
         opacity: live ? 1 : 0.92,
-        borderLeft: `3px solid ${c.accent}`,
-        boxShadow: "var(--shadow-2), var(--hairline)",
       }}
     >
       <div style={{ display: "flex", alignItems: "flex-start", justifyContent: "space-between", gap: 12, marginBottom: 4 }}>
         <div style={{ minWidth: 0 }}>
           <div style={{ display: "flex", alignItems: "center", gap: 10, flexWrap: "wrap" }}>
-            <h2 style={{ fontSize: 19, fontWeight: 600, margin: 0 }}>{c.title}</h2>
+            <h2 style={{ fontSize: 26, margin: 0 }}>{c.title}</h2>
             {live && access && (
-              <span className="pill" style={{ color: "var(--green)", borderColor: "rgba(52,199,89,.4)" }}>
+              <span className="pill" style={{ color: "var(--green)", borderColor: "var(--green)" }}>
                 <Check size={12} strokeWidth={2.5} style={{ marginRight: 3 }} /> Unlocked
               </span>
             )}
@@ -142,18 +138,18 @@ function CourseCard({
               </span>
             )}
           </div>
-          <p style={{ color: "var(--dim2)", fontSize: 14.5, margin: "6px 0 0", lineHeight: 1.45 }}>
+          <p style={{ color: "var(--dim2)", fontSize: 17, margin: "6px 0 0", lineHeight: 1.45 }}>
             {c.subtitle}
           </p>
         </div>
       </div>
 
-      <p style={{ color: "var(--dim)", fontSize: 13.5, lineHeight: 1.5, margin: "12px 0 14px" }}>
+      <p style={{ color: "var(--dim)", fontSize: 15.5, lineHeight: 1.55, margin: "12px 0 14px" }}>
         {c.blurb}
       </p>
 
-      <div style={{ display: "flex", gap: 16, flexWrap: "wrap", margin: "0 0 16px", color: "var(--dim)", fontSize: 12.5 }}>
-        <span style={{ display: "inline-flex", alignItems: "center", gap: 5, color: c.accent }}>
+      <div style={{ display: "flex", gap: 16, flexWrap: "wrap", margin: "0 0 16px", color: "var(--dim)", fontSize: 14.5 }}>
+        <span style={{ display: "inline-flex", alignItems: "center", gap: 5 }}>
           <BarChart3 size={14} strokeWidth={1.75} /> {c.level}
         </span>
         <span style={{ display: "inline-flex", alignItems: "center", gap: 5 }}>
@@ -165,8 +161,8 @@ function CourseCard({
       </div>
 
       <div style={{ marginBottom: 18 }}>
-        <div style={{ fontSize: 11.5, fontWeight: 600, letterSpacing: ".04em", color: "var(--faint)", marginBottom: 8 }}>
-          BEST FOR
+        <div style={{ fontSize: 14, fontWeight: 600, color: "var(--dim)", marginBottom: 8 }}>
+          Best for
         </div>
         <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
           {c.bestFor.map((b) => (
@@ -178,9 +174,8 @@ function CourseCard({
       </div>
 
       {accessible ? (
-        <Link href={`/learn/${c.slug}`} className="btn" style={{ margin: 0, background: c.accent }}>
-          {!live ? "Open owner preview" : access ? "Continue" : "Start free preview"}{" "}
-          <ArrowRight size={16} strokeWidth={1.75} />
+        <Link href={`/learn/${c.slug}`} className="btn" style={{ margin: 0 }}>
+          {!live ? "Open owner preview" : access ? "Continue" : "Start free preview"}
         </Link>
       ) : (
         <button className="btn ghost" disabled style={{ margin: 0, cursor: "not-allowed", opacity: 0.7 }}>

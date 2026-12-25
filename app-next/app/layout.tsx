@@ -1,11 +1,16 @@
 import type { Metadata } from "next";
-import { GeistSans } from "geist/font/sans";
+import { Atkinson_Hyperlegible_Next, Jost } from "next/font/google";
 import { GeistMono } from "geist/font/mono";
 import { Analytics } from "@vercel/analytics/react";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import JsonLd from "@/components/JsonLd";
 import { SITE_URL, organizationSchema, webSiteSchema } from "@/lib/seo";
 import "./globals.css";
+
+// Jost for display: the geometric lettering of printed star wheels. Atkinson
+// Hyperlegible for everything you read at length; it was drawn for legibility.
+const display = Jost({ subsets: ["latin"], variable: "--font-jost", display: "swap" });
+const body = Atkinson_Hyperlegible_Next({ subsets: ["latin"], variable: "--font-body", display: "swap" });
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -52,7 +57,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className={`${GeistSans.variable} ${GeistMono.variable}`}>
+    <html lang="en" className={`${display.variable} ${body.variable} ${GeistMono.variable}`}>
       <body>
         <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
         <JsonLd schema={[organizationSchema(), webSiteSchema()]} />

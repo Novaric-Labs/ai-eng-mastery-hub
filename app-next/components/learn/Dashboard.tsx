@@ -148,7 +148,7 @@ export default function Dashboard() {
           <div className="card" key={b.id}>
             <b>{b.name}</b>
             {rem > 0 && <span className="est-block">{fmtMin(rem)} left</span>}{" "}
-            {blockMastered(course, S, b.id) && <span className="badge pass">BLOCK MASTERED</span>}
+            {blockMastered(course, S, b.id) && <span className="badge pass">Block mastered</span>}
             <div style={{ display: "flex", alignItems: "center", gap: 10, margin: "6px 0 2px" }}>
               <div className="bar" style={{ flex: 1, margin: 0 }}>
                 <i className={bm === mods.length ? "g" : ""} style={{ width: `${pct}%` }} />

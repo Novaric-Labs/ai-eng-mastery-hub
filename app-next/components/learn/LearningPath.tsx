@@ -82,21 +82,21 @@ export default function LearningPath() {
 
       {next.type === "done" ? (
         <div className="card" style={{ borderColor: "var(--green)", padding: "14px 18px", marginBottom: 24 }}>
-          <div style={{ fontSize: 11, textTransform: "uppercase", letterSpacing: ".08em", color: "var(--green)", marginBottom: 6, fontWeight: 600 }}>
+          <div style={{ fontSize: 14, color: "var(--green)", marginBottom: 6, fontWeight: 600 }}>
             Mission complete
           </div>
           <p style={{ marginBottom: 12 }}>All modules and exams finished. Keep the flashcards in rotation to stay in orbit.</p>
-          <button className="btn green" onClick={() => go("cards")}>Review flashcards →</button>
+          <button className="btn green" onClick={() => go("cards")}>Review flashcards</button>
         </div>
       ) : (
         <div className="card" style={{ borderColor: "var(--accent)", padding: "14px 18px", marginBottom: 24 }}>
-          <div style={{ fontSize: 11, textTransform: "uppercase", letterSpacing: ".08em", color: "var(--accent)", marginBottom: 6, fontWeight: 600 }}>
+          <div style={{ fontSize: 14, color: "var(--accent)", marginBottom: 6, fontWeight: 600 }}>
             Next launch
           </div>
           {next.type === "read" && (
             <>
               <p style={{ marginBottom: 12 }}>Read <b>{next.m.title}</b></p>
-              <button className="btn" onClick={() => go("mod", next.m.id)}>Open module →</button>
+              <button className="btn" onClick={() => go("mod", next.m.id)}>Open module</button>
             </>
           )}
           {next.type === "quiz" && (
@@ -105,13 +105,13 @@ export default function LearningPath() {
                 Take the <b>{next.m.title}</b> quiz
                 {modQuizBest(S, next.m.id) ? ` — best so far: ${modQuizBest(S, next.m.id)}%` : ""}
               </p>
-              <button className="btn" onClick={() => startQuiz(next.m.id)}>Start quiz →</button>
+              <button className="btn" onClick={() => startQuiz(next.m.id)}>Start quiz</button>
             </>
           )}
           {next.type === "exam" && (
             <>
               <p style={{ marginBottom: 12 }}>Take the <b>{next.b.name}</b> mastery exam — all modules done</p>
-              <button className="btn" onClick={() => go("exam", next.b.id)}>Start exam →</button>
+              <button className="btn" onClick={() => go("exam", next.b.id)}>Start exam</button>
             </>
           )}
         </div>
@@ -138,9 +138,9 @@ export default function LearningPath() {
               <span style={{ display: "flex", alignItems: "center", gap: 10 }}>
                 <span style={{ fontSize: 12, color: "var(--dim)" }}>{nDone}/{mods.length}</span>
                 {bM ? (
-                  <span className="pb-chip pb-chip-g">MASTERED</span>
+                  <span className="pb-chip pb-chip-g">Mastered</span>
                 ) : isCur ? (
-                  <span className="pb-chip pb-chip-a">IN PROGRESS</span>
+                  <span className="pb-chip pb-chip-a">In progress</span>
                 ) : null}
               </span>
             </div>

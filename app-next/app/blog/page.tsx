@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import SiteHeader from "@/components/SiteHeader";
+import SiteFooter from "@/components/SiteFooter";
 import JsonLd from "@/components/JsonLd";
 import { getAllPosts, formatDate } from "@/lib/blog";
 import { blogSchema, breadcrumbSchema } from "@/lib/seo";
@@ -32,61 +33,32 @@ export default function BlogIndex() {
         ]}
       />
       <SiteHeader />
-      <main className="wrap" style={{ paddingTop: 48, paddingBottom: 72, maxWidth: 760 }}>
-        <p className="eyebrow">Novacademy Blog</p>
-        <h1 style={{ fontSize: 34, fontWeight: 600, letterSpacing: "-.02em", margin: "6px 0 10px" }}>
-          Guides for building with AI
-        </h1>
-        <p style={{ color: "var(--dim)", fontSize: 16, marginBottom: 8, maxWidth: 620 }}>
+      <main className="site" style={{ paddingTop: 64, paddingBottom: 72 }}>
+        <h1>Guides for building with AI</h1>
+        <p className="lede" style={{ marginTop: 16 }}>
           Plain-English explainers and practical walkthroughs on RAG, agents, evals, and the
           engineering judgment to ship real AI features.
         </p>
 
         {posts.length === 0 ? (
-          <p style={{ color: "var(--dim)", marginTop: 28 }}>No posts yet — check back soon.</p>
+          <p className="fine" style={{ marginTop: 28 }}>The first guide is on its way.</p>
         ) : (
-          <div style={{ display: "grid", gap: 14, marginTop: 28 }}>
+          <ul className="posts">
             {posts.map((post) => (
-              <Link
-                key={post.slug}
-                href={`/blog/${post.slug}`}
-                className="card"
-                style={{ display: "block", textDecoration: "none" }}
-              >
-                <time
-                  dateTime={post.date}
-                  style={{ color: "var(--faint)", fontSize: 12.5, fontFamily: "var(--font-mono)" }}
-                >
-                  {formatDate(post.date)}
-                </time>
-                <h2
-                  style={{
-                    fontSize: 19,
-                    fontWeight: 600,
-                    color: "var(--text)",
-                    letterSpacing: "-.01em",
-                    margin: "4px 0 6px",
-                  }}
-                >
-                  {post.title}
-                </h2>
-                <p style={{ color: "var(--dim2)", fontSize: 14.5, lineHeight: 1.55, margin: 0 }}>
-                  {post.description}
-                </p>
-                {post.tags.length > 0 && (
-                  <div style={{ marginTop: 10 }}>
-                    {post.tags.map((tag) => (
-                      <span key={tag} className="pill">
-                        {tag}
-                      </span>
-                    ))}
+              <li key={post.slug}>
+                <Link href={`/blog/${post.slug}`}>
+                  <time dateTime={post.date}>{formatDate(post.date)}</time>
+                  <div>
+                    <h2>{post.title}</h2>
+                    <p>{post.description}</p>
                   </div>
-                )}
-              </Link>
+                </Link>
+              </li>
             ))}
-          </div>
+          </ul>
         )}
       </main>
+      <SiteFooter />
     </>
   );
 }

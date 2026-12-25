@@ -191,7 +191,7 @@ export default function AccountActions({
                     >
                       {p.label}
                       {p.save && (
-                        <span className="pill" style={{ fontSize: 11.5, color: "var(--green)", borderColor: "rgba(52,199,89,.4)" }}>
+                        <span className="pill" style={{ fontSize: 11.5, color: "var(--green)", borderColor: "var(--green)" }}>
                           {p.save}
                         </span>
                       )}

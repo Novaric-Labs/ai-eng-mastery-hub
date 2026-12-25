@@ -2,11 +2,12 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Check } from "lucide-react";
 import SiteHeader from "@/components/SiteHeader";
+import SiteFooter from "@/components/SiteFooter";
 import FoundingBanner from "@/components/FoundingBanner";
 import PlanPicker from "@/components/PlanPicker";
 import JsonLd from "@/components/JsonLd";
 import { paymentsEnabled } from "@/lib/payments";
-import { FOUNDING } from "@/lib/offer";
+import { FOUNDING, foundingActive } from "@/lib/offer";
 import { breadcrumbSchema } from "@/lib/seo";
 
 export const metadata: Metadata = {
@@ -48,52 +49,49 @@ export default function Pricing() {
       />
       <FoundingBanner />
       <SiteHeader />
-      <main className="wrap" style={{ paddingTop: 56, paddingBottom: 64, maxWidth: 720 }}>
-        <p className="eyebrow" style={{ textAlign: "center" }}>MEMBERSHIP</p>
-        <h1 style={{ fontSize: 32, fontWeight: 600, letterSpacing: "-.02em", margin: "10px 0 8px", textAlign: "center" }}>
-          One membership. Every course.
-        </h1>
-        <p style={{ color: "var(--dim2)", marginBottom: 28, textAlign: "center" }}>
-          {paymentsEnabled
-            ? "Unlock the whole platform for $35/month — or pay for longer and save. Cancel anytime."
-            : "One membership will unlock the whole platform. While we finish setting up payments, Novacademy is invite-only — start free and unlock with an access code."}
-        </p>
-
-        <PlanPicker />
-
-        {paymentsEnabled && (
-          <p style={{ color: "var(--accent)", fontSize: 13, marginTop: 14, textAlign: "center", fontWeight: 600 }}>
-            Founding offer: enter code <b>{FOUNDING.code}</b> at checkout for {FOUNDING.percentOff}% off for life.
-            Ends {FOUNDING.endsLabel}.
+      <main className="site pricing">
+        <div>
+          <h1>One membership, every course</h1>
+          <p className="lede">
+            {paymentsEnabled
+              ? "Pay monthly, or pay for longer and bring the rate down. Every plan opens the whole library, and you can cancel anytime."
+              : "One membership will unlock the whole platform. While we finish setting up payments, Novacademy is invite-only. Start free and unlock with an access code."}
           </p>
-        )}
-
-        <div className="card" style={{ marginTop: 26, padding: 24, maxWidth: 460, marginLeft: "auto", marginRight: "auto" }}>
-          <b style={{ fontSize: 15 }}>Every plan includes</b>
-          <ul className="checklist" style={{ marginTop: 12 }}>
+          <ul className="checklist" style={{ marginTop: 26 }}>
             {INCLUDES.map((f) => (
-              <li key={f}><Check size={16} strokeWidth={2} /> {f}</li>
+              <li key={f}><Check size={16} strokeWidth={2} aria-hidden /> {f}</li>
             ))}
           </ul>
         </div>
 
-        <p style={{ color: "var(--dim)", fontSize: 13.5, marginTop: 20, textAlign: "center" }}>
-          Just browsing? <Link href="/login">Sign in</Link> to read the orientation, glossary, and a
-          full sample module free. Have an access code? Enter it on the course page.
-        </p>
-        <p style={{ color: "var(--faint)", fontSize: 12.5, marginTop: 10, textAlign: "center" }}>
-          {paymentsEnabled ? (
-            <>
-              Cancel anytime from your account — access runs to the end of the period you paid for. By
-              subscribing you agree to our <Link href="/terms">Terms</Link>.
-            </>
-          ) : (
-            <>
-              Access is governed by our <Link href="/terms">Terms</Link>.
-            </>
+        <div>
+          <PlanPicker />
+
+          {paymentsEnabled && foundingActive && (
+            <p style={{ marginTop: 18 }}>
+              Founding offer: enter code <b>{FOUNDING.code}</b> at checkout for {FOUNDING.percentOff}% off for life.
+              Ends {FOUNDING.endsLabel}.
+            </p>
           )}
-        </p>
+          <p className="fine" style={{ marginTop: 18 }}>
+            Just browsing? <Link href="/login">Sign in</Link> to read the orientation, glossary, and a
+            full sample module free. Have an access code? Enter it on the course page.
+          </p>
+          <p className="fine" style={{ marginTop: 10 }}>
+            {paymentsEnabled ? (
+              <>
+                Cancel anytime from your account. Access runs to the end of the period you paid for. By
+                subscribing you agree to our <Link href="/terms">Terms</Link>.
+              </>
+            ) : (
+              <>
+                Access is governed by our <Link href="/terms">Terms</Link>.
+              </>
+            )}
+          </p>
+        </div>
       </main>
+      <SiteFooter />
     </>
   );
 }
