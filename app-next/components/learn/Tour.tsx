@@ -218,8 +218,9 @@ export default function Tour() {
   const started = useRef<Set<string>>(new Set());
 
   useEffect(() => {
-    // The dashboard tour waits for the name prompt so the two modals don't collide.
-    if (page === "dash" && !nameHandled) return;
+    // Every tour waits for the name prompt, which can open on any page a new
+    // learner lands on, so the two never stack.
+    if (!nameHandled) return;
 
     const key = page;
     const def = buildTours(learnLabelsFor(courseSlug))[key];
