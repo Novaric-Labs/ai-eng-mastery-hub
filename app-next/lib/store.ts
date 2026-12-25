@@ -32,6 +32,15 @@ function shuffle<T>(a: T[]): T[] {
   return r;
 }
 
+// Explanations refer to options as {{A}}-{{D}}, in the order they are written in
+// content/*.json. Options are shuffled per run, so translate each reference to
+// the letter that option is actually shown under.
+function remapOptionRefs(exp: string, ord: number[]): string {
+  return exp.replace(/\{\{([A-D])\}\}/g, (_, l: string) =>
+    String.fromCharCode(65 + ord.indexOf(l.charCodeAt(0) - 65)),
+  );
+}
+
 // Shuffle question order AND option order so position carries no signal.
 function prepItems(pool: QuizItem[]): QItem[] {
   return shuffle(pool).map((q) => {
@@ -40,7 +49,7 @@ function prepItems(pool: QuizItem[]): QItem[] {
       q: q.q,
       o: ord.map((i) => q.o[i]),
       a: ord.indexOf(q.a),
-      exp: q.exp,
+      exp: remapOptionRefs(q.exp, ord),
       sel: null,
     };
   });

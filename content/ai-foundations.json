@@ -40,14 +40,14 @@
       "mistakes": [
         "Thinking the model \"knows\" things the way a database does, it's predicting likely text, not retrieving stored facts",
         "Trusting an answer because it sounds confident, fluent wording and correctness are unrelated",
-        "Expecting it to remember a past conversation on its own, by default each chat starts fresh",
-        "Assuming it searched the web, unless a product explicitly adds that, it didn't",
+        "Expecting the model to remember a past conversation on its own, only an app's memory feature can carry details between chats",
+        "Assuming it did (or didn't) search the web, many apps now search automatically for some questions; look for source links to see whether this answer used search",
         "Treating it as a calculator for exact math or precise quotes, it predicts plausible text, which isn't the same as being exact"
       ],
       "flags": [
         "\"The AI told me, so it must be right\", confidence isn't evidence; verify anything that matters",
         "\"It made up a fact / a fake quote / a broken link\", that's the prediction engine filling a gap, not a glitch you can fully turn off",
-        "\"It forgot what I said earlier\", you likely hit the limits of its short-term memory, covered in the context lesson",
+        "\"It forgot what I said earlier\", the detail was likely overlooked or dropped as the chat grew, covered in the context lesson",
         "\"It gave me a different answer the second time\", normal, the model makes fresh guesses each time"
       ],
       "ask": [
@@ -63,7 +63,7 @@
       "block": "b1",
       "title": "Tokens & How Models Read Text",
       "tag": "The model doesn't read words, it reads tokens, and that explains a lot",
-      "why": "You're billed in tokens, you run out of room in tokens, and a few of the model's weirdest quirks (bad spelling tricks, shaky math, trouble counting letters) come straight from tokens. You don't need to count them by hand, but once you know what a token is, three confusing things about AI suddenly make sense: why it costs what it costs, why it sometimes forgets, and why it stumbles on tasks that look easy.",
+      "why": "AI use is metered in tokens (pay-per-use tools charge by them, subscriptions count them toward your limits), you run out of room in tokens, and a few of the model's weirdest quirks (bad spelling tricks, shaky math, trouble counting letters) come straight from tokens. You don't need to count them by hand, but once you know what a token is, three confusing things about AI suddenly make sense: why it costs what it costs, why it sometimes forgets, and why it stumbles on tasks that look easy.",
       "mental": "Before the model can predict the next chunk of text, it has to chop your text into pieces. Those pieces are called <b>tokens</b>. A token is usually a short run of characters, often about <b>three-quarters of a word</b>, so common words are one token, and longer or unusual words get split into several. The model never sees letters or whole words the way you do, it sees a stream of tokens. Picture it reading text in <b>puzzle pieces rather than letters</b>: that one image explains the cost, the limits, and the quirks you'll meet for the rest of this course.",
       "concepts": [
         [
@@ -76,7 +76,7 @@
         ],
         [
           "Why splitting helps",
-          "There are too many possible words (and typos, and names) to give each its own slot. Breaking text into a few thousand reusable pieces lets the model handle any text, even words it never saw, by spelling them out of smaller pieces."
+          "There are too many possible words (and typos, and names) to give each its own slot. Breaking text into a large fixed set of reusable pieces (often a hundred thousand or more) lets the model handle any text, even words it never saw, by spelling them out of smaller pieces."
         ],
         [
           "Tokens, not words, are the unit",
@@ -95,7 +95,7 @@
         "Assuming one word equals one token, short common words are one token, but longer or rarer words split into several, so counts don't line up",
         "Forgetting that the text you paste in counts too, a long document you attach can use far more tokens than your actual question",
         "Being surprised the model miscounts letters or botches a word-reversal, it reads tokens, not letters, so character-level tasks are genuinely its weak spot",
-        "Thinking only your input is billed, the answer the model writes (output tokens) costs too, and is often the bigger half",
+        "Thinking only your input is billed, the answer the model writes (output tokens) counts too, and each output token usually costs more than an input token",
         "Expecting other languages to cost the same, text in many non-English languages splits into more tokens, so the same meaning can cost more"
       ],
       "flags": [
@@ -118,7 +118,7 @@
       "title": "The Context Window",
       "tag": "The model's short-term memory, and why it's smaller than you think",
       "why": "This one idea explains the single most common frustration people have with AI: \"why did it forget what I just told it?\" The model can only look at a limited amount of text at once, called the context window. Everything it knows in the moment, your question, the conversation so far, any file you pasted, has to fit inside that window. Understand the window and you'll know why long chats drift, why pasting a giant document can backfire, and how to keep the model on track.",
-      "mental": "The model has no memory of its own between messages. Each time you hit send, it's handed one big block of text, the conversation so far plus your new message, and it reads only that. The size limit on that block is the <b>context window</b>. Think of it as the model's <b>desk, not its filing cabinet</b>: only what's on the desk right now can be used, and the desk has an edge. When the conversation grows past that edge, the oldest things slide off and are simply gone. The model isn't choosing to forget, it literally never sees what fell off the desk.",
+      "mental": "The model has no memory of its own between messages. Each time you hit send, it's handed one big block of text, the conversation so far plus your new message, and it reads only that. The size limit on that block is the <b>context window</b>. Think of it as the model's <b>desk, not its filing cabinet</b>: only what's on the desk right now can be used, and the desk has an edge. When a conversation grows past that edge, the app has to drop the oldest things or squeeze them into a summary. And even before that, a crowded desk makes early details easy to overlook. The model isn't choosing to forget, it's working from what's on the desk and what it can find there.",
       "concepts": [
         [
           "Context window",
@@ -130,7 +130,7 @@
         ],
         [
           "Falling off the edge",
-          "When a conversation gets longer than the window, the earliest messages stop being included. The model can't refer back to them because, from its point of view, they're no longer there."
+          "When a conversation gets longer than the window, the app drops the earliest messages or replaces them with a short summary. The model can't refer back to a dropped detail because, from its point of view, it's no longer there."
         ],
         [
           "Bigger windows, real limits",
@@ -146,16 +146,16 @@
         ]
       ],
       "mistakes": [
-        "Assuming the model remembers everything you've ever said to it, within a chat it only has what still fits the window, and across chats it remembers nothing by default",
+        "Assuming the model remembers everything you've ever said to it, within a chat it only has what still fits the window, and across chats it only gets what an app's memory feature passes along",
         "Pasting in a huge document and expecting laser-accurate recall, the more you cram in, the easier it is for the key detail to get lost",
-        "Blaming the model for 'forgetting' early parts of a very long conversation, those parts likely fell off the edge of the window",
+        "Blaming the model for 'forgetting' early parts of a very long conversation, those parts may have been dropped, summarized, or lost in a crowded window",
         "Thinking a bigger context window is always better, it costs more, runs slower, and can dilute the important bits",
         "Burying the actual question at the top of a wall of text, the model does best when the ask is clear and the context around it is relevant"
       ],
       "flags": [
-        "\"It forgot a detail I gave it ten messages ago\", that detail probably slid off the edge of the window; restate it",
+        "\"It forgot a detail I gave it ten messages ago\", it was probably overlooked in a crowded window, or dropped if the chat is very long; restate it",
         "\"It's ignoring most of the long document I pasted\", important parts may be buried; give it just the relevant section",
-        "\"Long chats get worse over time\", normal drift as early context drops off; starting a fresh chat with a clean summary often fixes it",
+        "\"Long chats get worse over time\", normal drift as the window fills up and early details get overlooked, summarized, or dropped; starting a fresh chat with a clean summary often fixes it",
         "\"It mixed up two different things I asked about\", too much unrelated stuff in the window at once; keep one task per conversation when it matters"
       ],
       "ask": [
@@ -242,11 +242,11 @@
         ],
         [
           "A new chat is a blank slate",
-          "Start a fresh conversation and the transcript is empty, so the model knows nothing about your previous chats. That's not a bug, it's the default, each chat is its own separate transcript."
+          "Start a fresh conversation and the transcript is empty, so the model itself knows nothing about your previous chats. Each chat is its own separate transcript, and anything that carries over was added by the app's memory feature."
         ],
         [
           "\"Memory\" features are an extra layer",
-          "Some products add a real memory feature that saves notes about you and slips them into the transcript automatically. That's a feature built on top of the model, not something the model does on its own, and you can usually see and edit what it stored."
+          "Many products add a memory feature that saves notes about you and slips them into the transcript automatically, and it is often switched on by default. Check Settings, or use a temporary or incognito chat for a blank slate. That's a feature built on top of the model, not something the model does on its own, and you can usually see and edit what it stored."
         ],
         [
           "System message (the hidden brief)",
@@ -255,13 +255,13 @@
       ],
       "mistakes": [
         "Thinking the model is personally remembering you, it's the app re-sending the transcript; the model itself recalls nothing",
-        "Expecting a brand-new chat to know about an earlier one, by default each chat is a separate, blank transcript",
+        "Expecting a brand-new chat to know about an earlier one, each chat is a separate transcript, and only an app's memory feature carries details across",
         "Assuming a \"memory\" feature means the model learned something, it just saved a note and slips it into the transcript; the model still didn't change",
         "Being surprised the model contradicts what it said an hour ago in a long chat, if that part fell out of the window, it's no longer in the transcript it sees",
         "Not realizing a hidden system message is shaping every answer, the tool's built-in instructions are part of the conversation too"
       ],
       "flags": [
-        "\"It doesn't remember my last chat\", expected; each new conversation starts with an empty transcript unless a memory feature is on",
+        "\"It doesn't remember my last chat\", expected if memory is off; each new conversation starts with an empty transcript unless a memory feature adds to it",
         "\"It suddenly forgot what we agreed earlier\", in a long chat that part may have dropped out of the window, so it's no longer in the transcript",
         "\"The memory feature remembered something weird about me\", that's a stored note you can usually view and delete in settings",
         "\"It behaves with a personality I didn't ask for\", that's often the hidden system message the product added; a different tool will have a different one"
@@ -334,7 +334,7 @@
       "title": "Beyond Text",
       "tag": "Images, files, the internet, and tools, the extras bolted onto the text engine",
       "why": "By now you know the core model only predicts text, and only knows what's in its training and your prompt. So how can ChatGPT look at a photo, read your PDF, search the web, or run a calculation? The answer is that modern AI products bundle extra abilities around the text engine. Knowing which abilities are core to the model and which are bolt-on features explains what your particular tool can and can't do, and stops you from assuming every AI can do everything you've seen somewhere.",
-      "mental": "Think of the language model as a powerful <b>engine</b>, and the product you actually use (ChatGPT, Claude, Gemini) as a <b>car built around that engine</b>. The engine does text prediction. Everything else, seeing images, reading files, searching the internet, doing math, running code, is a <b>capability the car adds on</b>. Crucially, when the model needs something outside its own abilities, it doesn't magically gain a new power, it <b>calls a tool</b>: a separate piece of software that does the real work and hands the result back as text the model can use. So \"can this AI do X?\" almost always means \"does this product give the model a tool for X?\" <b>Same engine, different cars, different features.</b>",
+      "mental": "Think of the language model as a powerful <b>engine</b>, and the product you actually use (ChatGPT, Claude, Gemini) as a <b>car built around that engine</b>. The engine does text prediction. Many models can also take in images directly. Everything else, reading files, searching the internet, doing math, running code, is a <b>capability the car adds on</b>. Crucially, when the model needs something outside its own abilities, it doesn't magically gain a new power, it <b>calls a tool</b>: a separate piece of software that does the real work and hands the result back as text the model can use. So \"can this AI do X?\" almost always means \"does this product give the model a tool for X?\" <b>Same engine, different cars, different features.</b>",
       "concepts": [
         [
           "Multimodal (seeing and hearing)",
@@ -342,7 +342,7 @@
         ],
         [
           "Reading files",
-          "When you attach a PDF or document, the product extracts the text and slips it into the prompt for you. The model isn't 'opening' the file, it's reading text the tool pulled out, which is why a scanned image with no real text can stump it."
+          "When you attach a PDF or document, the product converts it into something the model can take in and adds it to the prompt for you. Usually that's the extracted text, and many apps now include a picture of each page too, so scans and photos often work. Blurry, tiny, or handwritten text can still be misread, so check key details."
         ],
         [
           "Web search / browsing",
@@ -363,13 +363,13 @@
       ],
       "mistakes": [
         "Assuming every AI can see images or search the web, those are features of specific products and models, not universal powers",
-        "Thinking the model 'opened' your file, the tool extracted the text first; a scanned or image-only PDF may have no text to read",
+        "Thinking the model 'opened' your file, the app converted it to text, page images, or both first; anything blurry, tiny, or handwritten may be misread",
         "Believing an answer is current just because the tool can search, check whether search actually ran for that answer, or whether it fell back on old training",
         "Expecting the text model to do flawless math on its own, reliable arithmetic comes from a calculator tool, not the prediction engine",
         "Confusing 'the AI generated an image' with the chat model drawing, that's usually a separate image model the product called"
       ],
       "flags": [
-        "\"It couldn't read my PDF\", it may be a scanned image with no extractable text, or the file was too long for the window",
+        "\"It couldn't read my PDF\", the scan may be blurry or handwritten, the app may only read text (not page images), or the file was too long for the window",
         "\"It gave outdated info even though it can browse\", search may not have run that turn; ask it explicitly to search, or check for a source link",
         "\"It got the math wrong\", the plain text model was guessing; use a tool/calculator feature, or have it show and you verify the steps",
         "\"This works in one AI app but not another\", different products bundle different tools; the capability isn't part of every model"
@@ -444,11 +444,11 @@
   "PLAIN": {
     "whatai": "AI tools like ChatGPT are powered by something called a large language model. Underneath, it does one surprisingly simple thing: it predicts the next bit of text, again and again, until it has written a whole answer. It isn't looking things up, it has no real memory of you, and it doesn't \"know\" facts the way a person or a database does, it produces text that sounds right based on patterns it learned. That's why it can be incredibly helpful and also, sometimes, confidently wrong. This lesson is about that one core idea, because everything else in AI makes sense once you've got it.",
     "tokens": "Before an AI model can do anything with your text, it chops it into little pieces called tokens. A token is roughly three-quarters of a word, so common words are one piece and longer or unusual words get split into several. The model never sees letters or whole words the way you do, it sees this stream of tokens. That one fact quietly explains a lot: you're charged by the token (both what you type and what it writes back), length limits are counted in tokens, and the model's odd weak spots, like miscounting the letters in a word, happen because it isn't looking at letters at all. You won't count tokens by hand, but knowing they exist makes AI's cost and quirks stop being mysterious.",
-    "context": "An AI model has no memory of its own. Every time you send a message, it's handed one big block of text, the conversation so far plus your new message, and it can only look at what fits in that block. The size of that block is called the context window, and it's the model's short-term memory, like a desk with a hard edge. Whatever's on the desk, it can use; whatever falls off the edge when the conversation gets too long is simply gone. That's why a model can 'forget' something you said much earlier, why pasting in a giant document can backfire, and why long chats slowly drift. The practical takeaway: you control what goes on the desk, and keeping it focused on what matters is the most useful AI skill there is.",
+    "context": "An AI model has no memory of its own. Every time you send a message, it's handed one big block of text, the conversation so far plus your new message, and it can only look at what fits in that block. The size of that block is called the context window, and it's the model's short-term memory, like a desk with a hard edge. Whatever's on the desk, it can use; when the conversation gets too long, the oldest things get dropped or squeezed into a summary, and even before that a crowded desk makes details easy to overlook. That's why a model can 'forget' something you said much earlier, why pasting in a giant document can backfire, and why long chats slowly drift. The practical takeaway: you control what goes on the desk, and keeping it focused on what matters is the most useful AI skill there is.",
     "prompting": "A prompt is just the text you give an AI to work with, your question or instruction plus any context you include. The model takes it literally and can't read your mind, so the quality of your prompt drives the quality of the answer. The trick isn't secret phrases, it's treating the model like a brilliant new assistant on their first day: tell it clearly what you want done, give it the background it needs, and say what a good answer looks like (a list, a short paragraph, a friendly tone, a certain length). If the first reply is close but not quite right, just tell it what to change, prompting is a back-and-forth, not a one-shot spell. Vague in, vague out; specific in, specific out. This is the single highest-leverage skill in the whole course.",
-    "chat": "Chatting with an AI feels like talking to someone who remembers the conversation, but the model itself remembers nothing between messages, it's what engineers call stateless. The continuity is an illusion created by the chat app: every time you hit send, the app re-sends the entire conversation so far, your messages and the model's replies, all glued together, plus your new message. The model reads that whole transcript, answers, and forgets again. That's why a brand-new chat starts blank (empty transcript), why 'memory' features are a separate add-on that saves notes and slips them into the transcript, and why a hidden 'system message' the product adds at the top can quietly shape every answer. Once you see that the memory lives in the re-sent transcript and not in the model, chat tools stop being mysterious.",
+    "chat": "Chatting with an AI feels like talking to someone who remembers the conversation, but the model itself remembers nothing between messages, it's what engineers call stateless. The continuity is an illusion created by the chat app: every time you hit send, the app re-sends the entire conversation so far, your messages and the model's replies, all glued together, plus your new message. The model reads that whole transcript, answers, and forgets again. That's why a brand-new chat starts with an empty transcript, why 'memory' features (now often on by default) are a separate layer that saves notes and slips them into the transcript, and why a hidden 'system message' the product adds at the top can quietly shape every answer. Once you see that the memory lives in the re-sent transcript and not in the model, chat tools stop being mysterious.",
     "limits": "Models go wrong in two big, predictable ways, and both come from the same fact: the model predicts plausible-sounding text, it doesn't look things up. First, when it doesn't actually know something, it tends to make up a convincing answer rather than admit it, fake statistics, invented quotes, citations to papers that don't exist. That's called hallucination, and there's no setting that fully turns it off. Second, the model was trained once in the past, so its knowledge stops at a certain date, the knowledge cutoff, and it knows nothing newer unless a tool feeds it fresh information. Picture a brilliant expert locked in a room since last year who'd rather smoothly invent an answer than say 'I don't know.' The danger is that it sounds just as confident when it's wrong, so confidence is never your safety check. Be especially careful with specific details and anything recent, and verify anything where being wrong would cost you.",
-    "tools": "The core AI model only predicts text, so how can your app look at a photo, read your PDF, search the web, or do math? Modern AI products bundle extra abilities around the text engine. Think of the model as an engine and the product (ChatGPT, Claude, Gemini) as a car built around it: seeing images, reading files, searching the internet, running calculations, these are features the car adds. When the model needs something outside its own ability, it calls a tool, a separate piece of software that does the real work and hands the result back as text. Reading a file means the tool pulled the text out; searching the web means a tool fetched fresh pages; getting the math right means a calculator did it. So 'can this AI do X?' really means 'does this product give the model a tool for X?' Same engine, different cars, different features, which is why two AI apps can have very different abilities.",
+    "tools": "The core AI model only predicts text, so how can your app look at a photo, read your PDF, search the web, or do math? Modern AI products bundle extra abilities around the text engine. Think of the model as an engine and the product (ChatGPT, Claude, Gemini) as a car built around it: reading files, searching the internet, running calculations, these are features the car adds. (Seeing images is a bit different: many models can take in a picture directly.) When the model needs something outside its own ability, it calls a tool, a separate piece of software that does the real work and hands the result back as text. Reading a file means the app turned it into text, page images, or both; searching the web means a tool fetched fresh pages; getting the math right means a calculator did it. So 'can this AI do X?' really means 'does this product give the model a tool for X?' Same engine, different cars, different features, which is why two AI apps can have very different abilities.",
     "using": "This lesson ties everything together into a single working habit: match the model, and your own effort, to what the task actually needs. Providers offer bigger, smarter, slower, pricier models and smaller, faster, cheaper ones, and the big one isn't always right, save it for genuinely hard work. Cost tracks tokens, so short chats are nearly free and the expense comes from big pasted documents and long answers; you just need the instinct that 'huge input plus long output equals real money.' Before each task, ask two questions: how capable does the model need to be, and how much does being wrong cost me? Move fast and accept good-enough for low-stakes work; use a stronger model, give it real sources, and verify the output for anything high-stakes. Trust it for drafting, brainstorming, and rephrasing; verify it for facts, numbers, recent events, and citations. That's how a professional uses the tool, and if you're ready to go from using these models to building with them, the Engineering Mastery course picks up right here."
   },
   "GLOSSARY": [
@@ -471,7 +471,7 @@
     ["Stateless", "Describes the model keeping no memory between turns: each message is handled on its own, as if it were the first. Any sense of an ongoing conversation comes from outside the model.", "chat"],
     ["Conversation history", "The running transcript of everything said so far, your messages and the model's replies. The chat app stores it and re-sends the whole thing each turn so the model has the full picture.", "chat"],
     ["System message", "A hidden instruction most chat tools add at the very top of the transcript, before your first word, telling the model how to behave. You don't see it, but it shapes the tone and rules of every answer.", "chat"],
-    ["Memory feature", "An optional extra, built on top of the model, that saves notes about you and slips them into the transcript automatically. The model didn't 'learn', the app just stores and re-inserts the notes; you can usually view and edit them.", "chat"],
+    ["Memory feature", "An extra layer, built on top of the model and often switched on by default, that saves notes about you and slips them into the transcript automatically. The model didn't 'learn', the app just stores and re-inserts the notes; you can usually view and edit them.", "chat"],
     ["Hallucination", "When a model states something false as if it were true, a fake quote, an invented statistic, a citation to a paper that doesn't exist. It happens because the model fills gaps with plausible text instead of admitting it doesn't know.", "limits"],
     ["Knowledge cutoff", "The date a model's training data stops. It knows nothing about events, prices, or releases after that point, and often isn't sure exactly when its own cutoff is, so it may answer recent questions from an outdated world.", "limits"],
     ["Grounding", "Giving the model real material to answer from, a pasted document or a tool's search results, instead of asking it from memory. Grounded answers are far less likely to be made up.", "limits"],
@@ -496,7 +496,7 @@
       ]
     },
     "tokens": {
-      "worked": "Take the simple sentence \"I love tokenization!\" To you, that's three words. To the model, it might be six or seven tokens: <b>\"I\"</b>, <b>\" love\"</b> (the space rides along), <b>\" token\"</b>, <b>\"ization\"</b>, and <b>\"!\"</b>. Notice three things. First, the common word \"love\" is a single token, but the longer, less common word \"tokenization\" got split into pieces. Second, spaces and punctuation are tokens too. Third, and this is the punchline, the model never saw the letters t-o-k-e-n; it saw the chunks \" token\" and \"ization\". So if you ask it, \"how many letter z's are in that sentence?\", it has to reason about something it can't actually see, and it often gets it wrong. <b>The same blindness that makes it stumble on counting letters is exactly why it can read almost any text, in any language, including words it was never trained on:</b> it just spells the unfamiliar word out of smaller, familiar tokens.",
+      "worked": "Take the simple sentence \"I love tokenization!\" To you, that's three words. To the model, it might be five tokens (the exact split varies by model): <b>\"I\"</b>, <b>\" love\"</b> (the space rides along), <b>\" token\"</b>, <b>\"ization\"</b>, and <b>\"!\"</b>. Notice three things. First, the common word \"love\" is a single token, but the longer, less common word \"tokenization\" got split into pieces. Second, spaces and punctuation are tokens too. Third, and this is the punchline, the model never saw the letters t-o-k-e-n; it saw the chunks \" token\" and \"ization\". So if you ask it, \"how many letter z's are in that sentence?\", it has to reason about something it can't actually see, and it often gets it wrong. <b>The same blindness that makes it stumble on counting letters is exactly why it can read almost any text, in any language, including words it was never trained on:</b> it just spells the unfamiliar word out of smaller, familiar tokens.",
       "good": [
         "You think in rough tokens, not exact words, when you estimate length or cost (a chunky paragraph is a few hundred tokens, not a precise figure)",
         "You remember that pasted text counts as input tokens, so you trim documents down to the part that matters",
@@ -512,7 +512,7 @@
       ]
     },
     "context": {
-      "worked": "Imagine a long chat with an assistant. Near the start, you mention, \"My dog's name is Pixel.\" You then talk for forty more messages about a totally different project. Finally you ask, \"What's my dog's name?\" and the model says it doesn't know, or worse, confidently guesses \"Max.\" It didn't betray you. As the conversation grew, it eventually got longer than the context window, and the earliest messages, including the one about Pixel, slid off the edge. From the model's point of view in that final turn, you simply never mentioned a dog. <b>The model isn't remembering and then forgetting; each turn it only ever sees what currently fits in the window.</b> Now flip it around: if instead you'd said, \"Earlier I told you my dog's name, remind me to use it, his name is Pixel,\" right before asking, the detail would be back on the desk and the model would nail it. Same model, same question, completely different result, because of what was in the window at the moment you asked.",
+      "worked": "Imagine a long chat with an assistant. Near the start, you mention, \"My dog's name is Pixel.\" You then talk for hundreds of messages about a totally different project, pasting in long documents along the way. Finally you ask, \"What's my dog's name?\" and the model says it doesn't know, or worse, confidently guesses \"Max.\" It didn't betray you. As the conversation grew, it eventually got longer than the context window, so the earliest messages, including the one about Pixel, were dropped to make room. From the model's point of view in that final turn, you simply never mentioned a dog. (Some apps summarize old messages instead, and a detail as small as a dog's name can vanish from the summary. In shorter chats the detail may still be there and just get overlooked.) <b>The model isn't remembering and then forgetting; each turn it only ever sees what currently fits in the window.</b> Now flip it around: if instead you'd said, \"Earlier I told you my dog's name, remind me to use it, his name is Pixel,\" right before asking, the detail would be back on the desk and the model would nail it. Same model, same question, completely different result, because of what was in the window at the moment you asked.",
       "good": [
         "You restate key details when a conversation has gotten long, rather than assuming the model still has them",
         "You paste in only the relevant part of a document, not the whole thing, so the important bit isn't buried",
@@ -520,7 +520,7 @@
         "You keep one task per conversation when accuracy matters, so unrelated context doesn't confuse things",
         "You put your actual question where it's easy to find, not buried under a wall of pasted text"
       ],
-      "build": "Run a two-part experiment in any chat AI. Part one: in a brand-new chat, tell it a specific made-up fact about yourself in the first message (\"My favorite number is 17\"), then paste in something long and unrelated, a few pages of any article, and have a short back-and-forth about it. Now ask, \"What's my favorite number?\" See whether it still has it. Part two: do it again, but this time restate the fact right before you ask. Watching the model lose a detail and then reliably keep it, just by changing what's in the window, turns 'the context window' from an abstract phrase into something you can feel.",
+      "build": "Run a two-part experiment in any chat AI. Part one: in a brand-new chat, tell it a specific made-up fact about yourself in the first message (\"My favorite number is 17\"), then paste in something long and unrelated, a few pages of any article, and have a short back-and-forth about it. Now ask, \"What's my favorite number?\" See whether it still has it. With today's large windows it often will, so if it does, keep adding long, unrelated text and ask again. Part two: do it again, but this time restate the fact right before you ask. Comparing how reliably the model finds a detail that is far back with one that is right in front of it, just by changing what's in the window, turns 'the context window' from an abstract phrase into something you can feel.",
       "res": [
         ["Tiktokenizer (to see how much fills a window)", "https://tiktokenizer.vercel.app/", "Use when you're curious how many tokens a document is, paste it in and compare against a model's advertised window size."],
         ["Your AI tool's own docs on context length", "#", "Use when it matters: each product lists its context-window size. Knowing roughly how big yours is tells you how long a chat or document it can really handle."],
@@ -551,9 +551,9 @@
         "When you turn on a memory feature, you check what it actually stored about you",
         "You're not thrown when a hidden system message gives the tool a certain personality or rules"
       ],
-      "build": "Do a quick two-part test in any chat AI. Part one: tell it a fact in a fresh chat ('I'm planning a trip to Lisbon'), then ask a couple of follow-ups, and watch it carry the detail, that's the transcript at work. Part two: open a brand-new, separate chat and immediately ask, 'Where am I planning to travel?' It won't know, because the new transcript is empty. Seeing it 'remember' in one window and draw a total blank in another, with no setting changed, makes statelessness click: the continuity lived in the conversation, not in the model.",
+      "build": "Do a quick two-part test in any chat AI. First turn its memory feature off in Settings, since many apps have it on by default. Part one: tell it a fact in a fresh chat ('I'm planning a trip to Lisbon'), then ask a couple of follow-ups, and watch it carry the detail, that's the transcript at work. Part two: open a brand-new, separate chat and immediately ask, 'Where am I planning to travel?' It won't know, because the new transcript is empty. Seeing it 'remember' in one window and draw a total blank in another, with no setting changed, makes statelessness click: the continuity lived in the conversation, not in the model.",
       "res": [
-        ["OpenAI Help Center, \"Memory and new controls in ChatGPT\"", "https://help.openai.com/en/articles/8590148-memory-faq", "Read after the lesson to see how one product's optional memory feature works, and how to view or clear what it stored. A concrete example of the 'extra layer' idea."],
+        ["OpenAI Help Center, \"Memory and new controls in ChatGPT\"", "https://help.openai.com/en/articles/8590148-memory-faq", "Read after the lesson to see how one product's memory feature works, and how to view or clear what it stored. A concrete example of the 'extra layer' idea."],
         ["Anthropic, \"System prompts\" explainer", "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/system-prompts", "Skim to see the hidden 'system message' that sits atop the transcript and shapes how an assistant behaves every turn."]
       ]
     },
@@ -632,7 +632,7 @@
       ],
       "scale": [
         "Rough rule of thumb for everyday estimating: about seven hundred fifty words is around a thousand tokens, so a few pages of text is several thousand tokens",
-        "Both halves count toward cost: the text you send (input) and the text the model writes back (output), and the answer is often the bigger, pricier half",
+        "Both halves count toward cost: the text you send (input) and the text the model writes back (output), and output tokens usually cost more each",
         "If a long answer feels slow, it's the model emitting tokens one at a time, asking for a shorter or more focused answer genuinely speeds things up and lowers cost"
       ],
       "sec": [
@@ -640,10 +640,10 @@
         "For any letter-perfect task (a license key, an exact code, a precise count of characters), don't trust the model's token's-eye view, double-check with a tool that actually sees the characters",
         "If a vendor charges by tokens, a surprise bill usually traces back to large pasted inputs or very long outputs, watch both"
       ],
-      "interview": "Here's the friend-explanation. Before an AI model reads your text, it chops it into little chunks called tokens, roughly three-quarters of a word each, so common words are one chunk and rare ones get split up. The model only ever sees those chunks, never the individual letters. That single fact explains three things at once: you're billed by the token for both what you type and what it writes, length limits are counted in tokens, and the model fumbles letter-level tasks like counting characters because it genuinely isn't looking at letters."
+      "interview": "Here's the friend-explanation. Before an AI model reads your text, it chops it into little chunks called tokens, roughly three-quarters of a word each, so common words are one chunk and rare ones get split up. The model only ever sees those chunks, never the individual letters. That single fact explains three things at once: usage is counted by the token for both what you type and what it writes, length limits are counted in tokens, and the model fumbles letter-level tasks like counting characters because it genuinely isn't looking at letters."
     },
     "context": {
-      "mech": "Here's what's really happening when you 'have a conversation' with an AI, and it surprises almost everyone. The model has no memory between turns. Each time you press send, the app quietly glues together the entire conversation so far, every earlier message from both of you, plus any files you attached and your new question, into one long block of text, and hands that whole block to the model fresh. The model reads it, predicts an answer, and then forgets it ever happened. The illusion of an ongoing chat is really the app re-sending the whole history every single time.<br><br>That block has a maximum size, the <b>context window</b>, measured in tokens. As long as the conversation fits, everything works and the model appears to 'remember.' But when the history grows past the window, something has to give: the app drops the oldest messages so the rest still fits. <b>Those dropped messages are simply not in the block the model receives, so it cannot use them, it's not forgetting, it never saw them this turn.</b> Two practical consequences follow. First, bigger windows help but never make the limit vanish, and a fuller window is slower and costs more. Second, more text is not automatically better: when the window is crammed with marginally-relevant stuff, the one detail that matters is easy to miss, which is why a focused context usually beats a giant one.",
+      "mech": "Here's what's really happening when you 'have a conversation' with an AI, and it surprises almost everyone. The model has no memory between turns. Each time you press send, the app quietly glues together the entire conversation so far, every earlier message from both of you, plus any files you attached and your new question, into one long block of text, and hands that whole block to the model fresh. The model reads it, predicts an answer, and then forgets it ever happened. The illusion of an ongoing chat is really the app re-sending the whole history every single time.<br><br>That block has a maximum size, the <b>context window</b>, measured in tokens. As long as the conversation fits, everything works and the model appears to 'remember.' But when the history grows past the window, something has to give: the app drops the oldest messages, or swaps them for a short summary, so the rest still fits. <b>Anything dropped is simply not in the block the model receives, so it cannot use it, it's not forgetting, it never saw it this turn.</b> Two practical consequences follow. First, bigger windows help but never make the limit vanish, and a fuller window is slower and costs more. Second, more text is not automatically better: when the window is crammed with marginally-relevant stuff, the one detail that matters is easy to miss, which is why a focused context usually beats a giant one.",
       "trade": [
         ["Long chat vs fresh chat", "Continuity vs a clean slate", "Long chats drift as early context drops off; starting fresh with a short summary often restores accuracy"],
         ["Paste everything vs paste the relevant part", "Convenience vs precision", "A giant paste can bury the key detail and dilute the answer; a focused excerpt usually performs better"],
@@ -659,7 +659,7 @@
         "Don't leave sensitive details sitting in a long shared conversation longer than needed; what's in the window is what gets sent each turn",
         "When precision matters, confirm the specific fact you care about is actually still in the conversation (not fallen off the edge) before you rely on the model's answer"
       ],
-      "interview": "The friend-version goes like this. An AI model has no memory of its own, so every time you send a message, the app hands it the whole conversation so far plus your new message as one big block of text, and the model only sees what's in that block. The block has a size limit called the context window; when the chat grows past it, the oldest messages drop off and the model genuinely can't see them anymore. That's why it 'forgets' early details and why cramming in a huge document can backfire, the fix is to keep the window focused on what actually matters."
+      "interview": "The friend-version goes like this. An AI model has no memory of its own, so every time you send a message, the app hands it the whole conversation so far plus your new message as one big block of text, and the model only sees what's in that block. The block has a size limit called the context window; when the chat grows past it, the oldest messages get dropped or summarized and the model can't see the originals anymore. That's why it 'forgets' early details and why cramming in a huge document can backfire, the fix is to keep the window focused on what actually matters."
     },
     "prompting": {
       "mech": "A little more on why phrasing matters so much, and it connects straight back to lesson one. The model predicts the next chunk of text based on <b>everything in the prompt so far</b>. Your prompt isn't a command that flips a switch; it's the starting text that steers every prediction that follows. A vague opening (\"write about dogs\") leaves the most-likely continuation wide open, so the model drifts toward the bland, average, could-be-anything answer, because that's statistically the safe path. A specific opening (\"write a three-sentence, upbeat intro for a dog-walking flyer aimed at busy professionals\") narrows the likely continuations dramatically, so the answer lands much closer to what you pictured.<br><br>This is also why <b>examples are so powerful.</b> When you paste a sample and say \"like this,\" you've put a concrete pattern right into the text the model is continuing, and continuing a pattern is exactly what it's best at. And it's why <b>iterating works:</b> when you reply \"shorter, and warmer,\" that feedback becomes part of the running prompt, so the next prediction is steered by it. You're not arguing with a person, you're adjusting the text that shapes the next guess. Seen this way, good prompting isn't a bag of tricks, it's just giving the prediction engine a clear, well-pointed starting line.",
@@ -681,7 +681,7 @@
       "interview": "Here's the friend-explanation. A prompt is just the text you give the model, and it takes it completely literally, it can't read your mind or see your screen, so the clearer your instructions, the better the answer. Treat it like briefing a sharp new assistant on day one: say what you want done, give the context they'd need, and describe what a good result looks like, a list, a short paragraph, a friendly tone. And if the first reply is close but not quite right, you don't start over, you just tell it what to change. Prompting is a back-and-forth, not a magic phrase."
     },
     "chat": {
-      "mech": "Let's make the illusion fully concrete, because once you see it you can't unsee it. The model is a function that takes a block of text in and gives a block of text out, with <b>nothing remembered in between.</b> A chat app turns that memoryless function into a flowing conversation with one trick: it keeps a transcript. Every turn, it does the same four things, appends your new message to the transcript, glues the whole transcript into one text block (usually with a hidden <b>system message</b> pinned at the very top, setting the assistant's behavior), sends that entire block to the model, and appends the reply back onto the transcript. Repeat. The model never sees a 'conversation', it sees one long document, freshly handed over each turn.<br><br>Three real consequences fall out of this. First, a <b>new chat is a new transcript</b>, empty except for the system message, which is why it knows nothing about your other chats. Second, this is where the <b>context window from lesson three bites:</b> as the transcript grows past the window, the oldest lines get trimmed to fit, so 'it forgot' is really 'that line is no longer in the document it received.' Third, a <b>memory feature</b> is just an extra step that, before sending, looks up saved notes about you and quietly inserts them into the transcript, the model still didn't learn anything, the app just put the note in front of it. The whole magic of chat is bookkeeping around a function with no memory.",
+      "mech": "Let's make the illusion fully concrete, because once you see it you can't unsee it. The model is a function that takes a block of text in and gives a block of text out, with <b>nothing remembered in between.</b> A chat app turns that memoryless function into a flowing conversation with one trick: it keeps a transcript. Every turn, it does the same four things, appends your new message to the transcript, glues the whole transcript into one text block (usually with a hidden <b>system message</b> pinned at the very top, setting the assistant's behavior), sends that entire block to the model, and appends the reply back onto the transcript. Repeat. The model never sees a 'conversation', it sees one long document, freshly handed over each turn.<br><br>Three real consequences fall out of this. First, a <b>new chat is a new transcript</b>, empty except for the system message, which is why the model knows nothing about your other chats unless a memory feature adds it. Second, this is where the <b>context window from lesson three bites:</b> as the transcript grows past the window, the oldest lines get trimmed to fit, so 'it forgot' is really 'that line is no longer in the document it received.' Third, a <b>memory feature</b> is just an extra step that, before sending, looks up saved notes about you and quietly inserts them into the transcript, the model still didn't learn anything, the app just put the note in front of it. The whole magic of chat is bookkeeping around a function with no memory.",
       "trade": [
         ["Stateless model vs felt continuity", "Simplicity vs the illusion", "A memoryless model is simpler and more predictable; the app re-sending the transcript is what creates the feeling of memory"],
         ["No memory feature vs memory on", "Privacy/blank-slate vs convenience", "Off means every chat starts clean (more private, more repetitive); on means it recalls saved notes (handier, but stores things about you)"],
@@ -697,7 +697,7 @@
         "If a memory feature is on, periodically check what it has saved about you, it's inserting those notes into your chats, and you can usually view, edit, or clear them",
         "Be cautious pasting text from untrusted sources into a chat, hidden instructions buried in it become part of the transcript the model reads and may sway its replies"
       ],
-      "interview": "The friend-version: when you chat with an AI, it feels like it's remembering the conversation, but the model itself remembers nothing between messages, it's what's called stateless. The trick is that the chat app re-sends the entire conversation so far, every message from both of you, plus a hidden instruction at the top, as one big block of text every single turn. The model reads that whole transcript, replies, and forgets again. So the 'memory' isn't in the model, it's in the transcript the app keeps re-handing it, which is exactly why a brand-new chat starts blank."
+      "interview": "The friend-version: when you chat with an AI, it feels like it's remembering the conversation, but the model itself remembers nothing between messages, it's what's called stateless. The trick is that the chat app re-sends the entire conversation so far, every message from both of you, plus a hidden instruction at the top, as one big block of text every single turn. The model reads that whole transcript, replies, and forgets again. So the 'memory' isn't in the model, it's in the transcript the app keeps re-handing it, which is exactly why a brand-new chat starts blank unless the app's memory feature adds something."
     },
     "limits": {
       "mech": "Both failures trace back to one line from lesson one: the model outputs the most likely next text, it has no separate store of facts to check against. So picture the model reaching a point where the honest answer is 'I don't actually know.' Nothing in the machinery produces that pause. It still has to emit the most plausible continuation, and a confident, specific-sounding answer is statistically more 'answer-shaped' than a hedge, so out comes a <b>fluent fabrication</b>. That's a hallucination: not a lie, not a bug, just the prediction engine doing its only job where it lacks real material. This is why it's worst on precise, obscure details, there the gap between 'sounds right' and 'is right' is widest, and why <b>grounding</b> (handing it the real source) helps so much: now the likely-next-text is anchored to actual material instead of thin air.<br><br>The <b>knowledge cutoff</b> is the second failure and it's even simpler. Training happened once, ending on some date. Everything after that, last week's news, this year's prices, the newest release, was never in the data, so the patterns simply aren't there. Worse, the model usually can't reliably report its own cutoff or notice that your question is about 'after' it, so it answers from its frozen worldview with the same confidence as everything else. Put the two together and you get the rule that protects you: <b>be most careful exactly when an answer is most specific or most recent, because that's where confident and correct are most likely to come apart.</b>",
@@ -707,7 +707,7 @@
         ["Answer from memory vs from a source", "Convenience vs reliability", "Asking from memory is easy but guess-prone; pasting the real source ('use only this') trades a little effort for far fewer made-up facts"]
       ],
       "scale": [
-        "Stronger, larger models tend to hallucinate less and have more recent cutoffs, but 'less' is not 'never', so the verify-the-important-stuff habit applies to every model",
+        "Stronger models tend to hallucinate less, and newer ones have more recent cutoffs, but 'less' is not 'never', so the verify-the-important-stuff habit applies to every model",
         "Grounding the model in a pasted source or a search result usually costs more tokens (you're sending more text), and it's almost always worth it when accuracy matters",
         "Asking the model to show its reasoning or cite where a claim came from costs a little more output but makes it far easier for you to catch a fabrication"
       ],
@@ -719,7 +719,7 @@
       "interview": "Here's how I'd put it to a friend. AI models fail in two predictable ways, and both come from the fact that they predict likely text instead of looking things up. First, when a model doesn't really know something, it tends to invent a convincing answer rather than admit it, fake quotes, made-up statistics, citations to papers that don't exist, that's called hallucination, and there's no setting that fully turns it off. Second, it was trained once in the past, so its knowledge stops at a cutoff date and it knows nothing newer. Picture a brilliant expert locked in a room since last year who'd rather smoothly make something up than say 'I don't know.' The catch is it sounds just as confident when it's wrong, so always double-check anything specific or recent."
     },
     "tools": {
-      "mech": "Here's the mechanism behind 'AI that can do anything', and it's tidier than it looks. The text model stays exactly what you learned: a next-text predictor that knows only its training and the current prompt. <b>Tools</b> are separate programs the product makes available, a calculator, a web search, a file reader, a code runner, an image generator. The clever part is that the model can be trained to recognize when a task is beyond it and to emit a little request like 'search for X' or 'calculate Y' instead of guessing. The surrounding product spots that request, <b>runs the real tool</b>, and pastes the tool's result back into the prompt as fresh text. Then the model continues, now with a real answer to work from. From your seat it looks like one smart assistant; under the hood it's a text engine orchestrating helpers.<br><br>This reframes the whole question of 'what can this AI do?' It's not about the engine, which is the same text predictor everywhere, it's about <b>which tools the product wired up.</b> Image input ('multimodal') is a genuine model capability some models have and others don't. Reading a PDF is a tool extracting text and feeding it in, which is why a scanned, text-free image of a page can defeat it. Answering about today is a search tool fetching pages, which is why, with no such tool, the model is stuck at its cutoff. Even 'drawing a picture' is usually the product handing your request to a <b>separate image model.</b> Same friendly chat box, very different machinery behind each button, and knowing which is which tells you exactly what to expect.",
+      "mech": "Here's the mechanism behind 'AI that can do anything', and it's tidier than it looks. The text model stays exactly what you learned: a next-text predictor that knows only its training and the current prompt. <b>Tools</b> are separate programs the product makes available, a calculator, a web search, a file reader, a code runner, an image generator. The clever part is that the model can be trained to recognize when a task is beyond it and to emit a little request like 'search for X' or 'calculate Y' instead of guessing. The surrounding product spots that request, <b>runs the real tool</b>, and pastes the tool's result back into the prompt as fresh text. Then the model continues, now with a real answer to work from. From your seat it looks like one smart assistant; under the hood it's a text engine orchestrating helpers.<br><br>This reframes the whole question of 'what can this AI do?' It's not about the engine, which is the same text predictor everywhere, it's about <b>which tools the product wired up.</b> Image input ('multimodal') is a genuine model capability some models have and others don't. Reading a PDF means the app extracts the text and, in many products, adds a picture of each page, so scans often work, though blurry or handwritten pages can still be misread. Answering about today is a search tool fetching pages, which is why, with no such tool, the model is stuck at its cutoff. Even 'drawing a picture' is usually the product handing your request to a <b>separate image model.</b> Same friendly chat box, very different machinery behind each button, and knowing which is which tells you exactly what to expect.",
       "trade": [
         ["Model alone vs model plus tools", "Simplicity vs capability", "The bare model only predicts text; tools add real abilities (math, search, files) but each is a feature the product had to build in"],
         ["Tool-fetched info vs trained-in knowledge", "Current vs frozen", "Search gives fresh answers but only when it actually runs; trained-in knowledge is instant but stuck at the cutoff"],
@@ -735,7 +735,7 @@
         "Don't assume an answer is current just because the product can search; confirm a search actually ran (look for a source or link) before trusting fresh-sounding claims",
         "Files you upload are processed by the product and sent onward as text, so apply the same caution you would to pasting, don't hand over sensitive documents you wouldn't want stored"
       ],
-      "interview": "The friend-version: the core AI model only predicts text, so how can it look at photos, read your PDF, or search the web? Those are extras the product bundles around the engine. Think of the model as an engine and the app as a car built around it, seeing images, reading files, browsing the internet, doing math, are features the car adds. When the model needs something beyond text, it calls a tool, a separate program that does the real work and hands the result back as text. So 'can this AI do X?' really means 'does this product give the model a tool for X?', which is exactly why two different AI apps can have very different abilities."
+      "interview": "The friend-version: the core AI model only predicts text, so how can it look at photos, read your PDF, or search the web? Those are extras the product bundles around the engine. Think of the model as an engine and the app as a car built around it, reading files, browsing the internet, doing math, are features the car adds (many models can take in images directly). When the model needs something beyond text, it calls a tool, a separate program that does the real work and hands the result back as text. So 'can this AI do X?' really means 'does this product give the model a tool for X?', which is exactly why two different AI apps can have very different abilities."
     },
     "using": {
       "mech": "This lesson has no new mechanism, it's the judgment that falls out of all the mechanisms you've already learned, assembled into a five-second habit. Run it before any task. <b>Step one: how capable does the model need to be?</b> You learned models come in sizes, bigger is smarter, slower, pricier; smaller is faster and cheaper. A simple rewrite or brainstorm doesn't need the heavyweight; a subtle analysis might. Right-size it instead of defaulting to the biggest. <b>Step two: roughly how many tokens is this?</b> From the tokens and context lessons you know cost and speed track tokens, and that big pasted inputs and long requested outputs are where the money and the latency live. You don't need exact counts, just the instinct to trim a giant paste and ask for a shorter answer when you can.<br><br><b>Step three: what does being wrong cost me?</b> This is where the limits lesson cashes in. Low-stakes and reversible? Move fast, accept good-enough, skip the heavy verification. High-stakes or hard to undo? Use a stronger model, <b>ground it</b> in real sources, and verify the output yourself, especially specifics and anything recent. And underneath it all sits the one split that prevents most mishaps: <b>trust the model to draft, brainstorm, explain, and rephrase; verify it for facts, numbers, fresh events, and citations.</b> That's the entire course as a reflex. Master it and you're not just using AI, you're ready to start building with it, which is precisely where the Engineering Mastery course begins.",
@@ -790,7 +790,7 @@
     },
     "context": {
       "intro": "No coding needed, this just shows the trick the chat app is doing behind the scenes. In plain pseudo-code, here's how a 'conversation' really works and why things fall out of memory. Read it like a recipe.",
-      "code": "history = []   # the running conversation\n\nwhen you send a message:\n    history.append(your_message)\n\n    # the app glues the WHOLE history into one block...\n    block = join(history)\n\n    # ...but it must fit the context window:\n    while count_tokens(block) > WINDOW_SIZE:\n        drop_oldest(history)        # earliest messages fall off\n        block = join(history)\n\n    answer = model.respond(block)   # model sees ONLY this block\n    history.append(answer)\n\n# the model has no memory of its own — each turn it\n# only ever sees the block that still fits the window.",
+      "code": "history = []   # the running conversation\n\nwhen you send a message:\n    history.append(your_message)\n\n    # the app glues the WHOLE history into one block...\n    block = join(history)\n\n    # ...but it must fit the context window:\n    while count_tokens(block) > WINDOW_SIZE:\n        drop_oldest(history)        # some apps summarize instead\n        block = join(history)\n\n    answer = model.respond(block)   # model sees ONLY this block\n    history.append(answer)\n\n# the model has no memory of its own — each turn it\n# only ever sees the block that still fits the window.",
       "notes": [
         "The model is handed <b>the whole history every turn</b>, the feeling of an ongoing chat is the app re-sending everything, not the model remembering",
         "<b>drop_oldest</b> is why early details vanish, once a message falls out of the window, the model literally never receives it again",
@@ -821,7 +821,7 @@
     },
     "chat": {
       "intro": "No coding needed, this just exposes the trick the chat app plays to fake memory. In plain pseudo-code, here's what really happens every time you send a message. Read it like a recipe, not a program.",
-      "code": "transcript = [system_message]   # hidden 'be a helpful assistant' line\n\nwhen you send a message:\n    transcript.append(your_message)\n\n    # glue the WHOLE transcript into one block, every turn\n    block = join(transcript)\n\n    # the model has NO memory — it only sees this block\n    reply = model.respond(block)\n\n    transcript.append(reply)\n\n# a NEW chat just means: transcript = [system_message]\n# (empty of history) — which is why it knows nothing\n# about your other conversations.",
+      "code": "transcript = [system_message]   # hidden 'be a helpful assistant' line\n\nwhen you send a message:\n    transcript.append(your_message)\n\n    # glue the WHOLE transcript into one block, every turn\n    block = join(transcript)\n\n    # the model has NO memory — it only sees this block\n    reply = model.respond(block)\n\n    transcript.append(reply)\n\n# a NEW chat just means: transcript = [system_message]\n# (empty of history) — which is why it knows nothing\n# about your other conversations, unless the app's\n# memory feature adds saved notes.",
       "notes": [
         "The model is <b>stateless</b>, every turn it gets the whole transcript fresh and forgets right after, the 'memory' is the app re-sending everything",
         "The hidden <b>system_message</b> sits at the top of every block, it's why an assistant has a consistent personality and rules you never typed",
@@ -829,7 +829,7 @@
         "A <b>memory feature</b> is just an extra line that inserts saved notes about you into the transcript before sending, the model still didn't learn anything"
       ],
       "debug": [
-        ["A new chat doesn't know about my last one", "Each chat is a separate transcript that starts empty", "Expected; paste in or restate anything you need carried over, or turn on a memory feature if the product has one"],
+        ["A new chat doesn't know about my last one", "Each chat is a separate transcript that starts empty", "Expected; paste in or restate anything you need carried over, or check whether the product's memory feature is turned on"],
         ["It forgot what we agreed earlier in a long chat", "That part dropped out of the context window, so it's no longer in the transcript", "Restate the key point, or start fresh with a short summary at the top"],
         ["It has a personality or rules I didn't ask for", "A hidden system message is shaping every reply", "That's the product's built-in brief; a different tool has a different one, you can't usually see it"],
         ["The memory feature stored something odd about me", "It saved a note from an earlier chat and keeps inserting it", "Check the product's memory settings, you can usually view, edit, or delete what it saved"]
@@ -837,9 +837,9 @@
     },
     "limits": {
       "intro": "No coding needed, this shows in plain terms why a model invents answers and why it's stuck in the past. Read the pseudo-code like a recipe for what the engine does when it hits a gap.",
-      "code": "# the model's only move: produce the most likely next text\nanswer = most_likely_text(prompt)\n\n# it has NO step that looks like this:\n#   if i_dont_actually_know(prompt):\n#       say(\"I don't know\")        # <- this doesn't exist\n#\n# so when it lacks the real answer, it still outputs\n# the most plausible-SOUNDING text  -> a HALLUCINATION.\n\n# and its knowledge is frozen at training time:\nif question_is_after(KNOWLEDGE_CUTOFF):\n    # it has no data for this... but answers anyway,\n    # from an out-of-date world, just as confidently.\n    pass",
+      "code": "# the model's only move: produce the most likely next text\nanswer = most_likely_text(prompt)\n\n# it has NO built-in step that reliably does this:\n#   if i_dont_actually_know(prompt):\n#       say(\"I don't know\")        # <- it may, but don't count on it\n#\n# so when it lacks the real answer, it can still output\n# the most plausible-SOUNDING text  -> a HALLUCINATION.\n\n# and its knowledge is frozen at training time:\nif question_is_after(KNOWLEDGE_CUTOFF):\n    # it has no data for this... but answers anyway,\n    # from an out-of-date world, just as confidently.\n    pass",
       "notes": [
-        "There's no built-in 'I don't know' step, the model always emits the most likely text, so a gap becomes a <b>confident fabrication</b>, not a blank",
+        "It can say 'I don't know', but <b>not reliably</b>: it emits the most likely text, so a gap can become a <b>confident fabrication</b>. Telling it that 'I don't know' is an acceptable answer helps",
         "<b>Hallucination is worst on specifics</b> (quotes, numbers, citations, links) about niche topics, that's where 'sounds right' and 'is right' drift furthest apart",
         "<b>KNOWLEDGE_CUTOFF</b> is a hard wall: anything after it simply wasn't in training, and the model usually can't tell that your question crosses it",
         "<b>Grounding</b> fixes a lot, give it the real source ('answer only from this text') and the likely-next-text is anchored to facts instead of thin air"
@@ -858,10 +858,10 @@
         "The <b>engine never changes</b>, it's always the same text predictor; tools are separate helpers the product wires up around it",
         "A tool's result comes back as <b>text in the prompt</b>, that's how the model 'uses' a calculator or a search without doing the work itself",
         "This is why capabilities <b>vary by product</b>: image input, web search, and file reading are features that may or may not be bundled in",
-        "Reading a file means a tool <b>extracted the text</b>, so a scanned, text-free image of a page can have nothing for the model to read"
+        "Reading a file means the app <b>converted it</b> into text, page images, or both; an app that only extracts text gets nothing from a scan"
       ],
       "debug": [
-        ["It couldn't read my PDF", "It may be a scanned image with no extractable text, or too long for the window", "Try a text-based file, paste the relevant text directly, or trim it to the part that matters"],
+        ["It couldn't read my PDF", "The scan may be hard to read, the app may only extract text, or the file is too long for the window", "Try a text-based file, paste the relevant text directly, or trim it to the part that matters"],
         ["It gave outdated info even though it can browse", "Search may not have actually run that turn", "Ask it explicitly to search, and look for a source link confirming it pulled fresh information"],
         ["It got the math wrong", "The plain text model was guessing the number", "Use a calculator/tool feature, or have it show the steps so you can verify, don't trust raw mental math"],
         ["A feature works in one AI app but not another", "Different products bundle different tools", "The capability isn't part of every model; pick a product whose features fit your task"]
@@ -988,15 +988,15 @@
         "exp": "Everything you send in is input tokens, including pasted documents. A short question with a big paste can use a lot of tokens, which means more cost and a slower response. Trimming to the part that matters is the fix."
       },
       {
-        "q": "Which statement about cost is accurate?",
+        "q": "When you pay per token (as with API use), which statement about cost is accurate?",
         "o": [
           "Only the text you type is counted, and the model's whole reply comes back to you for free",
           "Only the model's reply gets counted, and everything you send into it costs you nothing",
-          "Both your input and the model's reply count as tokens, and the reply is often the bigger half",
+          "Both your input and the model's reply count as tokens, and reply tokens usually cost more each",
           "Cost is a flat monthly fee and has nothing at all to do with how many tokens you use"
         ],
         "a": 2,
-        "exp": "Both input tokens (what you send) and output tokens (what the model writes back) are counted, and the answer is frequently the larger and more expensive half. That's why asking for a shorter answer can meaningfully cut cost and time."
+        "exp": "Both input tokens (what you send) and output tokens (what the model writes back) are counted, and output tokens usually cost several times more each. That's why asking for a shorter answer can meaningfully cut cost and time. On a flat subscription you don't pay per token, but long inputs and answers use up your limits faster."
       }
     ],
     "context": [
@@ -1012,7 +1012,7 @@
         "exp": "The context window is the cap on how much text the model can take in at once, measured in tokens. It has to hold the conversation so far, your current message, any pasted files, and the answer being written, all at the same time."
       },
       {
-        "q": "In a long conversation, the model 'forgets' something you said near the start. What most likely happened?",
+        "q": "A conversation has grown longer than the model's context window, and the model 'forgets' something you said near the start. What most likely happened?",
         "o": [
           "The model gradually lost interest in the chat partway through and just quietly stopped paying any real attention to you",
           "The conversation grew past the context window, so the earliest messages were dropped and the model no longer receives them",
@@ -1020,7 +1020,7 @@
           "A hiccup somewhere in your internet connection quietly wiped that earlier message before it ever arrived"
         ],
         "a": 1,
-        "exp": "As a chat grows beyond the window, the oldest messages stop being included in what the model is sent. From its point of view this turn, those messages were never there, so it can't refer to them. Restating the detail brings it back."
+        "exp": "As a chat grows beyond the window, the oldest messages stop being included in what the model is sent (some apps send a short summary of them instead). From its point of view this turn, those messages were never there, so it can't refer to them. Restating the detail brings it back."
       },
       {
         "q": "Does the model remember your conversation on its own between turns?",
@@ -1053,7 +1053,7 @@
           "Ask the very same question over and over in a row until one of the tries comes out right"
         ],
         "a": 2,
-        "exp": "Drift happens as early context drops off and noise piles up in the window. Starting a clean chat with a concise summary puts just the relevant information back in front of the model, which usually restores accuracy. You control what's in the window."
+        "exp": "Drift happens as noise piles up in the window and early details get overlooked, summarized, or dropped. Starting a clean chat with a concise summary puts just the relevant information back in front of the model, which usually restores accuracy. You control what's in the window."
       }
     ],
     "prompting": [
@@ -1137,15 +1137,15 @@
         "exp": "The chat app keeps a transcript and re-sends the whole thing, your messages and the model's replies, each turn, with your new message added. The model re-reads that transcript every time. The continuity is in the re-sent text, not in the model recalling anything."
       },
       {
-        "q": "You start a brand-new chat and it knows nothing about your previous conversation. Why?",
+        "q": "With the app's memory feature off, you start a brand-new chat and it knows nothing about your previous conversation. Why?",
         "o": [
           "Something is broken and the app failed to load your earlier history",
-          "A new chat starts with an empty transcript, so by default there's nothing about your earlier chats to see",
+          "A new chat starts with an empty transcript, so there's nothing about your earlier chats for it to see",
           "The model has quietly decided to ignore the things you told it in your earlier conversations",
           "You forgot to log in, so the app hasn't linked any of your past conversations to this one yet"
         ],
         "a": 1,
-        "exp": "Each chat is its own separate transcript. A new one starts empty (apart from a hidden system message), so the model has no information about your other conversations. That's the default behavior, not a bug, unless a memory feature is turned on."
+        "exp": "Each chat is its own separate transcript. A new one starts empty (apart from a hidden system message), so the model has no information about your other conversations. That's how it's meant to work, not a bug. Many apps now have a memory feature on by default, which adds saved notes to a new chat, so check Settings if it does know something."
       },
       {
         "q": "A product's 'memory' feature remembers your name and preferences across chats. What's actually happening?",
@@ -1237,18 +1237,18 @@
           "It quietly downloads a fresh, more capable brain for each new task"
         ],
         "a": 1,
-        "exp": "Think of the model as an engine and the product as a car built around it. Seeing images, reading files, browsing the web, and doing math are features the product adds. When the model needs one, it calls a tool that does the real work and returns the result as text."
+        "exp": "Think of the model as an engine and the product as a car built around it. Reading files, browsing the web, and doing math are features the product adds: the model calls a tool that does the real work and returns the result. Images are a little different, since many models can take them in directly, but the product still has to offer it."
       },
       {
         "q": "You attach a PDF and the AI summarizes it. What actually happened?",
         "o": [
           "The model physically opened up the file itself and carefully looked over each of the pages on its own",
-          "A tool extracted the text from the file and slipped it into the prompt for the model to read",
+          "The app converted the file into text, page images, or both, and added that to the model's prompt",
           "The model memorized the whole PDF permanently so it can answer questions about it later",
           "The PDF was quietly emailed off to a human assistant who wrote the summary for you"
         ],
         "a": 1,
-        "exp": "Reading a file means a tool pulled the text out and added it to the prompt. The model is reading that extracted text, not 'opening' the document, which is exactly why a scanned, image-only PDF with no real text can stump it."
+        "exp": "The model doesn't 'open' the document. The app extracts its text, and many apps also add a picture of each page, then put all that in the prompt. That's why scans often work, but blurry, tiny, or handwritten text can still be misread."
       },
       {
         "q": "What is a 'tool,' in the sense used in this lesson?",
@@ -1297,7 +1297,7 @@
         "exp": "Bigger models are smarter but slower and pricier, and they're overkill for simple tasks. Right-sizing, using a small, fast, cheap model for easy work and saving the heavyweight for genuinely hard problems, is the core habit of using AI well."
       },
       {
-        "q": "Where does most of the cost in everyday AI use actually come from?",
+        "q": "When you pay per token, where does most of the cost of everyday AI use actually come from?",
         "o": [
           "The sheer number of separate questions you fire off in a session",
           "Big pasted inputs and long generated answers, since cost tracks tokens",
@@ -1305,7 +1305,7 @@
           "Cost is basically fixed and has nothing to do with what you send"
         ],
         "a": 1,
-        "exp": "Cost tracks tokens, both what you send and what comes back. Short chats are nearly free; the expense shows up with large pasted documents (input tokens) and long answers (output tokens). Trimming both is your main everyday cost lever."
+        "exp": "Cost tracks tokens, both what you send and what comes back. Short chats are nearly free; the expense shows up with large pasted documents (input tokens) and long answers (output tokens). Trimming both is your main everyday cost lever, and on a flat subscription it makes your usage limits last longer."
       },
       {
         "q": "What two questions best decide how much care a task needs?",
@@ -1347,13 +1347,13 @@
     { "m": "whatai", "f": "Does a language model look up facts in a database?", "b": "No. By default it generates new text by predicting what comes next, it isn't retrieving stored facts or searching the web. That's why it can be creative and also why it can make things up." },
     { "m": "whatai", "f": "Why does a confident-sounding answer not mean a correct answer?", "b": "The model's goal is fluent-sounding text, so it phrases wrong answers just as smoothly as right ones. Confidence is unrelated to accuracy, verify anything that matters." },
     { "m": "whatai", "f": "What is a hallucination?", "b": "When the model fills a gap in what it learned with plausible-sounding but false text, like a fake quote or invented statistic. It's a side effect of always predicting likely text, not a bug you can fully switch off." },
-    { "m": "whatai", "f": "Is the model learning from your conversation as you chat?", "b": "No. Training happened once, in the past. Chatting with it doesn't teach it anything, and by default it doesn't remember you between conversations." },
+    { "m": "whatai", "f": "Is the model learning from your conversation as you chat?", "b": "No. Training happened once, in the past. Chatting with it doesn't change the model you're using, and it doesn't remember you between conversations unless the app's memory feature does. Your chats may be used to train future versions, so check your data settings." },
     { "m": "tokens", "f": "What is a token?", "b": "The small chunk of text a model actually reads and writes, often a word, a word-piece, or punctuation. Rough rule: about four characters, or three-quarters of a word. Models read in tokens, not letters or whole words." },
     { "m": "tokens", "f": "Why does the model struggle to count the letters in a word?", "b": "Because it reads tokens (chunks like ' token' + 'ization'), not individual letters. Letter-level tasks (counting characters, exact spelling, reversing words) are a genuine weak spot, use a real tool instead." },
-    { "m": "tokens", "f": "What gets counted toward cost: your input, the model's output, or both?", "b": "Both. Input tokens are everything you send (including pasted text); output tokens are everything the model writes back. The answer is often the bigger, pricier half, so asking for shorter answers saves money and time." },
+    { "m": "tokens", "f": "What gets counted toward cost: your input, the model's output, or both?", "b": "Both. Input tokens are everything you send (including pasted text); output tokens are everything the model writes back. Output tokens usually cost more each, so asking for shorter answers saves money (or uses less of a subscription limit) and time." },
     { "m": "tokens", "f": "Why do common words cost fewer tokens than rare ones?", "b": "Common words usually map to a single token; longer or unusual words get split into several pieces. That's also why token counts run a bit higher than word counts, spaces and punctuation count too." },
     { "m": "context", "f": "What is the context window?", "b": "The maximum amount of text (in tokens) a model can look at in one go. It must hold the whole conversation, your message, any pasted files, and the answer, all at once. Think of it as the model's desk, with an edge." },
-    { "m": "context", "f": "Why does a model 'forget' something from early in a long chat?", "b": "The conversation grew past the context window, so the earliest messages were dropped from what the model is sent. It's not choosing to forget, it simply never receives those messages this turn. Restate the detail to bring it back." },
+    { "m": "context", "f": "Why does a model 'forget' something from early in a long chat?", "b": "If the conversation grew past the context window, the app dropped or summarized the earliest messages, so the model never receives them this turn. Before that point, the detail may just be overlooked in a crowded window. Restate the detail to bring it back." },
     { "m": "context", "f": "Does the model remember the conversation on its own between turns?", "b": "No. It has no memory of its own. The app re-sends the whole history every turn, and the model only sees what fits in the window. The 'ongoing chat' feeling is the app, not the model remembering." },
     { "m": "context", "f": "Is a bigger context window always better?", "b": "No. More room lets you include more, but a fuller window is slower, costs more, and can bury the important detail in noise. A focused, relevant context usually beats a giant one." },
     { "m": "prompting", "f": "What is a prompt?", "b": "The text you give the model to work with: your instruction or question plus any context or examples. It's everything the model has, and it takes it literally, so whatever you leave out, it doesn't know." },
@@ -1362,13 +1362,13 @@
     { "m": "prompting", "f": "What's the right mindset for prompting?", "b": "Briefing a capable new assistant on day one: say the task, give the context they'd need, and describe a good result. It's clear instructions, not secret magic phrases. The model can't read your mind." },
     { "m": "chat", "f": "What does 'stateless' mean for a model?", "b": "It keeps no memory between turns, each message is handled on its own, as if it were the first. Any sense of an ongoing conversation comes from outside the model, not the model itself." },
     { "m": "chat", "f": "If the model has no memory, how does chat seem to remember?", "b": "The chat app re-sends the entire conversation so far, your messages and its replies, as one block every turn, with your new message added. The model re-reads that transcript each time. The memory is in the re-sent text, not the model." },
-    { "m": "chat", "f": "Why does a brand-new chat know nothing about your last one?", "b": "Each chat is its own transcript, and a new one starts empty (apart from a hidden system message). By default there's nothing from earlier chats for the model to see, unless a memory feature is turned on." },
+    { "m": "chat", "f": "Why does a brand-new chat know nothing about your last one?", "b": "Each chat is its own transcript, and a new one starts empty (apart from a hidden system message). There's nothing from earlier chats for the model to see unless a memory feature, now on by default in many apps, adds saved notes." },
     { "m": "chat", "f": "What is a system message?", "b": "A hidden instruction most chat tools pin to the very top of the transcript, telling the model how to behave ('you are a helpful assistant'). You don't see it, but it shapes the tone and rules of every answer." },
     { "m": "limits", "f": "What is a hallucination?", "b": "When the model states something false as if it were true, a fake quote, an invented statistic, a citation to a paper that doesn't exist. It fills gaps with plausible text instead of admitting it doesn't know, and no setting fully turns it off." },
     { "m": "limits", "f": "What is the knowledge cutoff?", "b": "The date a model's training data stops. It knows nothing about events, prices, or releases after that point, and often can't tell where its own cutoff is, so it may answer recent questions confidently from an outdated world." },
     { "m": "limits", "f": "Which answers most deserve a double-check?", "b": "Specific, copyable details, exact statistics, named quotes, citations, links, on niche or recent topics. That's where hallucination is most likely and most tempting to copy. Confidence is never a safety check." },
     { "m": "limits", "f": "What is grounding, and why does it help?", "b": "Giving the model the real source to answer from (paste the document, or use a search tool) instead of asking from memory. The answer is then anchored to actual material, so it's far less likely to be made up." },
-    { "m": "tools", "f": "The core model only predicts text, so how can it see images or search the web?", "b": "Products bundle extra abilities (tools) around the engine. Think of the model as an engine and the app as a car built around it, vision, search, file reading, and math are features the car adds and calls when needed." },
+    { "m": "tools", "f": "The core model only predicts text, so how can it see images or search the web?", "b": "Products bundle extra abilities (tools) around the engine. Think of the model as an engine and the app as a car built around it, search, file reading, and math are features the car adds and calls when needed. Many models can also take in images directly." },
     { "m": "tools", "f": "What is a 'tool' in AI?", "b": "An outside helper the model can call when a task is beyond text prediction, a calculator, web search, file reader, code runner. The tool does the real work and hands the result back as text the model uses." },
     { "m": "tools", "f": "Why does 'can this AI do X?' depend on the product, not just the model?", "b": "The engine is similar everywhere; what differs is which tools each product wires up (search, images, files). So the real question is 'does this product give the model a tool for X?', which is why two AI apps can have very different abilities." },
     { "m": "using", "f": "What two questions decide how much care a task needs?", "b": "How capable does the model need to be, and how much does being wrong cost me? Cheap-and-fast for low stakes; stronger model, real sources, and verification for high stakes. That's the whole course as a quick habit." },
@@ -1383,11 +1383,11 @@
       "title": "Is this thing actually thinking?",
       "sit": "Your aunt just started using a chat assistant and she's a little spooked. \"It writes back so fast and it sounds so sure of itself,\" she says. \"Is there a person on the other end? Does it understand me? Is it looking things up?\" She's half-convinced it's a tiny genius living in her phone.",
       "task": "In plain, friendly words, tell your aunt what the AI actually is and how it produces its answers, so she can use it with the right expectations.",
-      "model": "No tiny genius, and no person typing on the other end, but it's still genuinely useful. What she's using is a language model: a program that has read an enormous amount of text and learned the patterns in how words tend to follow one another. When she types a question, it doesn't 'understand' it the way a friend would, and it isn't searching the web by default. It's predicting, one chunk at a time, what words would most naturally come next, given everything she wrote plus all the patterns it picked up in training. That's why it can sound so fluent and confident even when it's wrong, because sounding right and being right are two different things to a pattern-predictor. The good news: this makes it fantastic for things like rewriting an email, explaining an idea, or brainstorming, where 'natural and well-phrased' is exactly what you want. Just don't treat its confidence as proof. It's a brilliant writing helper, not an all-knowing oracle.",
+      "model": "No tiny genius, and no person typing on the other end, but it's still genuinely useful. What she's using is a language model: a program that has read an enormous amount of text and learned the patterns in how words tend to follow one another. When she types a question, it doesn't 'understand' it the way a friend would, and the model itself isn't looking up the answer (some apps add a web search, and show source links when they use it). It's predicting, one chunk at a time, what words would most naturally come next, given everything she wrote plus all the patterns it picked up in training. That's why it can sound so fluent and confident even when it's wrong, because sounding right and being right are two different things to a pattern-predictor. The good news: this makes it fantastic for things like rewriting an email, explaining an idea, or brainstorming, where 'natural and well-phrased' is exactly what you want. Just don't treat its confidence as proof. It's a brilliant writing helper, not an all-knowing oracle.",
       "pts": [
         "It's a language model (a program), not a person and not a tiny mind that understands you",
         "It works by predicting likely next words from patterns it learned in training",
-        "It doesn't look things up by default, so confidence is not the same as being correct",
+        "The model itself doesn't look things up, so confidence is not the same as being correct",
         "It's great for writing, explaining, and brainstorming where good phrasing matters",
         "Use it as a helper, not as an all-knowing source of truth"
       ]
@@ -1396,9 +1396,9 @@
       "id": "s2",
       "block": "b1",
       "title": "The mystery word count",
-      "sit": "A friend keeps hearing the word \"tokens\" in AI apps, and it's making no sense to her. The app told her a long email she pasted was \"about 1,500 tokens,\" even though it was only a few hundred words. She asks you, a little embarrassed, \"What even is a token, and why should I care?\"",
+      "sit": "A friend keeps hearing the word \"tokens\" in AI apps, and it's making no sense to her. The app told her a long email she pasted was \"about 550 tokens,\" even though it was only about 400 words. She asks you, a little embarrassed, \"What even is a token, and why should I care?\"",
       "task": "Explain what a token is in everyday terms, and give her one practical reason it's worth knowing about.",
-      "model": "Great question, and not embarrassing at all, almost nobody is told this up front. A token is just a small chunk of text the model reads. It's usually not a whole word: it's more like a piece of one. A short common word like 'cat' might be one token, while a longer word like 'unbelievable' might be split into a few pieces ('un', 'believ', 'able'), and spaces and punctuation count too. So 'a few hundred words' can easily come out to a thousand-plus tokens, which is exactly what she saw. Why care? Because tokens are the unit everything is measured in: how much text you can send at once, how fast you get an answer, and, if you're on a paid tool, what you're charged. So the practical takeaway is simple: the more text you pour in (long pastes, whole documents) and the longer the answers you ask for, the more tokens, which means slower and pricier. Knowing that, she can keep her pastes and her requests trim when it matters.",
+      "model": "Great question, and not embarrassing at all, almost nobody is told this up front. A token is just a small chunk of text the model reads. It's usually not a whole word: it's more like a piece of one. A short common word like 'cat' might be one token, while a longer word like 'unbelievable' might be split into a few pieces ('un', 'believ', 'able'), and spaces and punctuation count too. So about 400 words can easily come out to 500 or more tokens, which is exactly what she saw. Why care? Because tokens are the unit everything is measured in: how much text you can send at once, how fast you get an answer, and, if you're on a paid tool, what you're charged. So the practical takeaway is simple: the more text you pour in (long pastes, whole documents) and the longer the answers you ask for, the more tokens, which means slower and pricier. Knowing that, she can keep her pastes and her requests trim when it matters.",
       "pts": [
         "A token is a small chunk of text, usually a piece of a word, not a whole word",
         "Spaces and punctuation count, so word count and token count don't match",
@@ -1413,11 +1413,11 @@
       "title": "The assistant that forgot the rules",
       "sit": "A colleague is using a chat assistant to help plan a big family reunion. Early on he told it the important stuff: the venue holds 80 people, the budget is tight, and his nephew has a serious peanut allergy. After a long back-and-forth, dozens of messages about decorations, music, and timing, he asks it to finalize the food. It cheerfully suggests a peanut-heavy menu, for 150 people, at fancy-restaurant prices. He's upset and says the AI \"clearly can't be trusted.\"",
       "task": "Your colleague is ready to quit the tool. Explain what really went wrong, and how to use it more reliably, without pretending the AI is smarter than it is.",
-      "model": "Before he quits, it's worth knowing this was predictable, not the AI being flaky. The model can only 'see' a certain amount of recent conversation at once, picture a window that slides along and only holds so much text. That space is the context window. Those crucial early rules, 80 people, tight budget, peanut-free, were said way back at the start of a very long chat, and as the conversation kept growing, the oldest messages slid out of that window. By the time he asked about food, the model literally no longer had those rules in front of it, so it filled the gaps with normal-sounding guesses. It wasn't ignoring the allergy; it just couldn't see it anymore. The reliable habit: when something really matters, repeat it right where you need it ('finalize the menu for 80 people, tight budget, and absolutely peanut-free'). For a big task, starting a fresh chat with a short summary of the must-haves at the top works even better. And for something safety-critical like an allergy, let the AI draft, but have a human check the final menu. It's a helper, not the last line of defense.",
+      "model": "Before he quits, it's worth knowing this was predictable, not the AI being flaky. The model works from one block of text each turn, the context window, and the more that's in it, the easier it is for any single detail to get lost. Those crucial early rules, 80 people, tight budget, peanut-free, were said way back at the start, and dozens of messages about decorations and music piled up on top of them. By the time he asked about food, the model most likely overlooked them and filled the gaps with normal-sounding guesses. (In an extremely long chat, the app may even drop or summarize the oldest messages, so the rules might not be there at all.) The reliable habit: when something really matters, repeat it right where you need it ('finalize the menu for 80 people, tight budget, and absolutely peanut-free'). For a big task, starting a fresh chat with a short summary of the must-haves at the top works even better. And for something safety-critical like an allergy, let the AI draft, but have a human check the final menu. It's a helper, not the last line of defense.",
       "pts": [
-        "The model only sees a limited window of recent text, the context window",
-        "Early instructions slid out of that window as the long conversation grew",
-        "It wasn't ignoring the rules; they simply weren't in front of it anymore",
+        "The model only sees one limited block of text each turn, the context window",
+        "Early instructions got buried as the conversation grew, and in very long chats they can be dropped or summarized",
+        "It wasn't being careless on purpose; a crowded window makes early details easy to miss",
         "Repeat critical details right where they matter, or start fresh with a short summary on top",
         "For safety-critical facts (like an allergy), keep a human checking the final result"
       ]
@@ -1443,13 +1443,13 @@
       "title": "Where did my conversation go?",
       "sit": "A colleague spent an hour yesterday in a chat assistant working out a detailed plan for a trip, and it was genuinely helpful, it 'knew' everything they'd discussed. Today they opened the app, started typing in a new chat, and it acted like it had never heard of the trip. They're frustrated and a little worried, convinced the app 'deleted their work' or is broken.",
       "task": "Reassure your colleague, explain what's actually going on, and tell them how to pick up where they left off.",
-      "model": "Take a breath, nothing's broken and nothing got deleted. Here's the thing that makes it click: the AI has no memory of its own between messages. What felt like 'it knew the trip' yesterday was really the app quietly re-sending the whole conversation back to the model every time you hit enter, so it always had the full thread in front of it. A brand-new chat is a blank page, there's no earlier conversation attached, so today's model genuinely has nothing about the trip to go on. The good news: yesterday's chat almost certainly still exists. Look for a history list or sidebar in the app, open that old conversation, and everything is right there, ready to continue. If you'd rather work in a fresh chat, just bring the context with you: paste a short summary, or copy the key points from yesterday into your first message. (Some apps also have a 'memory' setting that remembers a few things about you across chats, but that's an optional extra, not the default.) The mental model to keep: each chat is its own self-contained conversation, and the AI only knows what's in the one you're currently in.",
+      "model": "Take a breath, nothing's broken and nothing got deleted. Here's the thing that makes it click: the AI has no memory of its own between messages. What felt like 'it knew the trip' yesterday was really the app quietly re-sending the whole conversation back to the model every time you hit enter, so it always had the full thread in front of it. A brand-new chat is a blank page, there's no earlier conversation attached, so today's model genuinely has nothing about the trip to go on. The good news: yesterday's chat almost certainly still exists. Look for a history list or sidebar in the app, open that old conversation, and everything is right there, ready to continue. If you'd rather work in a fresh chat, just bring the context with you: paste a short summary, or copy the key points from yesterday into your first message. (Many apps also have a 'memory' setting, often on by default, that carries a few things about you across chats. It keeps notes, not the full conversation, so don't count on it for trip details. Check Settings to see whether it's on.) The mental model to keep: each chat is its own self-contained conversation, and the AI only knows what's in the one you're currently in, plus any notes a memory feature adds.",
       "pts": [
         "The AI has no memory of its own; the app re-sends the whole conversation each time",
         "A brand-new chat is blank, so it knows nothing about an earlier one",
         "Nothing was deleted, the old chat is in the app's history/sidebar; reopen it to continue",
         "To continue in a new chat, paste a short summary or the key points into the first message",
-        "A 'memory' setting can carry a few things across chats, but it's optional, not the default"
+        "A 'memory' setting can carry a few things across chats, and is often on by default, but it keeps notes, not whole conversations"
       ]
     },
     {
@@ -1473,11 +1473,11 @@
       "title": "Right idea, wrong setup",
       "sit": "A friend tried two things with a chat assistant and struck out both times. First, he took a photo of a printed contract and asked for a summary, and got a vague, partly-wrong answer. Then he asked for today's exchange rate for an upcoming trip, and it confidently gave a number that turned out to be days old. He's ready to declare the whole AI thing \"overhyped and useless.\"",
       "task": "Talk him off the ledge. Explain in plain terms what went wrong in each case, and tell him how to actually get what he wanted.",
-      "model": "Both of these went sideways for understandable reasons, and neither means AI is useless, he just needs the right setup. The contract photo first: when an app 'reads' a file, it isn't really looking at your picture the way you do. Behind the scenes a tool has to pull the text out and hand it over. A photo of pages is just an image, so if nothing extracts the words well, the model is basically guessing from scraps, hence the vague, partly-made-up summary. The fix: give it real text. If you have a digital copy, copy-paste the actual words, or use an app that does proper text-from-image reading first, then ask for the summary. Now the exchange rate: a plain chat model can't reach the internet on its own and only knows the world up to its training cutoff, so 'today's rate' was a stale guess, not a live lookup. The fix: use an app or mode that actually searches the web, and check it really did (look for a link or source it cites), or honestly, for a live rate, just glance at a finance site. The real lesson isn't 'AI is unreliable.' It's that abilities like reading images and searching the web are extra tools a given app may or may not have, so match the setup to the task and both of these become easy.",
+      "model": "Both of these went sideways for understandable reasons, and neither means AI is useless, he just needs the right setup. The contract photo first: many apps can read a photo of a page, but only as well as the picture allows. Small print, glare, a tilted angle, or a blurry corner means words get misread, and the model fills the gaps with plausible guesses, hence the vague, partly-wrong summary. The fix: give it clean input. If you have a digital copy, upload that or paste the actual words. Otherwise retake sharp, well-lit photos one page at a time, then check the key terms against the original. Now the exchange rate: the model on its own can't reach the internet. Many apps search automatically for questions like this, but not always, and a search can also land on an old page, so the number he got was either a guess or a stale result. The fix: ask it explicitly to search the web, and check it really did (look for a link or source it cites), or honestly, for a live rate, just glance at a finance site. The real lesson isn't 'AI is unreliable.' It's that abilities like reading images and searching the web are extra tools a given app may or may not have, so match the setup to the task and both of these become easy.",
       "pts": [
-        "'Reading a file' means a tool extracted the text first; a photo may have no clean text to pull",
-        "Fix for the contract: give it real text (a digital copy) or use proper text-from-image reading first",
-        "A plain chat model can't browse the web and is frozen at its cutoff, so 'today's rate' was a stale guess",
+        "Apps can often read photos, but blurry, tiny, or badly lit text gets misread",
+        "Fix for the contract: give it real text (a digital copy) or sharp, well-lit photos, and check key terms",
+        "The model alone can't browse; if the app didn't search, or found an old page, 'today's rate' was stale",
         "Fix for the rate: use an app/mode that actually searches, and check it cited a source",
         "Image-reading and web search are extra tools an app may or may not have; match the setup to the task"
       ]
