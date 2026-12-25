@@ -6,7 +6,8 @@
 // byte identical to the single-course era (it's already in production); ai-
 // foundations rows are appended alongside with the same row-id / tier conventions.
 import fs from 'fs';
-import { execSync } from 'child_process';
+import { execFileSync } from 'child_process';
+import { fileURLToPath } from 'url';
 import { VIDEOS as AI_ENG_VIDEOS } from './videos.mjs';
 import { VIDEOS as AI_FOUNDATIONS_VIDEOS } from './videos-ai-foundations.mjs';
 import { VIDEOS as AI_ARCHITECT_VIDEOS } from './videos-ai-architect.mjs';
@@ -15,7 +16,7 @@ import { VIDEOS as AI_ARCHITECT_VIDEOS } from './videos-ai-architect.mjs';
 // correct option is a length outlier or always the longest). Keeps the "you can
 // guess the answer by its length" regression from ever reaching the DB.
 try {
-  execSync('node ' + new URL('./validate-quizzes.mjs', import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, '$1'), { stdio: 'inherit' });
+  execFileSync(process.execPath, [fileURLToPath(new URL('./validate-quizzes.mjs', import.meta.url))], { stdio: 'inherit' });
 } catch {
   console.error('\nseed aborted: quiz validation failed (see flags above). Run `node content/validate-quizzes.mjs`.');
   process.exit(1);
