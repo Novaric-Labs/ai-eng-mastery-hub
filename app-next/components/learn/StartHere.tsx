@@ -66,8 +66,8 @@ export default function StartHere() {
       ) : (
       <div className="card">
         <ul className="flat">
-          <li><b>Products vs models:</b> ChatGPT, Claude.ai, and Gemini are apps. Underneath are models (GPT-5.5, Claude Opus 4.8, Gemini 3.1 Pro) that you can also call directly via API — that&apos;s what you&apos;ll do.</li>
-          <li><b>Model tiers:</b> every provider sells a cheap-fast model, a mid workhorse, and an expensive flagship. Picking the right tier per task is a core skill (and a 10–50× cost lever).</li>
+          <li><b>Products vs models:</b> ChatGPT, Claude.ai, and Gemini are apps. Underneath are models (GPT-6.3 Astra, Claude Opus 5.6, Gemini 4) that you can also call directly via API — that&apos;s what you&apos;ll do.</li>
+          <li><b>Model tiers:</b> every provider sells a cheap-fast model, a mid workhorse, and an expensive flagship. Picking the right tier per task is a core skill (and a 20–80× cost lever).</li>
           <li><b>Open weights:</b> some models (Llama, DeepSeek, Qwen) are downloadable to run on your own hardware. Cheaper at huge scale, much more work.</li>
           <li><b>The big shifts of 2025–26:</b> models became commodities that leapfrog quarterly; the differentiators moved to the scaffolding — context management, agents, harnesses, evals. That&apos;s why this curriculum spends most of its time there.</li>
         </ul>
