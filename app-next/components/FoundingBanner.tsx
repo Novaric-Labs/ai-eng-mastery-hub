@@ -1,12 +1,12 @@
 import Link from "next/link";
 import { paymentsEnabled } from "@/lib/payments";
-import { FOUNDING } from "@/lib/offer";
+import { FOUNDING, foundingActive } from "@/lib/offer";
 
 // Slim launch announcement bar for the Founding Member offer. Rendered above the
-// page content on the marketing pages. Hidden in invite/free mode (no checkout
-// to redeem against). The code itself is entered on the Stripe Checkout page.
+// page content on the marketing pages. Hidden once the offer has ended, and in
+// invite/free mode (no checkout to redeem against). The code itself is entered on the Stripe Checkout page.
 export default function FoundingBanner() {
-  if (!paymentsEnabled) return null;
+  if (!paymentsEnabled || !foundingActive) return null;
 
   return (
     <Link href="/pricing" className="founding">

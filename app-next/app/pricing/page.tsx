@@ -7,7 +7,7 @@ import FoundingBanner from "@/components/FoundingBanner";
 import PlanPicker from "@/components/PlanPicker";
 import JsonLd from "@/components/JsonLd";
 import { paymentsEnabled } from "@/lib/payments";
-import { FOUNDING } from "@/lib/offer";
+import { FOUNDING, foundingActive } from "@/lib/offer";
 import { breadcrumbSchema } from "@/lib/seo";
 
 export const metadata: Metadata = {
@@ -67,7 +67,7 @@ export default function Pricing() {
         <div>
           <PlanPicker />
 
-          {paymentsEnabled && (
+          {paymentsEnabled && foundingActive && (
             <p style={{ marginTop: 18 }}>
               Founding offer: enter code <b>{FOUNDING.code}</b> at checkout for {FOUNDING.percentOff}% off for life.
               Ends {FOUNDING.endsLabel}.
