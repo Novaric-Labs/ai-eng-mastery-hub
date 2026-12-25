@@ -9,22 +9,21 @@ import { createCourseStore, type CourseState, type CourseStore, type StoreInit }
 
 const StoreContext = createContext<CourseStore | null>(null);
 const LOCAL_KEY = "aihub_v2026";
-// The offline cache is now per-course so progress in one course can't seed
-// another (module/scenario ids collide across courses). ai-eng keeps reading the
-// legacy un-suffixed key as a fallback so existing Mastery learners don't lose
-// their offline cache after this change.
-const localKey = (slug: string) => `${LOCAL_KEY}:${slug}`;
+// The offline cache is per account AND per course. Per account, so a second
+// person signing in on a shared browser can't inherit (and then save as their
+// own) the previous person's progress; per course, because module/scenario ids
+// collide across courses. Caches written under the older keys name no owner, so
+// they are never read: the server copy is the source of truth.
+const localKey = (userId: string, slug: string) => `${LOCAL_KEY}:${userId}:${slug}`;
 
-function readCache(slug: string): ProgressState | null {
-  const tryKey = (k: string) => {
-    try {
-      const v = JSON.parse(localStorage.getItem(k) || "null");
-      return v && typeof v === "object" ? (v as ProgressState) : null;
-    } catch {
-      return null;
-    }
-  };
-  return tryKey(localKey(slug)) ?? (slug === "ai-eng" ? tryKey(LOCAL_KEY) : null);
+function readCache(userId: string, slug: string): ProgressState | null {
+  if (!userId) return null;
+  try {
+    const v = JSON.parse(localStorage.getItem(localKey(userId, slug)) || "null");
+    return v && typeof v === "object" ? (v as ProgressState) : null;
+  } catch {
+    return null;
+  }
 }
 
 function isEmptyProgress(s: ProgressState): boolean {
@@ -45,7 +44,7 @@ export function StoreProvider({
     // Prefer server progress; fall back to the offline localStorage cache.
     let seed = init.initialProgress;
     if (typeof window !== "undefined" && isEmptyProgress(seed)) {
-      const cached = readCache(init.courseSlug);
+      const cached = readCache(init.userId, init.courseSlug);
       if (cached) seed = cached;
     }
     ref.current = createCourseStore({ ...init, initialProgress: seed });
@@ -54,13 +53,14 @@ export function StoreProvider({
   useEffect(() => {
     const store = ref.current!;
     const supabase = supabaseBrowser();
-    const courseSlug = store.getState().courseSlug;
-    const cacheKey = localKey(courseSlug);
+    const { courseSlug, userId } = store.getState();
+    const cacheKey = localKey(userId, courseSlug);
 
     // apply persisted theme
     document.documentElement.setAttribute("data-theme", store.getState().theme);
 
     const cacheLocal = (S: ProgressState) => {
+      if (!userId) return;
       try {
         localStorage.setItem(cacheKey, JSON.stringify(S));
       } catch {}
