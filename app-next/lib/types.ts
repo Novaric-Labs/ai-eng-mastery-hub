@@ -5,7 +5,7 @@ export type ProgressState = {
   read?: Record<string, boolean>;
   quiz?: Record<string, { best: number; attempts: number }>;
   exams?: Record<string, { best: number; passed: boolean; attempts: number }>;
-  cards?: Record<number, { box: number; due: string }>;
+  cards?: Record<string, { box: number; due: string }>;
   scen?: Record<string, "nailed" | "partial" | "missed">;
   scennote?: Record<string, string>;
   visits?: string[];

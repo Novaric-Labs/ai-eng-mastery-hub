@@ -3435,241 +3435,289 @@
   },
   "CARDS": [
     {
+      "id": 0,
       "m": "reqs",
       "f": "Requirement reads \"it should be accurate.\" What's missing?",
       "b": "A measurement, a set, a threshold, and an abstention allowance. \"92% on a 300-case golden set, abstaining on 8% or less\" eliminates three architectures. \"Accurate\" eliminates none, which is why it isn't a requirement."
     },
     {
+      "id": 1,
       "m": "reqs",
       "f": "$0.08/task, 4,000 tasks/day, $12,000/month ceiling. Consistent?",
       "b": "Yes — 0.08 × 4,000 × 30 = $9,600, so 20% headroom. Always do this multiplication out loud: the two ceilings usually come from two people who never spoke to each other."
     },
     {
+      "id": 2,
       "m": "reqs",
       "f": "Identical ask, two teams, two architectures. Which field diverged?",
       "b": "Blast radius. A wrong FAQ answer is an annoyance → retrieval read path. A wrong answer that auto-closes a billing dispute is churn → verified chain plus a human queue. Field 5 picks the shape."
     },
     {
+      "id": 3,
       "m": "reqs",
       "f": "Quality bar 0.92, abstention allowance left blank.",
       "b": "You just required the system to answer every single time. \"Right when it answers\" and \"must always answer\" are different price tags, and the second one climbs a rung to buy back the same quality."
     },
     {
+      "id": 4,
       "m": "budgets",
       "f": "5-stage pipeline, 99.5% per stage. End-to-end?",
       "b": "97.5%. Reliability composes multiplicatively — quote the product, never the per-stage number. This is the arithmetic that makes box count a reliability decision instead of an aesthetic one."
     },
     {
+      "id": 5,
       "m": "budgets",
       "f": "Stage p95s: 260, 300, 2,100, 200ms. End-to-end p95?",
       "b": "About 2,520ms, not 2,860ms. Compose the spreads by root-sum-square or simulate. Summing p95s over-states by ~14% — conservative, but it deletes designs you could have afforded."
     },
     {
+      "id": 6,
       "m": "budgets",
       "f": "\"Just one more verification call\": +1,600ms p95, +$0.040. Budget 3,500ms / $0.08.",
       "b": "3,704ms and $0.097 — over by 204ms and $0.017/task, which is $2,040/month past the ceiling and $4,800/month above today's spend. Now name what gets cut. Dropping rerank still misses, by about 46ms and $0.013/task. That's the real conversation."
     },
     {
+      "id": 7,
       "m": "budgets",
       "f": "99.9% available, 92% correct. What share of requests actually worked?",
       "b": "91.9% — the product. Answering and being right are two independent ways to fail, so you need two error budgets. Availability has a pager by default; correctness has to be given one."
     },
     {
+      "id": 8,
       "m": "shapes",
       "f": "The corpus is unbounded. Which rungs die, and on what grounds?",
       "b": "Rungs 1 and 2, on capability — no chain of calls makes a corpus fit that doesn't fit. Note what didn't kill them: cost and latency were both comfortable. Check capability first; budget never rescues it."
     },
     {
+      "id": 9,
       "m": "shapes",
       "f": "Volume ×20. Read path at $0.0228/task against a $12,000/month ceiling.",
       "b": "$54,720/month — and every rung fails. So card fields have to move, and it takes two: async mode and a raised ceiling. Batch at $0.0060/task is $14,400/month, which still breaks $12,000. With both moved, the answer goes from rung 3 to rung 6."
     },
     {
+      "id": 10,
       "m": "shapes",
       "f": "Composite: 55% batch $0.0060, 42% read path $0.0228, 3% loop $0.0780.",
       "b": "$0.0152 blended. At 25% hatch instead of 3% it's $0.0274 — 1.8×. Alert on hatch share, not total spend: the blend is linear in the share, and spend is the lagging indicator."
     },
     {
+      "id": 11,
       "m": "shapes",
       "f": "A box in the diagram with no recorded forcing constraint.",
       "b": "A deletion candidate. Take it to the team — either someone supplies the constraint and it finally goes in the doc, or nobody can and you've found real complexity to remove. Both outcomes are wins."
     },
     {
+      "id": 12,
       "m": "failure",
       "f": "Severity 9, likelihood 3, detectability 9. Disposition?",
       "b": "Structural. RPN 243, but the number is not what decides it — detectability above 7 removes mitigation from the menu. Constrain the output, remove the capability, or gate it. Never plan a mitigation for a failure you cannot observe."
     },
     {
+      "id": 13,
       "m": "failure",
       "f": "Row A is 8/4/2 with a 97% catch-rate rail. Residual RPN?",
       "b": "16, down from 64. Escaping likelihood 4 x 0.03 = 0.12, rounded up to 1 (never to zero), so 8 x 1 x 2 = 16. A 75% reduction from forty lines of deterministic arithmetic."
     },
     {
+      "id": 14,
       "m": "failure",
       "f": "4% per-step error, 35% growth per step, 8 steps. Chance of at least one bad step?",
       "b": "72%, against 28% if the steps were independent — a 2.6x inflation. Compounding modes get a step ceiling; only linear modes can be budgeted for with a per-step control."
     },
     {
+      "id": 15,
       "m": "failure",
       "f": "Someone proposes a scorer to check whether a cited clause is from the current contract version.",
       "b": "Notice that the scorer needs supplier_id + effective_date resolved against the contract table — which is the answer. If you can build the detector, build the answer instead."
     },
     {
+      "id": 16,
       "m": "blast",
       "f": "20,000 actions/mo, tolerance 4 bad. Required accuracy at act-irreversibly?",
       "b": "99.98%. Required = 1 - T/(V x E), and E is 1.0 when nothing catches it. Behind an approval gate (E about 0.05) the same tolerance needs only 99.60%."
     },
     {
+      "id": 17,
       "m": "blast",
       "f": "Model is 94.0%. Act-with-undo needs 99.90%, suggest needs 93.3%.",
       "b": "Demote the tier. Going from act-with-undo to suggest multiplies your error budget by about 67x against the same tolerance — a six-point accuracy gain you can deploy on Thursday, not a model you can buy."
     },
     {
+      "id": 18,
       "m": "blast",
       "f": "Agent reads CRM, reads customer tickets, sends email. Rails are in place. Verdict?",
       "b": "Fail. Private + untrusted + egress in one turn is an escalation path regardless of rail quality. Break the path: lock CRM reads and recipients to one verified account, split the turns, or remove the egress."
     },
     {
+      "id": 19,
       "m": "blast",
       "f": "An allowlist the model populates at call time. Bulkhead or theatre?",
       "b": "Theatre. A boundary the compromised turn can influence is a suggestion with extra steps. Resolve the allowlist from records no outsider can write to and it becomes structural."
     },
     {
+      "id": 20,
       "m": "capacity",
       "f": "40k tasks/day, 4,400 effective tokens each, 8x Monday peak. Quota to request?",
       "b": "122,222 TPM steady, 977,778 at peak, about 1.22M with 25% headroom. Size against the peak minute, never the daily average — and start the conversation weeks early, because quota has a lead time."
     },
     {
+      "id": 21,
       "m": "capacity",
       "f": "42 workers gives 0.11s wait. 34 gives 11.73s. Same load. What moved?",
       "b": "Utilisation, from 79% to 98%. The queueing curve is asymptotic near saturation, so a 19% fleet cut bought a hundredfold wait. Above ~80%, utilisation is a latency decision wearing a cost costume."
     },
     {
+      "id": 22,
       "m": "capacity",
       "f": "333 arrivals/min, 182 capacity, uncapped queue added to absorb the burst.",
       "b": "Backlog grows 151/min — 9,060/hour — and everyone inherits it. The queue converted a fast refusal for 45% into a slow one for 100%. A queue is a lever only with a depth cap and admission control."
     },
     {
+      "id": 23,
       "m": "capacity",
       "f": "Your rung says: trigger, what's disabled, customer effect, quality delta. Ship it?",
       "b": "No — the fifth field is missing. Without a named pre-authorizer, the 3am engineer has a runbook they are not empowered to execute. Authority is what makes a rung a rung."
     },
     {
+      "id": 24,
       "m": "seams",
       "f": "31 raw call sites, 11 distinct behaviours. Which number goes in the exit memo?",
       "b": "11. Exit cost scales with behaviours you depend on, not call sites, mechanical replacement is cheap and semantic differences are not. Sizing by call sites is how a fourteen-behaviour seam gets estimated as a three-day job."
     },
     {
+      "id": 25,
       "m": "seams",
       "f": "Wrapper saves 3.5 engineer-weeks at exit, costs 3.6 engineer-weeks a year to carry. Contract runs 3 years.",
       "b": "Don't build it. Break-even is 11.7 months against a 36-month commitment. Saving divided by annual carry, times twelve, is the only number this argument needs."
     },
     {
+      "id": 26,
       "m": "seams",
       "f": "The vendor hosts your golden set. What is the real exit-cost line?",
       "b": "Not a data export. An eval capability you don't have, roughly six engineer-weeks, sitting on the critical path of every vendor decision you make afterwards. You cannot swap what you cannot compare."
     },
     {
+      "id": 27,
       "m": "seams",
       "f": "P(leave within 18 months) = 35%. Wrapper carry 5.4 weeks. Exit saving 3.5 weeks.",
       "b": "Expected saving 1.2 weeks against 5.4 certain, about 4 to 1 against building. Weight the saving by probability; never weight the carry, because you pay carry whether you leave or not."
     },
     {
+      "id": 28,
       "m": "statearch",
       "f": "Nine locations, four can receive a deletion. Two survivors never expire.",
       "b": "That fraction is a compliance finding and an architecture diagram at once. Start with the two that never expire, not the index everyone is watching, because bounded exposure is a schedule and unbounded is an obligation."
     },
     {
+      "id": 29,
       "m": "statearch",
       "f": "Spec card freshness tolerance 15 minutes. Cache TTL 24 hours, no tombstone wiring.",
       "b": "96x over contract, and two findings not one: the staleness breach, and an empty invalidation column. A TTL bounds how long you stay wrong, it never detects that you are wrong."
     },
     {
+      "id": 30,
       "m": "statearch",
       "f": "Re-index run: $34 embedding, $29 compute, 60 engineer-hours.",
       "b": "People are 99% of it. Optimising the embedder buys you nothing, iteration rate is set by verification and re-baselining effort. Budget divided by run cost is how many times a year you may change your mind, and one is already spent."
     },
     {
+      "id": 31,
       "m": "statearch",
       "f": "\"The AI started getting things wrong on Tuesday.\" First check?",
       "b": "Mirror lag, not the model. Compare each serving store's last successful write to its source's. Thirty seconds, and it resolves a surprising share of regressions that otherwise eat three weeks of prompt archaeology."
     },
     {
+      "id": 32,
       "m": "migrate",
       "f": "Baseline 92%, detect a 1.5-point drop, 80% power, alpha 0.05. Sample per arm?",
       "b": "About 5,570 scored tasks. Halve the detectable effect and it quadruples, n scales as one over delta squared. The rollout schedule is a power calculation, not a calendar preference."
     },
     {
+      "id": 33,
       "m": "migrate",
       "f": "5% canary, 40,000 tasks/day, 3 days. Can it see a 1-in-2,000 failure?",
       "b": "6,000 exposures, just clearing the 3/rate floor for 95% confidence. Run it for one day instead and you have 2,000 exposures and roughly a 37% chance of seeing nothing while the failure is live."
     },
     {
+      "id": 34,
       "m": "migrate",
       "f": "26 days to the kill date, 33 days of plan. What do you sell?",
       "b": "Resolution, not hope. MDE 1.5 to 3.0 points cuts the sample 3.7x and compresses the ladder. Then write the sentence: we agreed not to detect a 2-point drop, and this person signed for it."
     },
     {
+      "id": 35,
       "m": "migrate",
       "f": "Shadow ran five days on live inputs, completely clean. Ship to 100%?",
       "b": "No. Shadow is blind to user behaviour because nobody saw the output, so nobody abandoned, retried or escalated. It clears schema, latency and cost. Quality on real users needs a canary sized by sample."
     },
     {
+      "id": 36,
       "m": "quality",
       "f": "A synchronous check adds 700ms to your end-to-end p95. Your headroom is 600ms.",
       "b": "It doesn't fit. Move it off the request path or make it deterministic. A check you can't pay for isn't a plan, it's a preference."
     },
     {
+      "id": 37,
       "m": "quality",
       "f": "1% sampling, a regression on 0.5% of traffic, 13,000 requests/day, 8 events to alarm.",
       "b": "0.65 events/day, so about 12 days to page. Choose the sampling rate from the lag you're willing to accept, not from the roundness of the number."
     },
     {
+      "id": 38,
       "m": "quality",
       "f": "2% false-block rate on 400,000 tasks/month.",
       "b": "8,000 good answers refused. Priced at even a modest support cost per refusal, that exceeds the check's entire compute bill. Quote the count, never the ratio."
     },
     {
+      "id": 39,
       "m": "quality",
       "f": "Your eval runs in CI and posts a score to the PR.",
       "b": "That's authority record-only. It has stopped nothing. Assign a real authority or delete the check, because a check people believe in is worse than no check."
     },
     {
+      "id": 40,
       "m": "orgarch",
       "f": "6 teams x 9 reviews/month at 45 min, against 3 reviewers x 270 min/week x 13 weeks.",
       "b": "0.69 utilisation, about 0.6 days of wait. At 7 teams it's 1.2 days, at 8 it's 3.3, at 9 it's unbounded. Compute the bottleneck quarter before you agree to the gate."
     },
     {
+      "id": 41,
       "m": "orgarch",
       "f": "A choke point with two owners.",
       "b": "That's the shadow-spend signature: divergent config and an incident nobody can roll back in one place. Choke points take exactly one owner; features take several."
     },
     {
+      "id": 42,
       "m": "orgarch",
       "f": "Artifact owned by the product team, paged to platform.",
       "b": "MTTR now permanently includes a handoff - platform mitigates, product fixes tomorrow. Owner and pager should be the same team, or you've priced a delay into every incident."
     },
     {
+      "id": 43,
       "m": "orgarch",
       "f": "Paved-road adoption sits at 30% after two quarters.",
       "b": "The road is slower than the ditch. Adoption is the metric, not compliance - reaching for enforcement converts an engineering problem into a political one and buries the signal."
     },
     {
+      "id": 44,
       "m": "review",
       "f": "The document says \"we chose the two-stage shape.\"",
       "b": "Missing the number that forced it. Record the constraint and its source, dated - otherwise nobody in twelve months can tell whether the reason expired."
     },
     {
+      "id": 45,
       "m": "review",
       "f": "Stage p50/p95: 210/300, 1,900/2,100, 540/700, 160/190. Spec card says 3,000ms.",
       "b": "3,290ms naively summed, about 3,083ms composed properly (p50s plus the root-sum-square of the spreads) - over the 3,000ms budget either way, before any queueing at peak. Adding the column takes ninety seconds and is the finding most reviews never get to."
     },
     {
+      "id": 46,
       "m": "review",
       "f": "Revisit trigger: \"review this quarterly.\"",
       "b": "Calendar triggers get skipped in busy quarters, which are the quarters the numbers moved. Tie it to spec-card values: volume x3, cost ceiling change, deprecation notice on a seam."
     },
     {
+      "id": 47,
       "m": "review",
       "f": "The review ended with unanimous approval.",
       "b": "That measured the room, not the design. Assign the red-team role by name in the invitation, with the doc a day early, or dissent will not show up."

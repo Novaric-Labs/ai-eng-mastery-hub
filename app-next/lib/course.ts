@@ -74,7 +74,8 @@ export type VideoMeta = {
 };
 
 export type QuizItem = { q: string; o: string[]; a: number; exp: string };
-export type Card = { m: string; f: string; b: string };
+/** `id` is permanent: progress is saved under it, so cards can be moved or inserted. */
+export type Card = { id?: number | string; m: string; f: string; b: string };
 export type Scenario = {
   id: string;
   block: string;
@@ -183,23 +184,39 @@ export function moduleUnlocked(c: Course, id: string): boolean {
   return !!c.modules[id];
 }
 
+/**
+ * Key a card's progress is saved under. Original cards have id = their old
+ * position, which keeps progress saved before ids existed. Content rows without
+ * ids fall back to the position.
+ */
+export function cardKey(card: Card, i: number): string {
+  return String(card.id ?? i);
+}
+
 export function cardState(
   S: ProgressState,
-  i: number,
+  key: string,
   today: string,
 ): { box: number; due: string } {
-  return (S.cards?.[i] as { box: number; due: string }) || { box: 0, due: today };
+  return (S.cards?.[key] as { box: number; due: string }) || { box: 0, due: today };
 }
 
 export function dueCards(
   c: Course,
   S: ProgressState,
   today: string,
-): { c: Card; i: number }[] {
+): { c: Card; key: string }[] {
   if (!c.cards) return [];
   return c.cards
-    .map((card, i) => ({ c: card, i }))
-    .filter(({ c: card, i }) => S.read?.[card.m] && cardState(S, i, today).due <= today);
+    .map((card, i) => ({ c: card, key: cardKey(card, i) }))
+    .filter(({ c: card, key }) => S.read?.[card.m] && cardState(S, key, today).due <= today);
+}
+
+/** Cards in read modules that have reached the top Leitner box. */
+export function masteredCardCount(c: Course, S: ProgressState): number {
+  return (c.cards ?? []).filter(
+    (card, i) => S.read?.[card.m] && (S.cards?.[cardKey(card, i)]?.box ?? 0) >= 3,
+  ).length;
 }
 
 export function unlockedCards(c: Course, S: ProgressState): Card[] {
@@ -237,9 +254,7 @@ export function totalXp(c: Course, S: ProgressState): number {
   c.blocks.forEach((b) => {
     if (S.exams?.[b.id]?.passed) x += XP.exam;
   });
-  (c.cards ?? []).forEach((card, i) => {
-    if (S.read?.[card.m] && (S.cards?.[i]?.box ?? 0) >= 3) x += XP.card;
-  });
+  x += XP.card * masteredCardCount(c, S);
   Object.values(S.scen ?? {}).forEach((g) => {
     if (g === "nailed") x += XP.nailed;
     else if (g === "partial") x += XP.partial;
