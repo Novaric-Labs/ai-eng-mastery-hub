@@ -66,6 +66,13 @@ for (const { course, json } of picked) {
     cardIds.add(String(c.id));
     if (!ids.includes(c.m)) fails.push(`${course} card ${i}: unknown module ${c.m}`);
   });
+  // The marketing pages keep their own copy of titles, minutes and module counts.
+  const site = (f) => fs.readFileSync(new URL('../app-next/lib/' + f, import.meta.url), 'utf8');
+  const section = site('syllabus.ts').split(`"${course}": [`)[1]?.split(/\n  \],/)[0] || '';
+  const listed = [...section.matchAll(/\["([^"]+)", (\d+)\]/g)].map((m) => `${m[1]}|${m[2]}`);
+  if (listed.join('\n') !== d.MODULES.map((m) => `${m.title}|${m.estMin}`).join('\n')) fails.push(`${course}: app-next/lib/syllabus.ts does not match the modules`);
+  const count = Number(site('courses.ts').split(`slug: "${course}"`)[1]?.match(/moduleCount: (\d+)/)?.[1]);
+  if (count !== ids.length) fails.push(`${course}: courses.ts says ${count} modules, the content has ${ids.length}`);
   for (const part of ['PLAIN', 'DEEP', 'DEPTH', 'PATTERNS', 'QUIZ']) {
     for (const id of Object.keys(d[part] || {})) if (!ids.includes(id)) fails.push(`${course}: ${part}.${id} has no module`);
   }
