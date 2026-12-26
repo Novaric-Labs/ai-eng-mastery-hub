@@ -88,7 +88,7 @@ export type CourseState = {
   markRead: (id: string) => void;
   recordQuiz: (id: string, score: number) => void;
   recordExam: (bid: string, score: number) => void;
-  gradeCard: (idx: number, grade: number, today: string) => void;
+  gradeCard: (key: string, grade: number, today: string) => void;
   setScen: (id: string, grade: "nailed" | "partial" | "missed") => void;
   setScenNote: (id: string, note: string) => void;
   markTour: (key: string) => void;
@@ -207,14 +207,14 @@ export function createCourseStore(init: StoreInit) {
         };
       }),
 
-    gradeCard: (idx, grade, today) =>
+    gradeCard: (key, grade, today) =>
       set((s) => {
-        const st = cardState(s.S, idx, today);
+        const st = cardState(s.S, key, today);
         const box = grade === 0 ? 0 : grade === 1 ? Math.max(0, st.box) : grade === 2 ? Math.min(st.box + 1, 3) : 3;
         const d = new Date(today + "T00:00:00Z");
         d.setUTCDate(d.getUTCDate() + INTERVALS[box]);
         return {
-          S: { ...s.S, cards: { ...s.S.cards, [idx]: { box, due: d.toISOString().slice(0, 10) } } },
+          S: { ...s.S, cards: { ...s.S.cards, [key]: { box, due: d.toISOString().slice(0, 10) } } },
         };
       }),
 

@@ -4,9 +4,9 @@ import { useCallback, useEffect, useState } from "react";
 import { useCourseStore } from "./StoreProvider";
 import Html from "./Html";
 import Paywall from "./Paywall";
-import { dueCards, lockedCardCount, unlockedCards } from "@/lib/course";
+import { type Card, dueCards, lockedCardCount, masteredCardCount, unlockedCards } from "@/lib/course";
 
-type QItem = { c: { m: string; f: string; b: string }; i: number };
+type QItem = { c: Card; key: string };
 type Sess = { knew: number; missed: number; n: number; done: boolean };
 
 export default function Flashcards() {
@@ -42,7 +42,7 @@ export default function Flashcards() {
     (knew: boolean) => {
       const cur = queue[0];
       if (!cur) return;
-      gradeCard(cur.i, knew ? 2 : 0, today);
+      gradeCard(cur.key, knew ? 2 : 0, today);
       setSess((p) =>
         p
           ? {
@@ -88,9 +88,7 @@ export default function Flashcards() {
   const locked = lockedCardCount(course, S);
   const totalMods = course.catalog.length;
   const readMods = Object.keys(S.read ?? {}).filter((k) => S.read?.[k]).length;
-  const mastered = course.cards.filter(
-    (c, i) => S.read?.[c.m] && (S.cards?.[i]?.box ?? 0) >= 3,
-  ).length;
+  const mastered = masteredCardCount(course, S);
   const pct = Math.round((readMods / totalMods) * 100);
 
   // session summary

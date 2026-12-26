@@ -58,6 +58,14 @@ for (const { course, json } of picked) {
       if (/[a-z)]s[+*][a-z(]|(^|[^\\a-z])d\{\d/.test(m[2])) fails.push(`${course} ${id}: regex may have lost its backslashes: ${m[0].slice(0, 70)}`);
     }
   }
+  // Learners' flashcard progress is saved under these ids: never reuse or renumber one.
+  const cardIds = new Set();
+  d.CARDS.forEach((c, i) => {
+    if (c.id === undefined || c.id === '') fails.push(`${course} card ${i}: no id`);
+    else if (cardIds.has(String(c.id))) fails.push(`${course} card ${i}: duplicate id ${c.id}`);
+    cardIds.add(String(c.id));
+    if (!ids.includes(c.m)) fails.push(`${course} card ${i}: unknown module ${c.m}`);
+  });
   for (const part of ['PLAIN', 'DEEP', 'DEPTH', 'PATTERNS', 'QUIZ']) {
     for (const id of Object.keys(d[part] || {})) if (!ids.includes(id)) fails.push(`${course}: ${part}.${id} has no module`);
   }

@@ -15,6 +15,7 @@ import {
   currentStreak,
   fmtMin,
   levelInfo,
+  masteredCardCount,
   modMastered,
   modQuizBest,
   rankFor,
@@ -37,9 +38,7 @@ export default function Dashboard() {
   const read = course.catalog.filter((m) => S.read?.[m.id]).length;
   const examsPassed = course.blocks.filter((b) => S.exams?.[b.id]?.passed).length;
   const unlockedTotal = unlockedCards(course, S).length;
-  const cardsKnown = (course.cards ?? []).filter(
-    (c, i) => S.read?.[c.m] && (S.cards?.[i]?.box ?? 0) >= 3,
-  ).length;
+  const cardsKnown = masteredCardCount(course, S);
   const scenDone = Object.keys(S.scen ?? {}).length;
   const scenTotal = course.scenarios?.length ?? 0;
   const pct = Math.round((100 * mastered) / total);
