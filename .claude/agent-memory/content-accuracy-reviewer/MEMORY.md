@@ -1,3 +1,6 @@
+- [Coverage map](coverage-map.md) — topics each course should teach, status on main, ranked gaps; start here for coverage reviews
+- [AI Engineering course](ai-eng-course.md) — recurring errors, house rules and review history for content/content.json
+- [Review environment](review-environment.md) — Python, blocked hosts, search limits and fallbacks
 - [AI Foundations course facts](ai-foundations-course.md) — source-of-truth and brittle-claim notes for content/ai-foundations.json + its prefaces
 - [Vendor doc URL currency](vendor-doc-urls.md) — known redirects/dead links for OpenAI + Anthropic docs cited in courses
 - [Using Claude course facts](using-claude-course.md) — verified source-of-truth for content/using-claude.json (Cowork/Code/Chat, plans, Chrome beta)
