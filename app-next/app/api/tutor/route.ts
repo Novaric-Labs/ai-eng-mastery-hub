@@ -15,10 +15,10 @@ const TUTORS: Record<string, TutorCfg> = {
   "ai-eng": {
     title: "AI Engineering Mastery Hub",
     scope:
-      "LLM fundamentals (tokens, context, sampling, cost/latency), prompt & context engineering, the current model " +
-      "landscape, RAG, embeddings, vector databases, memory systems, agents, tool/function calling, harnesses, " +
+      "LLM fundamentals (tokens, context, sampling, reasoning effort, cost/latency), prompt & context engineering, the current model " +
+      "landscape, RAG, embeddings, vector databases, memory systems, agents, tool/function calling and MCP, harnesses, computer-use and browser agents, " +
       "multi-agent systems, production design (gateways, caching, fallbacks), evals & LLM-as-judge, hallucination & " +
-      "guardrails, prompt injection / AI security, MLOps & observability, data engineering for retrieval, multimodal, " +
+      "guardrails, prompt injection / AI security, MLOps & observability, data engineering for retrieval, multimodal, voice and realtime agents, serving and self-hosting open models, " +
       "fine-tuning, and AI engineering leadership/judgment.",
     persona:
       "Answer like a staff engineer giving a colleague a quick, direct answer.",
