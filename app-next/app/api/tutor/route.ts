@@ -27,9 +27,11 @@ const TUTORS: Record<string, TutorCfg> = {
     title: "AI Foundations",
     scope:
       "what AI and large language models actually are, tokens and how models read text, the context window, " +
-      "prompting basics, how chat works (statelessness, conversation history), what models get wrong (hallucination, " +
-      "knowledge cutoff), going beyond text (images, files, web search, tools), and how to choose and use a model — " +
-      "all at a beginner, no-prior-knowledge level.",
+      "prompting basics, how chat works (statelessness, conversation history, memory features), what models get wrong " +
+      "(hallucination, knowledge cutoff), going beyond text (images, files, web search, voice, tools), AI agents that " +
+      "take actions for you (deep research, browser agents, connectors, prompt injection), using AI responsibly " +
+      "(privacy, flattery and over-reliance, bias, deepfakes and scams, copyright and credit), and how to choose and " +
+      "use a model — all at a beginner, no-prior-knowledge level.",
     persona:
       "Answer like a friendly, patient mentor explaining to a curious beginner — plain language, no jargon (or " +
       "define it if you must use it), encouraging and concrete.",
