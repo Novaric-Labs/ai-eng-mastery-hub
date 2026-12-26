@@ -2,14 +2,19 @@ import { NextResponse } from "next/server";
 import { supabaseServer } from "@/lib/supabase/server";
 import { supabaseAdmin } from "@/lib/supabase/admin";
 import { buildCourse, courseComplete, completionSummary } from "@/lib/course";
+import { hasCourseAccess } from "@/lib/entitlement";
 import type { ContentRow, ProgressState } from "@/lib/types";
 
 export const dynamic = "force-dynamic";
 
 // Issue (or return the already-issued) completion certificate for a course.
-// The server NEVER trusts the client about completion: it rebuilds the course
-// from content + the caller's own progress row and re-checks courseComplete()
-// before issuing. Idempotent — one certificate per (user, course, tier).
+// An already-issued certificate is always handed back: it stays valid if the
+// membership lapses or the course later gains modules. A new one needs both:
+//  1. Access to THIS course. Certificates are publicly verifiable, so a free
+//     account must not be able to mint one.
+//  2. Completion, re-checked against content and the caller's progress row. The
+//     browser writes that row, so this stops mistakes, not deliberate forgery.
+// Idempotent — one certificate per (user, course, tier).
 export async function POST(req: Request) {
   const body = (await req.json().catch(() => null)) as { course?: unknown } | null;
   const course = typeof body?.course === "string" ? body.course : "";
@@ -26,6 +31,23 @@ export async function POST(req: Request) {
   }
 
   const admin = supabaseAdmin();
+  const tier = "completion";
+
+  const { data: existing } = await admin
+    .from("certificates")
+    .select("id")
+    .eq("user_id", user.id)
+    .eq("course_id", course)
+    .eq("tier", tier)
+    .maybeSingle();
+  if (existing) {
+    return NextResponse.json({ id: existing.id });
+  }
+
+  if (!(await hasCourseAccess(supabase, user, course))) {
+    return NextResponse.json({ error: "not entitled" }, { status: 403 });
+  }
+
   const [{ data: rows }, { data: prog }] = await Promise.all([
     // Content (blocks + catalog are public; admin read also covers paid rows).
     admin.from("content").select("id,tier,data").eq("course_id", course),
@@ -41,20 +63,6 @@ export async function POST(req: Request) {
   const S = (prog?.state ?? {}) as ProgressState;
   if (!courseComplete(built, S)) {
     return NextResponse.json({ error: "course not complete" }, { status: 400 });
-  }
-
-  const tier = "completion";
-
-  // Idempotent: hand back the existing certificate if already issued.
-  const { data: existing } = await admin
-    .from("certificates")
-    .select("id")
-    .eq("user_id", user.id)
-    .eq("course_id", course)
-    .eq("tier", tier)
-    .maybeSingle();
-  if (existing) {
-    return NextResponse.json({ id: existing.id });
   }
 
   const recipient =

@@ -26,7 +26,13 @@ export default function CertificateClaim() {
         window.open(`/cert/${d.id}`, "_blank", "noopener");
         return;
       }
-      setErr(d.error === "course not complete" ? "Finish every block first." : "Couldn't issue your certificate. Try again.");
+      setErr(
+        d.error === "course not complete"
+          ? "Finish every block first."
+          : d.error === "not entitled"
+            ? "You need an active membership or access code for this course to claim its certificate."
+            : "Couldn't issue your certificate. Try again.",
+      );
     } catch {
       setErr("Couldn't issue your certificate. Try again.");
     } finally {

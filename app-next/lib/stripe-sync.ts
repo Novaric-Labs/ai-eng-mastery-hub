@@ -54,6 +54,30 @@ export function subscriptionRow(sub: Stripe.Subscription, userId: string) {
   };
 }
 
+/** Every subscription of these customers, in any state. A deleted customer has none. */
+export async function listSubscriptions(
+  stripe: Stripe,
+  customerIds: string[],
+): Promise<Stripe.Subscription[]> {
+  const lists = await Promise.all(
+    customerIds.map((customer) =>
+      stripe.subscriptions
+        .list({ customer, status: "all", limit: 100 })
+        .autoPagingToArray({ limit: 1000 })
+        .catch((e) => {
+          if (e?.code === "resource_missing") return [];
+          throw e;
+        }),
+    ),
+  );
+  return lists.flat();
+}
+
+// States in which Stripe can still charge on its own (past_due and unpaid
+// resume when a payment succeeds). Wider than "can use the content now".
+const BILLABLE = ["active", "trialing", "past_due", "unpaid"];
+export const canStillBill = (sub: Stripe.Subscription) => BILLABLE.includes(sub.status);
+
 // When backfilling from a customer's subscriptions, pick the one that represents
 // their current membership: paying states first, then most recently created.
 const STATUS_RANK: Record<string, number> = {
