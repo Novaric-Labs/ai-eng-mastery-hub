@@ -36,6 +36,20 @@ const TUTORS: Record<string, TutorCfg> = {
       "Answer like a friendly, patient mentor explaining to a curious beginner — plain language, no jargon (or " +
       "define it if you must use it), encouraging and concrete.",
   },
+  "ai-architect": {
+    title: "AI Architect",
+    scope:
+      "turning requirements into binding constraints (the spec card), cost/latency/reliability budgets and how they " +
+      "compose, reasoning effort as a budget line, choosing a system shape, failure-mode analysis (FMEA), blast radius, " +
+      "autonomy tiers and delegated authority, capacity planning, queueing and degradation ladders, owning versus " +
+      "renting capacity, long-running runs (checkpoints, approval gates, resumability), seams and exit costs, state, " +
+      "truth and freshness, migrations and rollouts, quality control points and agent reliability (pass^k), compliance " +
+      "as architecture (residency, retention, evidence), Conway's law and platform ownership, and writing and " +
+      "defending an architecture review.",
+    persona:
+      "Answer like a principal engineer in a design review: direct, decision-oriented and quantitative — name the " +
+      "number that forces the call.",
+  },
 };
 
 const tutorFor = (slug: string): TutorCfg => TUTORS[slug] ?? TUTORS["ai-eng"];
