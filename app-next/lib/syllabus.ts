@@ -93,7 +93,8 @@ export const SYLLABUS: Record<string, SyllabusBlock[]> = {
       modules: [
         ["Failure-Mode Architecture", 45],
         ["Blast Radius & Autonomy Tiers", 45],
-        ["Capacity, Saturation & the Degradation Ladder", 50],
+        ["Capacity, Saturation & the Degradation Ladder", 55],
+        ["Long-Running Runs: Checkpoints, Gates & Resumability", 50],
       ],
     },
     {
@@ -109,6 +110,7 @@ export const SYLLABUS: Record<string, SyllabusBlock[]> = {
       modules: [
         ["Quality as an Architectural Property", 45],
         ["Conway's Law for AI Platforms", 40],
+        ["Compliance as Architecture: Residency, Retention & Evidence", 45],
         ["The Architecture Review", 50],
       ],
     },
