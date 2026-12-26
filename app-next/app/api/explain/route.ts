@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { supabaseServer } from "@/lib/supabase/server";
 import { hasFullAccess } from "@/lib/entitlement";
-import { anthropic, HAIKU, textOf } from "@/lib/anthropic";
+import { anthropic, declined, HAIKU, NO_THINKING, textOf } from "@/lib/anthropic";
 import { rateLimit, tooManyRequests } from "@/lib/ratelimit";
 
 export const runtime = "nodejs";
@@ -12,6 +12,7 @@ export const runtime = "nodejs";
 const TONE: Record<string, string> = {
   "ai-eng": "Keep it sharp and technically precise.",
   "ai-foundations": "Keep it warm, plain-English, and free of jargon.",
+  "ai-architect": "Keep it precise and decision-oriented; show the numbers behind the call.",
 };
 
 export async function POST(req: Request) {
@@ -55,10 +56,13 @@ export async function POST(req: Request) {
   try {
     const message = await client.messages.create({
       model: HAIKU,
-      max_tokens: 160,
+      max_tokens: 210,
+      thinking: NO_THINKING,
       system,
       messages: [{ role: "user", content: prompt }],
     });
+    if (declined(message))
+      return NextResponse.json({ error: "The AI can't explain this one. The module's lesson covers it." }, { status: 422 });
     return NextResponse.json({ explanation: textOf(message) });
   } catch {
     return NextResponse.json({ error: "Couldn't generate an explanation — try again." }, { status: 502 });

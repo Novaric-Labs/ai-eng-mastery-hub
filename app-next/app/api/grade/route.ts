@@ -2,7 +2,7 @@ import { NextResponse } from "next/server";
 import { supabaseServer } from "@/lib/supabase/server";
 import { supabaseAdmin } from "@/lib/supabase/admin";
 import { hasFullAccess } from "@/lib/entitlement";
-import { anthropic, HAIKU, textOf } from "@/lib/anthropic";
+import { anthropic, declined, HAIKU, NO_THINKING, textOf } from "@/lib/anthropic";
 import { rateLimit, tooManyRequests } from "@/lib/ratelimit";
 import type { Scenario } from "@/lib/course";
 
@@ -53,6 +53,10 @@ export async function POST(req: Request) {
       persona: "a warm, encouraging tutor coaching a beginner",
       rubric: "clear thinking and grasp of the core idea",
     },
+    "ai-architect": {
+      persona: "a principal engineer chairing an architecture review",
+      rubric: "the decision committed to and whether the numbers justify it",
+    },
   };
   const grader = GRADERS[course] ?? GRADERS["ai-eng"];
 
@@ -73,10 +77,16 @@ export async function POST(req: Request) {
   try {
     const message = await client.messages.create({
       model: HAIKU,
-      max_tokens: 600,
+      max_tokens: 800,
+      thinking: NO_THINKING,
       system,
       messages: [{ role: "user", content: prompt }],
     });
+    if (declined(message))
+      return NextResponse.json(
+        { error: "The AI can't grade this answer. Compare it with the model answer instead." },
+        { status: 422 },
+      );
     const raw = textOf(message);
     const json = raw.slice(raw.indexOf("{"), raw.lastIndexOf("}") + 1);
     const parsed = JSON.parse(json) as {
