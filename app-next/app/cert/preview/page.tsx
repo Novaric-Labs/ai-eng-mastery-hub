@@ -30,8 +30,8 @@ export default function CertificatePreview() {
           tierLabel={CERT_TIER_LABEL.completion}
           issuedAt="2026-06-20T00:00:00.000Z"
           summary={{
-            modulesMastered: 21,
-            modulesTotal: 21,
+            modulesMastered: 25,
+            modulesTotal: 25,
             examsPassed: 6,
             examsTotal: 6,
             examAvg: 92,
