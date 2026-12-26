@@ -196,6 +196,23 @@ export const PREFACES = {
     ],
   },
 
+  coding: {
+    title: "Done is a claim",
+    caption: "A short preface — why working with coding agents is about briefs and proof, not typing speed.",
+    segments: [
+      { say: "In a 2025 trial, experienced developers took nineteen percent longer on tasks where they could use AI. Afterwards, they still believed it had made them about twenty percent faster.",
+        slide: { kicker: "Felt vs measured", lines: ["Felt *20% faster*.", "Measured *19% slower*."] } },
+      { say: "The tools have improved a lot since then. The lesson has not changed: feeling fast is not evidence, and neither is an agent telling you it is done.",
+        slide: { kicker: "The catch", lines: ["Feeling fast isn't proof.", "*\"Done\"* is a claim."] } },
+      { say: "Think of a coding agent as a fast contractor who starts every job with no memory of the last one. It needs a clear brief, a few house rules, and a way to check the work.",
+        slide: { kicker: "The mental model", lines: ["A fast contractor.", "*No memory* of the last job."] } },
+      { say: "So write down what correct means before it starts. Turn that into tests it can't change. And let a check, not the agent, decide when the work is finished.",
+        slide: { kicker: "The routine", lines: ["Brief. Build.", "*Check. Review.*"] } },
+      { say: "This module is that routine: when to write a spec, what belongs in an instruction file, how to review code you didn't write, and how many agents your team can really handle.",
+        slide: { kicker: "Working with Coding Agents", lines: ["Specs in.", "*Evidence out.*"] } },
+    ],
+  },
+
   computer: {
     title: "When the only interface is a screen",
     caption: "A short preface — why agents that drive screens are useful, slow, and the most exposed to hijacking.",

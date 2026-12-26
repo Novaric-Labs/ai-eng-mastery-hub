@@ -48,15 +48,15 @@ export const COURSES: CourseMeta[] = [
     title: "AI Engineering Mastery Hub",
     subtitle: "The real production job — RAG, agents, harnesses, evals, and the judgment to ship.",
     blurb:
-      "The deep, hands-on course: 24 modules across foundations, RAG, agents, production, and advanced engineering. Concepts, mechanics, runnable code patterns, quizzes, spaced-repetition flashcards, and real production scenarios.",
+      "The deep, hands-on course: 25 modules across foundations, RAG, agents, production, and advanced engineering. Concepts, mechanics, runnable code patterns, quizzes, spaced-repetition flashcards, and real production scenarios.",
     bestFor: [
       "Engineers & PMs who can code a little",
       "People shipping LLM features at work",
       "Anyone past prompt tricks who wants the real job",
     ],
     level: "Intermediate",
-    estHours: "26–38 hrs",
-    moduleCount: 24,
+    estHours: "27–39 hrs",
+    moduleCount: 25,
     status: "live",
     accent: "#5b8cff",
   },

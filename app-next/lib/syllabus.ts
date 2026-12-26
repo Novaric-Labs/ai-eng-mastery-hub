@@ -52,6 +52,7 @@ export const SYLLABUS: Record<string, SyllabusBlock[]> = {
         ["AI Agents", 40],
         ["Tool / Function Calling", 40],
         ["Agent Harnesses", 45],
+        ["Working with Coding Agents", 40],
         ["Computer-Use & Browser Agents", 35],
         ["Multi-Agent Systems", 35],
       ],
