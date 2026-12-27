@@ -16,8 +16,30 @@ export async function hasActiveMembership(
   return paying && live;
 }
 
+// Access to ONE course's paid content: a membership unlocks every course, a
+// per-course grant (access code / comp) only its own. Use this, not
+// hasFullAccess, wherever the service role reads a specific course's paid rows
+// or vouches for that course (grading, videos, certificates).
+export async function hasCourseAccess(
+  supabase: SupabaseClient,
+  user: { email?: string | null } | null,
+  course: string,
+): Promise<boolean> {
+  if (!user || !course) return false;
+  if (isAdmin(user.email)) return true;
+  if (await hasActiveMembership(supabase)) return true;
+  const { data } = await supabase
+    .from("entitlements")
+    .select("course_id")
+    .eq("course_id", course)
+    .eq("active", true)
+    .limit(1);
+  return !!data && data.length > 0;
+}
+
 // Full access = an active membership, a per-course grant (access code/comp), OR
-// an admin/owner. Used by server features that gate on payment (tutor, grading).
+// an admin/owner. Used by course-agnostic features that gate on payment (tutor,
+// explain).
 export async function hasFullAccess(
   supabase: SupabaseClient,
   user: { email?: string | null } | null,
@@ -26,7 +48,7 @@ export async function hasFullAccess(
   if (isAdmin(user.email)) return true;
   if (await hasActiveMembership(supabase)) return true;
   // ANY active per-course grant (access code / comp) unlocks these global,
-  // course-agnostic features (tutor / grade / explain / video). Must tolerate
+  // course-agnostic features (tutor / explain). Must tolerate
   // multiple entitlement rows now that a user can own more than one course —
   // .maybeSingle() would error on 2+ rows, so select-limit-1 and test presence.
   const { data } = await supabase

@@ -8,9 +8,9 @@ import { tooSoon } from "@/lib/anthropic";
 //
 // FALLBACK: if UPSTASH_REDIS_REST_URL / UPSTASH_REDIS_REST_TOKEN are NOT set
 // (dev/preview, or prod before infra is provisioned), this module NO-OPs the
-// Redis layer and falls back to the existing in-memory per-user cooldown
-// (`tooSoon`). It NEVER throws on missing env, and a Redis outage fails OPEN to
-// the cooldown so the app keeps working. Merging this before infra exists is safe.
+// Redis layer and falls back to the same limits counted in memory, plus a short
+// cooldown (`tooSoon`). Each server instance counts separately, so the worst case
+// is limit × instances. It NEVER throws on missing env or a Redis outage.
 
 export type Kind = "tutor" | "explain" | "grade";
 
@@ -84,8 +84,8 @@ function getLimiters(): Partial<Record<Kind, Limiter>> | null {
  *
  * - With Upstash configured: enforces the shared sliding-window limit and, on
  *   reject, returns the seconds until the window resets for `Retry-After`.
- * - Without Upstash (or on Redis error): falls back to the in-memory per-user
- *   cooldown and never throws.
+ * - Without Upstash (or on Redis error): applies the same limits per server
+ *   instance and never throws.
  */
 export async function rateLimit(userId: string, kind: Kind): Promise<RateResult> {
   const ls = getLimiters();
@@ -96,14 +96,28 @@ export async function rateLimit(userId: string, kind: Kind): Promise<RateResult>
       const retryAfter = Math.max(1, Math.ceil((reset - Date.now()) / 1000));
       return { ok: false, retryAfter };
     } catch {
-      // Redis hiccup: fail open to the cooldown rather than blocking users.
+      // Redis hiccup: fall back to this instance's own count.
     }
   }
 
-  // Fallback: in-memory per-user cooldown (per serverless instance).
-  if (tooSoon(userId, COOLDOWN_MS[kind])) {
+  return localLimit(userId, kind);
+}
+
+const WINDOW_MS = 60_000; // matches the "1 m" windows above
+const recent = new Map<string, number[]>(); // "kind:user" -> request times
+
+function localLimit(userId: string, kind: Kind): RateResult {
+  const now = Date.now();
+  if (recent.size > 5000)
+    for (const [k, t] of recent) if (now - t[t.length - 1] >= WINDOW_MS) recent.delete(k);
+
+  const key = `${kind}:${userId}`;
+  const hits = (recent.get(key) ?? []).filter((t) => now - t < WINDOW_MS);
+  if (hits.length >= LIMITS[kind].tokens)
+    return { ok: false, retryAfter: Math.max(1, Math.ceil((hits[0] + WINDOW_MS - now) / 1000)) };
+  if (tooSoon(userId, COOLDOWN_MS[kind]))
     return { ok: false, retryAfter: Math.ceil(COOLDOWN_MS[kind] / 1000) };
-  }
+  recent.set(key, [...hits, now]);
   return { ok: true };
 }
 

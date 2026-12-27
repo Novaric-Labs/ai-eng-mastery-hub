@@ -41,6 +41,11 @@ export default function PlanPicker() {
         location.href = "/login?next=/pricing";
         return;
       }
+      if (res.status === 409) {
+        setBusy(null);
+        setMsg("You already have a membership, possibly waiting on a payment retry. Manage it from your account page.");
+        return;
+      }
       if (d.url) {
         location.href = d.url;
         return;

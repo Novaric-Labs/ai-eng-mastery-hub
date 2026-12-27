@@ -2,7 +2,7 @@ import { NextResponse } from "next/server";
 import Stripe from "stripe";
 import { supabaseServer } from "@/lib/supabase/server";
 import { supabaseAdmin } from "@/lib/supabase/admin";
-import { subscriptionRow, pickPrimarySubscription } from "@/lib/stripe-sync";
+import { listSubscriptions, subscriptionRow, pickPrimarySubscription } from "@/lib/stripe-sync";
 
 export const runtime = "nodejs";
 
@@ -43,16 +43,7 @@ export async function POST() {
   }
 
   // Gather subscriptions across the matched customers and pick the primary one.
-  const all: Stripe.Subscription[] = [];
-  for (const cid of customerIds) {
-    const subs = await stripe.subscriptions.list({
-      customer: cid,
-      status: "all",
-      limit: 10,
-    });
-    all.push(...subs.data);
-  }
-  const primary = pickPrimarySubscription(all);
+  const primary = pickPrimarySubscription(await listSubscriptions(stripe, customerIds));
   if (!primary) {
     return NextResponse.json({ ok: true, synced: false });
   }
