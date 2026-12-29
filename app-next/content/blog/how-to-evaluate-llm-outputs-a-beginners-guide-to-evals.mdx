@@ -1,0 +1,90 @@
+---
+title: "How to Evaluate LLM Outputs: A Beginner's Guide to Evals"
+description: "Learn how to evaluate LLM outputs with evals: build a small test set, pick the right graders, and catch regressions before your users do."
+date: "2026-12-29"
+author: "Novacademy"
+tags: ["Evals", "LLM", "Testing"]
+draft: false
+---
+
+You tweak a prompt, try three examples, and they all look great. You ship it. A week later, a user finds a case that's now worse than before. Sound familiar?
+
+The fix is **evals**: a repeatable way to measure whether your LLM feature is actually working. They're to LLM apps what automated tests are to regular software.
+
+## What is an eval?
+
+An eval is simple at its core:
+
+1. A set of **inputs** (real or realistic examples).
+2. A way to **run** your system on each one.
+3. A way to **grade** each output.
+
+Run it, get a score, change something, run it again. That loop is what turns "it feels better" into "it is better."
+
+## Why you can't just eyeball it
+
+LLM outputs are non-deterministic and open-ended, so ordinary unit tests like `assert output == expected` rarely work. Eyeballing doesn't scale either:
+
+- You only ever look at a handful of examples.
+- You remember the ones you tried, not the ones that quietly broke.
+- Every prompt, model, or retrieval change can shift behavior in places you aren't looking.
+
+## Step 1: Build a small test set
+
+Start smaller than you think. Twenty to fifty well-chosen examples beat thousands of sloppy ones. Good sources:
+
+- Real user questions or logs (with sensitive data removed).
+- Cases that have already failed in the past.
+- Edge cases: empty input, very long input, ambiguous requests, things the system should refuse.
+
+Write down what a good answer looks like for each. Even a rough note like "must mention the refund window" is a start.
+
+## Step 2: Choose how to grade
+
+There are three common graders, and most real eval suites mix them.
+
+| Grader | Best for | Watch out for |
+| --- | --- | --- |
+| **Code-based checks** | Format, required fields, exact facts, valid JSON | Too rigid for open-ended text |
+| **LLM-as-judge** | Tone, helpfulness, faithfulness to a source | The judge can be biased or wrong |
+| **Human review** | Ground truth, calibrating the other graders | Slow and expensive |
+
+Use code checks wherever you can, because they're cheap, fast, and deterministic. Reach for an LLM judge when quality can't be expressed as a rule, and spot-check its verdicts against your own judgment.
+
+## Step 3: Keep the grader honest
+
+An LLM judge is just another prompt, so it needs testing too. Give it a clear rubric, ask for a short reason before the score, and compare its grades with a human's on a sample. If they disagree a lot, fix the rubric before trusting the numbers.
+
+Here's the shape of a minimal eval loop:
+
+```python
+results = []
+for case in test_cases:
+    output = my_app(case["input"])
+    passed = grade(output, case["criteria"])
+    results.append({"case": case["id"], "passed": passed})
+
+score = sum(r["passed"] for r in results) / len(results)
+print(f"Pass rate: {score:.0%}")
+```
+
+`my_app` and `grade` are yours to define. The point is the loop: same cases, same grader, every time.
+
+## Step 4: Run it on every change
+
+Evals pay off when they're routine. Re-run them whenever you change a prompt, swap models, adjust retrieval, or update tools. Track the score over time, and when a case fails, read the actual output. The failures tell you what to fix next, and good failing cases belong in your test set permanently.
+
+If you're evaluating a RAG system, grade retrieval and generation separately so you know which half is broken. We cover those failure points in [RAG, Explained by What Actually Breaks in Production](/blog/rag-what-breaks-in-production).
+
+> Rule of thumb: **every bug you fix becomes a test case.** Your eval set should grow from real failures, not just from imagination.
+
+## Common beginner mistakes
+
+- **Testing only the happy path.** Include the awkward inputs.
+- **One vague metric.** "Quality: 7/10" hides what's wrong. Grade specific, named criteria.
+- **Overfitting to the test set.** If you tune a prompt until every case passes, keep a few held-out cases you never tune against.
+- **Never looking at outputs.** Scores guide you, but reading real outputs is how you learn.
+
+---
+
+Evals are the habit that separates demos from dependable AI products. If you want hands-on practice building eval suites for RAG systems and agents, that's a core part of our [courses](/pricing). Deciding between architectures first? Read [AI Agents vs. Workflows](/blog/agents-vs-workflows).
