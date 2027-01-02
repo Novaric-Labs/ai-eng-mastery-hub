@@ -51,11 +51,41 @@ export type Patterns = {
   debug: [string, string, string][];
 };
 
+/** Something to try inside a step. Authored as data, so any module can use it. */
+export type Activity = { ask: string } & (
+  | {
+      kind: "compare";
+      groups: { label: string; opts: string[] }[];
+      /** Number the items; `cut` marks where the list stops reaching the model. */
+      ranked?: boolean;
+      cut?: number;
+      /** Keyed by the chosen option of each group, e.g. "0-2". */
+      views: Record<string, { items: { t: string; mark?: string; bad?: boolean; n?: number }[]; note: string; ok: boolean }>;
+    }
+  | { kind: "flow"; groups: { label: string; stages: { name: string; does: string; fails: string }[] }[] }
+  | { kind: "bars"; unit: string; start: number; adds: [string, number][]; note: string }
+);
+
+/** One idea of a step-by-step lesson. */
+export type Step = {
+  title: string;
+  scene: string;
+  q: string;
+  /** [option, feedback when picked] */
+  o: [string, string][];
+  a: number;
+  say: string;
+  try?: Activity;
+  key: string;
+};
+
 export type ModuleBundle = {
   mod: ModuleFull;
   deep: Deep | null;
   depth: Depth | null;
   patterns: Patterns | null;
+  /** Present on modules that have a step-by-step lesson. */
+  steps?: Step[];
 };
 
 // Per-module preface video. Only modules that genuinely benefit get an entry,

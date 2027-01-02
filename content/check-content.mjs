@@ -73,7 +73,19 @@ for (const { course, json } of picked) {
   if (listed.join('\n') !== d.MODULES.map((m) => `${m.title}|${m.estMin}`).join('\n')) fails.push(`${course}: app-next/lib/syllabus.ts does not match the modules`);
   const count = Number(site('courses.ts').split(`slug: "${course}"`)[1]?.match(/moduleCount: (\d+)/)?.[1]);
   if (count !== ids.length) fails.push(`${course}: courses.ts says ${count} modules, the content has ${ids.length}`);
-  for (const part of ['PLAIN', 'DEEP', 'DEPTH', 'PATTERNS', 'QUIZ']) {
+  for (const [id, steps] of Object.entries(d.STEPS || {})) {
+    steps.forEach((s, i) => {
+      const at = `${course} STEPS.${id}[${i}]`;
+      for (const k of ['title', 'scene', 'q', 'say', 'key']) if (!s[k]) fails.push(`${at}: ${k} is missing`);
+      if (!(s.o?.length > 1) || s.o.some((o) => o.length !== 2 || !o[0] || !o[1])) fails.push(`${at}: every option needs text and feedback`);
+      if (!s.o?.[s.a]) fails.push(`${at}: the answer is not one of the options`);
+      if (s.try?.kind === 'compare') {
+        const keys = s.try.groups.reduce((acc, g) => acc.flatMap((a) => g.opts.map((_, n) => [...a, n])), [[]]).map((k) => k.join('-'));
+        for (const k of keys) if (!s.try.views[k]?.items?.length || !s.try.views[k].note) fails.push(`${at}: no view for choice ${k}`);
+      } else if (s.try && !['flow', 'bars'].includes(s.try.kind)) fails.push(`${at}: unknown activity ${s.try.kind}`);
+    });
+  }
+  for (const part of ['PLAIN', 'DEEP', 'DEPTH', 'PATTERNS', 'QUIZ', 'STEPS']) {
     for (const id of Object.keys(d[part] || {})) if (!ids.includes(id)) fails.push(`${course}: ${part}.${id} has no module`);
   }
   strings(d, '', (s, path) => {

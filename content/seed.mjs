@@ -56,7 +56,8 @@ function buildRows({ json, sample, videos }) {
       mod: m,
       deep: d.DEEP[m.id] || null,
       depth: d.DEPTH[m.id] || null,
-      patterns: d.PATTERNS[m.id] || null
+      patterns: d.PATTERNS[m.id] || null,
+      ...(d.STEPS?.[m.id] && { steps: d.STEPS[m.id] }) // step-by-step lesson, where one exists
     });
     add('quiz:' + m.id, tier, d.QUIZ[m.id] || []);
   }

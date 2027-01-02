@@ -1,8 +1,10 @@
 "use client";
 
+import { useState } from "react";
 import { BookOpen, Wrench, Library, Code, Lock, Zap, ArrowRight, Check } from "lucide-react";
 import { useCourseStore } from "./StoreProvider";
 import HtmlRaw from "./Html";
+import LessonSteps from "./LessonSteps";
 import Paywall from "./Paywall";
 import SectionRail from "./SectionRail";
 import VideoPreface from "./VideoPreface";
@@ -102,6 +104,9 @@ export default function ModuleView({ id }: { id: string }) {
 
   const L = labelsFor(courseSlug);
 
+  // The module whose full reference is open below its step-by-step lesson.
+  const [refOpen, setRefOpen] = useState<string | null>(null);
+
   // Delegated handler: a click on any linkified tab mention jumps to that tab.
   const onContentClick = (e: React.MouseEvent) => {
     const el = (e.target as HTMLElement).closest<HTMLElement>("button.tablink[data-tab]");
@@ -185,9 +190,12 @@ export default function ModuleView({ id }: { id: string }) {
     ...(dp ? [{ id: "sec-artic", label: "Articulation" }] : []),
   ];
 
-  const learn = (
+  const steps = bundle.steps;
+  const showRef = !steps || refOpen === id;
+
+  const reference = (
     <>
-      {videoEl}
+      {!steps && videoEl}
       {plain && (
         <div id="sec-why" className="card" style={{ borderColor: "var(--teal)" }}>
           <b style={{ color: "var(--teal)" }}>In plain English</b>
@@ -294,6 +302,24 @@ export default function ModuleView({ id }: { id: string }) {
     </>
   );
 
+  const learn = steps ? (
+    <>
+      <LessonSteps key={id} id={id} steps={steps} intro={videoEl} />
+      <button
+        type="button"
+        className="ls-more"
+        aria-expanded={showRef}
+        onClick={() => setRefOpen(showRef ? null : id)}
+      >
+        <BookOpen size={17} strokeWidth={1.75} aria-hidden />
+        {showRef ? "Hide the full reference" : "Go deeper: open the full reference"}
+      </button>
+      {showRef && reference}
+    </>
+  ) : (
+    reference
+  );
+
   const apply = d && (
     <>
       <h3>Worked example</h3>
@@ -367,6 +393,9 @@ export default function ModuleView({ id }: { id: string }) {
   const body =
     tab === "apply" ? apply : tab === "res" ? res : tab === "code" ? code : learn;
 
+  // While stepping through a lesson, its own buttons lead; these step back.
+  const guided = !!steps && !showRef && body === learn;
+
   const inner = (
     <div className="page" onClick={onContentClick}>
       {header}
@@ -382,13 +411,13 @@ export default function ModuleView({ id }: { id: string }) {
           : <><Code size={15} strokeWidth={1.75} /> Patterns <Lock size={13} strokeWidth={1.75} /></>, !p)}
       </div>
       {body}
-      <div className="actionbar">
-        {S.read?.[id] ? (
+      <div className={`actionbar${guided ? " is-quiet" : ""}`}>
+        {guided && !S.read?.[id] ? null : S.read?.[id] ? (
           <button className="btn green" disabled><Check size={15} strokeWidth={2} /> Read</button>
         ) : (
           <button className="btn green" onClick={() => markRead(id)}>Mark as read</button>
         )}
-        <button data-tour="quiz" className="btn" onClick={() => startQuiz(id)}>
+        <button data-tour="quiz" className={`btn${guided ? " ghost" : ""}`} onClick={() => startQuiz(id)}>
           Take quiz {best ? `(best: ${best}%)` : ""}
         </button>
         {next && (
@@ -405,7 +434,7 @@ export default function ModuleView({ id }: { id: string }) {
     return (
       <div className="mlw">
         {inner}
-        <SectionRail sections={railSections} />
+        {showRef && <SectionRail sections={railSections} />}
       </div>
     );
   }

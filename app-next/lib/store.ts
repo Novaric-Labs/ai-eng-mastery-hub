@@ -86,6 +86,7 @@ export type CourseState = {
   nextQ: () => void;
   // progress mutations (each persists via the subscribe in StoreProvider)
   markRead: (id: string) => void;
+  reachStep: (id: string, done: number) => void;
   recordQuiz: (id: string, score: number) => void;
   recordExam: (bid: string, score: number) => void;
   gradeCard: (key: string, grade: number, today: string) => void;
@@ -174,6 +175,9 @@ export function createCourseStore(init: StoreInit) {
 
     markRead: (id) =>
       set((s) => ({ S: { ...s.S, read: { ...s.S.read, [id]: true } } })),
+
+    reachStep: (id, done) =>
+      set((s) => ({ S: { ...s.S, steps: { ...s.S.steps, [id]: done } } })),
 
     recordQuiz: (id, score) =>
       set((s) => {
