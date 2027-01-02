@@ -11,7 +11,6 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { PREFACES as MASTERY } from "../data/prefaces.mjs";
 import { PREFACES as FOUNDATIONS } from "../data/prefaces-ai-foundations.mjs";
 
 const ROOT = path.resolve(fileURLToPath(import.meta.url), "../..");
@@ -20,13 +19,7 @@ const REPO = path.resolve(ROOT, "..");
 // course -> { prefaces, out, dir(id), header-note }. `dir` maps a module id to
 // the render/public subdir + the in-app src path prefix.
 const COURSES = [
-  {
-    name: "ai-eng",
-    prefaces: MASTERY,
-    out: path.join(REPO, "content", "videos.mjs"),
-    dir: (id) => id, // Mastery renders into public/<id>/
-    sourceNote: "video/data/prefaces.mjs (scripts) + rendered durations.",
-  },
+  // ai-eng is not here: it uses the animated stories now, and content/videos.mjs is edited by hand.
   {
     name: "ai-foundations",
     prefaces: FOUNDATIONS,
