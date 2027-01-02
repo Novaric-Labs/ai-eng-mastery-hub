@@ -1,0 +1,17 @@
+{
+  "title": "What AI actually is",
+  "tagline": "A model writes what fits, so the true details have to come from you.",
+  "end": 47,
+  "lines": [
+    { "at": 0, "say": "Priya asks an AI app for a speech for her brother's wedding.", "caption": "Priya asks an AI app to write a speech for her brother's wedding." },
+    { "at": 4, "say": "It says the couple met at a train station, in the rain. Everyone loves it!", "caption": "It says that the couple met at a train station in the rain. Everyone loves it." },
+    { "at": 9.5, "say": "Then her brother says: we met at a bowling alley!", "caption": "Then her brother says, “We met at a bowling alley!”", "land": { "word": "bowling", "at": 11 } },
+    { "at": 13.5, "say": "Nobody had told the app. It just had an empty frame to fill.", "caption": "Nobody had told the app how they met. It had an empty frame to fill." },
+    { "at": 17.5, "say": "So it used what often fits a love story: a train, some rain, and one umbrella.", "caption": "So it used what often fits a love story: a train, some rain and one umbrella." },
+    { "at": 23.5, "say": "And the made-up scene looks just as real as the photos beside it.", "caption": "The made-up scene looks just as real as the photos beside it." },
+    { "at": 28.5, "say": "So tell it what really happened: a bowling alley, and he lost.", "caption": "So tell it what really happened: they met at a bowling alley, and he lost." },
+    { "at": 32.7, "say": "Now the right scene goes in!", "caption": "Now the right scene goes into the frame.", "land": { "word": "right", "at": 33.3 } },
+    { "at": 35.5, "say": "The app writes just as well as before. But this time, it has the facts.", "caption": "The app writes just as well as before, but this time it has the facts." },
+    { "at": 41, "say": "That's the AI behind these apps. It writes what fits. You bring what's true." }
+  ]
+}

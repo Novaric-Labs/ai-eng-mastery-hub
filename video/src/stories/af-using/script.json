@@ -1,0 +1,17 @@
+{
+  "title": "Putting it together",
+  "tagline": "Match the effort to the job, and keep your best for when it counts.",
+  "end": 44.2,
+  "lines": [
+    { "at": 0, "say": "One small flower needs some water. So here comes the fire truck!", "caption": "One small flower needs some water, so here comes the fire truck." },
+    { "at": 4.4, "say": "It works. But look at the gauge: the whole tank is gone.", "caption": "It works, but look at the gauge. The whole tank is gone." },
+    { "at": 8.6, "say": "Then the barn starts to smoke, and there's nothing left for it!", "caption": "Then the barn starts to smoke, and there's no water left for it.", "land": { "word": "nothing", "at": 10.8 } },
+    { "at": 13, "say": "Many AI apps have a tank too. It's called a limit, and the strongest model drains it sooner.", "caption": "Many AI apps have a limit, and the strongest model uses it up sooner." },
+    { "at": 19.4, "say": "You have one as well: your time for checking the answers.", "caption": "You have a limit as well: your time for checking the answers." },
+    { "at": 23.6, "say": "So let's rewind, and ask two questions first.", "caption": "Let's rewind, and ask two questions first." },
+    { "at": 27, "say": "How hard is the job? And what happens if it goes wrong?", "caption": "How hard is the job? What happens if it goes wrong?" },
+    { "at": 31, "say": "For the flower, a watering can is plenty.", "caption": "For the flower, a watering can is plenty." },
+    { "at": 34, "say": "So when the barn smokes, the tank is full and the truck is ready!", "caption": "When the barn smokes, the tank is full and the truck is ready." },
+    { "at": 38.4, "say": "That's how it all comes together. Match the effort to the job. And enjoy the last module!" }
+  ]
+}

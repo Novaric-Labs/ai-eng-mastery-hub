@@ -1,0 +1,16 @@
+{
+  "title": "Beyond text",
+  "tagline": "What an AI app can do depends on the tools that come with it.",
+  "end": 49.5,
+  "lines": [
+    { "at": 0, "say": "Two sisters send the same spreadsheet to two AI apps.", "caption": "Two sisters send the same spreadsheet to two AI apps." },
+    { "at": 4, "say": "Ana's app draws a chart. Rosa's app can't even open the file!", "caption": "Ana's app draws a chart, but Rosa's app can't even open the file.", "land": { "word": "Rosa's", "at": 6.2 } },
+    { "at": 8.6, "say": "So Rosa thinks she did something wrong. She didn't!", "caption": "Rosa thinks she did something wrong, but she didn't.", "land": { "word": "She", "at": 11 } },
+    { "at": 12.4, "say": "Picture each app as a van. The engine is the AI model, and both vans can have the same one.", "caption": "If each app is a van, the AI model is its engine. Both vans can have the same one.", "land": { "word": "engine", "at": 14.2 } },
+    { "at": 18.6, "say": "Now open up the back! Ana's van has tools: web search, a calculator, and a file reader.", "caption": "Ana's van has tools: web search, a calculator and a file reader.", "land": { "word": "web", "at": 21.2 } },
+    { "at": 25, "say": "Rosa's van is empty! It can talk about her budget, but it has nothing to open the file with.", "caption": "Rosa's van is empty, so it has nothing to open the file with." },
+    { "at": 31.4, "say": "So Rosa can paste in the numbers, or use an app that has the right tool.", "caption": "Rosa can paste in the numbers, or use an app that has the right tool." },
+    { "at": 36.4, "say": "But even in a full van, a tool can stay on its hook. So ask for it: please use the calculator.", "caption": "Even in a full van, a tool can stay on its hook, so ask for it.", "land": { "word": "please", "at": 40.6 } },
+    { "at": 43.4, "say": "That's why AI apps differ. Before you blame yourself, look in the back of the van." }
+  ]
+}

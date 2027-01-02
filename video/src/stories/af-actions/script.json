@@ -1,0 +1,17 @@
+{
+  "title": "When AI takes action",
+  "tagline": "Let it do the work, and keep the gate.",
+  "end": 49.5,
+  "lines": [
+    { "at": 0, "say": "Nina's family reunion is on July tenth. She asks an AI app to write the invitation.", "caption": "Nina's reunion is on July 10. She asks an AI app to write the invitation." },
+    { "at": 5.8, "say": "And it writes July seventeenth!", "caption": "It writes July 17.", "land": { "word": "seventeenth", "at": 7 } },
+    { "at": 8.6, "say": "But that's only words on a screen. She fixes it in seconds.", "caption": "That's only words on a screen, so she fixes it in seconds.", "land": { "word": "fixes", "at": 10.6 } },
+    { "at": 12.8, "say": "Now she gives the same job to an assistant that can send.", "caption": "Now she gives the same job to an assistant that can send." },
+    { "at": 17, "say": "It makes the very same mistake. But this time, forty-two invitations fly down the chute!", "caption": "It makes the same mistake, but this time 42 invitations go out.", "land": { "word": "forty-two", "at": 19.4 } },
+    { "at": 23.6, "say": "Two relatives have booked flights before she notices.", "caption": "Two relatives have booked flights before she notices." },
+    { "at": 27.4, "say": "So rewind, and put a small gate in the chute!", "caption": "So rewind, and put a small gate in the chute.", "land": { "word": "gate", "at": 29 } },
+    { "at": 31, "say": "The assistant still does all the work. Then it stops and asks: send this to forty-two people?", "caption": "The assistant still does the work, but then it stops and asks.", "land": { "word": "send", "at": 34.8 } },
+    { "at": 37.4, "say": "That only helps if she reads it. She does, and the wrong date never leaves!", "caption": "That only helps if she reads it. She does, and the wrong date never leaves.", "land": { "word": "She", "at": 39.6 } },
+    { "at": 43, "say": "That's an AI agent. It doesn't just answer, it acts. So let it do the work, and you keep the gate." }
+  ]
+}

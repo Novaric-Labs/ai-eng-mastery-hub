@@ -1,0 +1,16 @@
+{
+  "title": "How chat works",
+  "tagline": "The model rereads the conversation every time, because the app sends it again.",
+  "end": 46,
+  "lines": [
+    { "at": 0, "say": "Mina practices Spanish with an app. It knows Mina's name, so it must remember, right?", "caption": "Mina practices Spanish with an app. It knows Mina's name, so it seems to remember." },
+    { "at": 6, "say": "Wrong! Behind the app is an expert whose mind is wiped clean after every reply.", "caption": "Behind the app is an expert whose mind is wiped clean after every reply.", "land": { "word": "wiped", "at": 9.2 } },
+    { "at": 11.8, "say": "So how does it know the name? The app is a courier.", "caption": "It knows the name because the app works like a courier." },
+    { "at": 15.6, "say": "With each new message, it carries the whole conversation back, and the expert reads it all again.", "caption": "With each new message, it brings the whole conversation back, and the expert reads it all again." },
+    { "at": 22.4, "say": "One more question, one more trip, and a taller stack!", "caption": "Every question means one more trip with a taller stack." },
+    { "at": 26.8, "say": "But open a new chat, and the courier arrives with just one message.", "caption": "In a new chat, the courier arrives with just one message." },
+    { "at": 31.4, "say": "Unless the app has saved a note about Mina, the expert has no idea who's there!", "caption": "Unless the app has saved a note about Mina, the expert has no idea who's there." },
+    { "at": 36.2, "say": "So start with a short summary: I'm Mina, and I'm a beginner.", "caption": "So start a new chat with a short summary." },
+    { "at": 40.6, "say": "That's how a chat works. It doesn't remember you. It rereads you." }
+  ]
+}

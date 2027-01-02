@@ -1,0 +1,17 @@
+{
+  "title": "Tokens",
+  "tagline": "A model reads text in pieces, so count the letters yourself.",
+  "end": 47.5,
+  "lines": [
+    { "at": 0, "say": "Tom is making a shop sign: Evergreen Gardeners.", "caption": "Tom is making a shop sign for Evergreen Gardeners." },
+    { "at": 3.7, "say": "He asks an AI app how many E's he needs. Five, it says!", "caption": "He asks an AI app how many E's he needs, and it says five.", "land": { "word": "Five", "at": 6.3 } },
+    { "at": 8.2, "say": "So he orders five, and the last word has a gap!", "caption": "He orders five, and the last word has a gap.", "land": { "word": "gap", "at": 10.6 } },
+    { "at": 12.6, "say": "How could it get that wrong?", "caption": "How could the app get that wrong?" },
+    { "at": 14.8, "say": "Because you see letters, and the model doesn't.", "caption": "You see letters, but the model doesn't." },
+    { "at": 18.3, "say": "Your text reaches it in bigger pieces, called tokens. Here, green is a single piece.", "caption": "Your text reaches it in bigger pieces called tokens. Here, “green” is a single piece." },
+    { "at": 24.5, "say": "It knows a lot about each piece. But it can't look at the letters inside, so it can miscount.", "caption": "It can't look directly at the letters inside a piece, so it can miscount them." },
+    { "at": 31, "say": "Ask it to write out every letter, and there's something to count: six!", "caption": "Ask it to write out every letter first, and there's something to count.", "land": { "word": "six", "at": 36 } },
+    { "at": 37.6, "say": "And before you pay for anything, count them yourself.", "caption": "Before you pay for anything, count the letters yourself." },
+    { "at": 42, "say": "That's why tokens matter. You see letters. It sees pieces." }
+  ]
+}
