@@ -6,12 +6,11 @@
 //
 // Multi-course: each course has its own prefaces source + its own videos.mjs
 // registry (the app reads one `videos` content row per course_id). Module ids can
-// collide across courses (e.g. `context`, `tools` exist in both), so AI
-// Foundations renders into a namespaced public dir (af-<id>) to keep files apart.
+// collide across courses (e.g. `context`, `tools`), so give each course its own
+// public dir prefix, as AI Foundations does with af-<id>.
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { PREFACES as FOUNDATIONS } from "../data/prefaces-ai-foundations.mjs";
 
 const ROOT = path.resolve(fileURLToPath(import.meta.url), "../..");
 const REPO = path.resolve(ROOT, "..");
@@ -19,15 +18,11 @@ const REPO = path.resolve(ROOT, "..");
 // course -> { prefaces, out, dir(id), header-note }. `dir` maps a module id to
 // the render/public subdir + the in-app src path prefix.
 const COURSES = [
-  // ai-eng is not here: it uses the animated stories now, and content/videos.mjs is edited by hand.
-  {
-    name: "ai-foundations",
-    prefaces: FOUNDATIONS,
-    out: path.join(REPO, "content", "videos-ai-foundations.mjs"),
-    dir: (id) => `af-${id}`, // namespaced so ids can't collide with Mastery's
-    sourceNote: "video/data/prefaces-ai-foundations.mjs (scripts) + rendered durations.",
-  },
+  // ai-eng and ai-foundations are not here: they use the animated stories now, and their lists
+  // (content/videos.mjs and content/videos-ai-foundations.mjs) are edited by hand.
 ];
+
+if (!COURSES.length) console.log("No course uses the slide videos now; nothing to generate.");
 
 for (const c of COURSES) {
   const entries = {};
