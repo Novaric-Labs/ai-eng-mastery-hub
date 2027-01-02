@@ -4,6 +4,8 @@ import { createContext, useContext, useEffect, useRef } from "react";
 import { useStore } from "zustand";
 import { useShallow } from "zustand/react/shallow";
 import { supabaseBrowser } from "@/lib/supabase/client";
+import { mergeProgress } from "@/lib/progress-merge";
+import { createProgressSync } from "@/lib/progress-sync";
 import type { ProgressState } from "@/lib/types";
 import { createCourseStore, type CourseState, type CourseStore, type StoreInit } from "@/lib/store";
 
@@ -16,11 +18,14 @@ const LOCAL_KEY = "aihub_v2026";
 // they are never read: the server copy is the source of truth.
 const localKey = (userId: string, slug: string) => `${LOCAL_KEY}:${userId}:${slug}`;
 
-function readCache(userId: string, slug: string): ProgressState | null {
-  if (!userId) return null;
+// The current format also holds `base`, the saved copy that S was built on, so
+// work that never reached the server can be told apart from an old copy.
+const syncKey = (userId: string, slug: string) => `${localKey(userId, slug)}:sync`;
+
+function readJson<T>(key: string): T | null {
   try {
-    const v = JSON.parse(localStorage.getItem(localKey(userId, slug)) || "null");
-    return v && typeof v === "object" ? (v as ProgressState) : null;
+    const v = JSON.parse(localStorage.getItem(key) || "null");
+    return v && typeof v === "object" ? (v as T) : null;
   } catch {
     return null;
   }
@@ -32,6 +37,16 @@ function isEmptyProgress(s: ProgressState): boolean {
   return !(has(s.read) || has(s.quiz) || has(s.exams) || has(s.cards) || has(s.scen));
 }
 
+// The server's copy plus anything this browser hadn't saved yet.
+function withUnsaved(userId: string, slug: string, server: ProgressState): ProgressState {
+  if (!userId) return server;
+  const cached = readJson<{ S: ProgressState; base: ProgressState }>(syncKey(userId, slug));
+  if (cached?.S && cached.base) return mergeProgress(cached.base, server, cached.S);
+  // Older caches have no base, so use one only if the server has nothing.
+  const old = isEmptyProgress(server) && !server.reset ? readJson<ProgressState>(localKey(userId, slug)) : null;
+  return old ?? server;
+}
+
 export function StoreProvider({
   init,
   children,
@@ -41,67 +56,88 @@ export function StoreProvider({
 }) {
   const ref = useRef<CourseStore | null>(null);
   if (!ref.current) {
-    // Prefer server progress; fall back to the offline localStorage cache.
-    let seed = init.initialProgress;
-    if (typeof window !== "undefined" && isEmptyProgress(seed)) {
-      const cached = readCache(init.userId, init.courseSlug);
-      if (cached) seed = cached;
-    }
-    ref.current = createCourseStore({ ...init, initialProgress: seed });
+    ref.current = createCourseStore(init);
   }
 
   useEffect(() => {
     const store = ref.current!;
     const supabase = supabaseBrowser();
     const { courseSlug, userId } = store.getState();
-    const cacheKey = localKey(userId, courseSlug);
+    let base = init.initialProgress;
 
     // apply persisted theme
     document.documentElement.setAttribute("data-theme", store.getState().theme);
 
-    const cacheLocal = (S: ProgressState) => {
+    const cacheLocal = () => {
       if (!userId) return;
       try {
-        localStorage.setItem(cacheKey, JSON.stringify(S));
+        localStorage.setItem(
+          syncKey(userId, courseSlug),
+          JSON.stringify({ S: store.getState().S, base }),
+        );
       } catch {}
     };
-    const persist = async (state: CourseState) => {
-      cacheLocal(state.S);
+
+    // True while taking in another device's progress, which isn't the learner
+    // studying, so it must not stamp an activity day or trigger another save.
+    let adopting = false;
+    const adopt = (S: ProgressState) => {
+      adopting = true;
       try {
-        await supabase
-          .from("progress")
-          .upsert(
-            { user_id: state.userId, course_id: state.courseSlug, state: state.S, updated_at: new Date().toISOString() },
-            { onConflict: "user_id,course_id" },
-          );
-      } catch {}
+        store.setState({ S });
+      } finally {
+        adopting = false;
+      }
     };
+    const progress = createProgressSync({
+      supabase,
+      userId,
+      course: courseSlug,
+      base,
+      getLocal: () => store.getState().S,
+      adopt,
+      onSynced: (b) => {
+        base = b;
+        cacheLocal();
+      },
+    });
+
+    // After mount, so the first render matches the server's HTML.
+    adopt(withUnsaved(userId, courseSlug, store.getState().S));
 
     // record today's visit (passive — not a study "action")
     const today = new Date().toISOString().slice(0, 10);
     const s0 = store.getState().S;
     if (!(s0.visits ?? []).includes(today)) {
       store.setState({ S: { ...s0, visits: [...(s0.visits ?? []), today] } });
-      void persist(store.getState());
     }
+    // Saves the visit, and anything left over from last time.
+    void progress.sync();
 
     let timer: ReturnType<typeof setTimeout> | undefined;
     const unsub = store.subscribe((state, prev) => {
-      if (state.S === prev.S) return; // only react to progress changes
+      if (state.S === prev.S || adopting) return; // only react to the learner's changes
       // stamp a genuine study action for today's streak/goal
       const t = new Date().toISOString().slice(0, 10);
       if (!(state.S.act ?? []).includes(t)) {
         store.setState({ S: { ...state.S, act: [...(state.S.act ?? []), t] } });
         return; // re-enters with act stamped; persistence runs on that pass
       }
-      cacheLocal(state.S);
+      cacheLocal();
       clearTimeout(timer);
-      timer = setTimeout(() => void persist(store.getState()), 600);
+      timer = setTimeout(() => {
+        timer = undefined;
+        void progress.sync();
+      }, 600);
     });
 
     return () => {
       unsub();
-      clearTimeout(timer);
+      progress.stop();
+      if (timer) {
+        clearTimeout(timer);
+        void progress.sync(); // leaving within the delay: save now
+      }
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
