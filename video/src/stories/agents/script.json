@@ -1,0 +1,17 @@
+{
+  "title": "AI agents",
+  "tagline": "Don't ask an agent whether it's finished. Count.",
+  "end": 46.3,
+  "lines": [
+    { "at": 0, "say": "A school gives an agent a job. Write twelve end-of-year reports.", "caption": "A school asks an agent to write twelve end-of-year reports." },
+    { "at": 4.6, "say": "It picks a step, does it, reads the result, and goes again.", "caption": "The agent works in a loop. It picks a step, does it and reads the result." },
+    { "at": 9, "say": "Then it announces: all twelve reports are complete!", "caption": "Then it announces that all twelve reports are complete.", "land": { "word": "all", "at": 10.2 } },
+    { "at": 12.8, "say": "But look in the folder. Three of them are missing!", "caption": "But three of them are missing from the folder.", "land": { "word": "Three", "at": 14.4 } },
+    { "at": 16.8, "say": "The agent isn't lying. It's giving you an opinion, and nobody checked.", "caption": "The agent isn't lying. It gave you an opinion, and nobody checked." },
+    { "at": 21.6, "say": "So let simple code count the files.", "caption": "So let simple code count the files." },
+    { "at": 25.5, "say": "Nine of twelve! Now don't just say try again. Say which ones are missing: Ana, Joel and Priya.", "caption": "Don't just say “try again”. Tell the agent exactly which ones are missing.", "land": { "word": "Nine", "at": 25.8 } },
+    { "at": 32, "say": "The agent gets the list, goes back to work, and fills the gaps.", "caption": "The agent gets the list, goes back to work and fills the gaps." },
+    { "at": 36.8, "say": "Count again. Twelve of twelve! Now it's finished.", "caption": "The second count finds twelve of twelve. Now the job is finished.", "land": { "word": "Twelve", "at": 38.3 } },
+    { "at": 40.8, "say": "That's how you trust an agent. Don't ask it whether it's finished. Count." }
+  ]
+}

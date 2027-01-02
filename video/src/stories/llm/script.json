@@ -1,0 +1,16 @@
+{
+  "title": "Large language models",
+  "tagline": "A model writes what is likely, so check any answer that has to be true.",
+  "end": 47.5,
+  "lines": [
+    { "at": 0, "say": "A visitor asks your assistant when the village museum opens.", "caption": "A visitor asks your assistant when the village museum opens." },
+    { "at": 4, "say": "It says: at nine, every day!", "caption": "The assistant says that it opens at nine every day.", "land": { "word": "nine", "at": 4.9 } },
+    { "at": 7.4, "say": "So the visitor drives for two hours, and the door is locked!", "caption": "The visitor drives for two hours and finds the door locked.", "land": { "word": "locked", "at": 10.6 } },
+    { "at": 12.4, "say": "The assistant never checked. It writes by choosing a likely next piece, again and again.", "caption": "It never checked. It writes by choosing a likely next piece, again and again." },
+    { "at": 19.4, "say": "Museums often open at nine. So nine goes in!", "caption": "Museums often open at nine, so “nine” goes in." },
+    { "at": 23.9, "say": "Ask for the capital of France, and the likely answer is also the true one.", "caption": "For the capital of France, the likely answer is also the true one." },
+    { "at": 29.5, "say": "Ask about one small museum, and it's only a guess. But it sounds just as sure.", "caption": "For one small museum, it's only a guess, but it sounds just as sure." },
+    { "at": 35.5, "say": "So when an answer has to be true, hand over the facts, and check the result.", "caption": "When an answer has to be true, give the model the facts and check the result." },
+    { "at": 41.5, "say": "That's a large language model. It writes what is likely. You check what is true." }
+  ]
+}

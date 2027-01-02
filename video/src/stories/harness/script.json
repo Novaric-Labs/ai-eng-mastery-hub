@@ -1,0 +1,16 @@
+{
+  "title": "Agent harnesses",
+  "tagline": "Before you replace the engine, look at the car.",
+  "end": 46.5,
+  "lines": [
+    { "at": 0, "say": "One AI model takes the same test twice.", "caption": "One AI model takes the same test twice." },
+    { "at": 3.2, "say": "First it scores fifty-one percent. Then it scores ninety-five!", "caption": "First it scores 51%. Then it scores 95%.", "land": { "word": "ninety", "at": 6.2 } },
+    { "at": 8, "say": "The model didn't change. Only the software around it did.", "caption": "The model didn't change. Only the software around it did." },
+    { "at": 12, "say": "Think of the model as an engine. Put it in a rattling cart, and it can't see, steer, or stop.", "caption": "Think of the model as an engine in a cart that can't see, steer or stop." },
+    { "at": 19.3, "say": "So lift out that same engine, and lower it into a real car.", "caption": "Lift out that same engine, and lower it into a real car." },
+    { "at": 23.8, "say": "Now there's a windshield, brakes, and a spare wheel!", "caption": "Now there's a windshield, brakes and a spare wheel." },
+    { "at": 27.4, "say": "In software, that car is called the harness. It decides what the model sees, what it may do, and how it recovers from a crash.", "caption": "The harness decides what the model sees, what it may do and how it recovers from a crash." },
+    { "at": 35.4, "say": "Will you always gain this much? No. So test the model and the harness together.", "caption": "The gain isn't always this large, so test the model and the harness together." },
+    { "at": 40.8, "say": "That's a harness. Before you replace the engine, look at the car." }
+  ]
+}

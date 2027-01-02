@@ -1,0 +1,16 @@
+{
+  "title": "Hallucinations",
+  "tagline": "A guess sounds just like a fact, so check every statement against a real source.",
+  "end": 46,
+  "lines": [
+    { "at": 0, "say": "A librarian asks an AI assistant for books about lighthouse keepers.", "caption": "A librarian asks an AI assistant for books about lighthouse keepers." },
+    { "at": 4.5, "say": "It suggests three, and they all sound perfect!", "caption": "It suggests three, and they all sound perfect." },
+    { "at": 8, "say": "Two are on the shelf. But the third one was never written!", "caption": "Two are on the shelf, but the third was never written.", "land": { "word": "never", "at": 11.1 } },
+    { "at": 13, "say": "That's because a model writes what's likely, and a likely title isn't always a real one.", "caption": "A model writes what's likely, and a likely title isn't always a real one." },
+    { "at": 19, "say": "Don't just ask if it's sure. It can only ask its own memory.", "caption": "Asking if it's sure doesn't help, because it can only ask its own memory." },
+    { "at": 24, "say": "Check it against something real instead. Take every sentence, and find it on the page.", "caption": "Check each sentence of an answer against a real page." },
+    { "at": 30, "say": "This one's there. This one's there too. And this one? Nowhere!", "caption": "Two sentences are on the page, and the third is nowhere.", "land": { "word": "Nowhere", "at": 34.2 } },
+    { "at": 35.5, "say": "So it never reaches the reader.", "caption": "So the third sentence never reaches the reader." },
+    { "at": 38.5, "say": "That's how you handle hallucinations. A guess sounds just as sure as a fact, so your job is to check." }
+  ]
+}

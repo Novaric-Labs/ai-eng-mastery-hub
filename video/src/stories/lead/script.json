@@ -1,0 +1,16 @@
+{
+  "title": "Leading AI work",
+  "tagline": "Move fast when you can go back, and slow down when you can't.",
+  "end": 46,
+  "lines": [
+    { "at": 0, "say": "A health app's team argues for three weeks about which AI model to use.", "caption": "A health app's team argues for three weeks about which AI model to use." },
+    { "at": 4.8, "say": "Meanwhile, somebody signs a contract in five minutes!", "caption": "Meanwhile, somebody signs a contract in five minutes." },
+    { "at": 8.5, "say": "It lets a supplier train on the patients' messages.", "caption": "It lets a supplier train its AI on the patients' messages." },
+    { "at": 12.2, "say": "So which decision was the big one? Picture two doors.", "caption": "To see which decision was the big one, picture two doors." },
+    { "at": 16.2, "say": "The first one swings both ways. If the new model is worse, you just walk back out.", "caption": "The first door swings both ways. If the new model is worse, you walk back out." },
+    { "at": 22, "say": "The second has no handle on the inside! Once a model has learned from that data, you can't count on getting it back.", "caption": "The second has no handle on the inside. You can't count on getting that data back.", "land": { "word": "inside", "at": 24 } },
+    { "at": 29.8, "say": "So go through the first door today.", "caption": "So go through the first door today." },
+    { "at": 32.8, "say": "At the second one, stop. Write the decision down, and ask somebody to argue against it.", "caption": "At the second, stop. Write the decision down, and ask somebody to argue against it." },
+    { "at": 39, "say": "That's how you lead AI work. Before you walk through a door, check for a handle." }
+  ]
+}

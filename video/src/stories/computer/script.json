@@ -1,0 +1,17 @@
+{
+  "title": "Computer-use agents",
+  "tagline": "You can't stop every note. You can decide which keys the agent carries.",
+  "end": 45.5,
+  "lines": [
+    { "at": 0, "say": "Your agent is shopping for office chairs.", "caption": "Your agent is shopping for office chairs." },
+    { "at": 3.2, "say": "Suddenly, it opens your company's email!", "caption": "Suddenly, it opens your company's email.", "land": { "word": "opens", "at": 4.9 } },
+    { "at": 6.8, "say": "Nobody asked it to. So what happened?", "caption": "Nobody asked it to. So what happened?" },
+    { "at": 9.6, "say": "Picture a shop window, with a nearly invisible note on the glass. People walk right past it.", "caption": "There's a nearly invisible note on the glass, and people walk right past it." },
+    { "at": 16, "say": "Your agent stops, reads every word, and obeys!", "caption": "Your agent stops, reads every word and obeys." },
+    { "at": 20, "say": "On a web page, that note can be white text on a white background.", "caption": "On a web page, that note can be white text on a white background." },
+    { "at": 24.8, "say": "Filters catch some of these notes, but don't count on them to catch all.", "caption": "Filters catch some of these notes, but don't count on them to catch all." },
+    { "at": 29.2, "say": "So next time, send the agent out without your keys.", "caption": "Next time, use a browser that isn't signed in, so the agent carries no keys." },
+    { "at": 33, "say": "It may still fall for the note. But every door it tries is locked!", "caption": "It may still fall for the note, but every door it tries is locked." },
+    { "at": 39, "say": "That's computer use. You can't stop every note. You can decide which keys your agent carries." }
+  ]
+}

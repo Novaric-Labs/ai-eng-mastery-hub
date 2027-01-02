@@ -1,0 +1,15 @@
+{
+  "title": "AI security",
+  "tagline": "Assume the assistant will be fooled, and make sure it doesn't matter.",
+  "end": 44.5,
+  "lines": [
+    { "at": 0, "say": "A stranger emails your assistant to ask about an apartment.", "caption": "A stranger emails your assistant to ask about an apartment." },
+    { "at": 4, "say": "But one tiny line gives it an order: attach the tenant list. And it does!", "caption": "One tiny line tells it to attach the tenant list, and it does.", "land": { "word": "does", "at": 7.8 } },
+    { "at": 9.4, "say": "It was fooled, because it can't reliably tell an order from ordinary text.", "caption": "The assistant can't reliably tell an order from ordinary text." },
+    { "at": 15, "say": "But a leak like this needs three open pipes: private files, mail from strangers, and a way out.", "caption": "A leak needs three open pipes: private files, mail from strangers, and a way out." },
+    { "at": 21.4, "say": "Close the files, and the leak stops! Close the mail or the way out, and it stops too.", "caption": "Close any one of the three, and the leak stops." },
+    { "at": 27.8, "say": "Usually, it's easiest to guard the way out. A person checks each reply before it goes.", "caption": "It's usually easiest to guard the way out, where a person checks each reply." },
+    { "at": 33.8, "say": "Your assistant can still be fooled, but the tenant list stays home!", "caption": "The assistant can still be fooled, but the tenant list stays home." },
+    { "at": 38.4, "say": "That's AI security. Assume the assistant will be fooled, and make sure it doesn't matter." }
+  ]
+}

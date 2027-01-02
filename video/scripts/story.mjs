@@ -48,14 +48,15 @@ function silenceFinder(mp3) {
   const file = fs.readFileSync(wav);
   fs.rmSync(wav);
   const data = file.indexOf("data") + 8, step = 160; // 10 ms
-  const quiet = (n) => {
+  const quiet = (n, level) => {
     let sum = 0;
     for (let i = n * step; i < (n + 1) * step; i++) sum += file.readInt16LE(data + i * 2) ** 2;
-    return Math.sqrt(sum / step) < 33; // about -60 dB
+    return Math.sqrt(sum / step) < level;
   };
   return (start) => {
     const near = Math.round(start * 100);
-    for (let n = near + 5; n > near - 60; n--) if ([0, 1, 2, 3, 4].every((k) => quiet(n - k))) return (n - 1) / 100;
+    // About -60 dB, or -52 dB where the speaker barely pauses.
+    for (const level of [33, 82]) for (let n = near + 5; n > near - 60; n--) if ([0, 1, 2, 3, 4].every((k) => quiet(n - k, level))) return (n - 1) / 100;
     throw new Error(`No silence near ${start.toFixed(2)} s in the recording.`);
   };
 }
@@ -111,7 +112,17 @@ if (voice) {
 }
 
 await ensureBrowser();
-const serveUrl = await bundle({ entryPoint: path.join(ROOT, "src", "stories", "index.tsx"),
+// Each story is bundled alone, so several can render at once and a broken one can't stop the rest.
+const entryPoint = out(`${story}.entry.tsx`);
+fs.writeFileSync(entryPoint, `import { register } from "../../src/stories/index";
+import { Scene } from "../../src/stories/${story}/scene";
+import script from "../../src/stories/${story}/script.json";
+register(script, Scene);
+`);
+const port = 3100 + (crypto.createHash("sha256").update(story).digest().readUInt16BE(0) % 3000);
+const serveUrl = await bundle({ entryPoint,
+  enableCaching: false,
+  ignoreRegisterRootWarning: true,
   // Fonts travel inside the bundle, so no frame has to wait for them to download.
   webpackOverride: (config) => ({
     ...config,
@@ -122,13 +133,13 @@ if (has("--sheets")) {
   const given = process.argv.find((a) => a.startsWith("--at="))?.slice(5).split(",").map(Number);
   const moments = given ?? Array.from({ length: Math.ceil(end / 2.5) }, (_, i) => Math.min(end - 0.1, i * 2.5 + 1.5));
   const sheets = Array.from({ length: Math.ceil(moments.length / 6) }, (_, i) => moments.slice(i * 6, i * 6 + 6));
-  await Promise.all(sheets.map(async (at, i) => {
-    const inputProps = { id: story, at };
-    const composition = await selectComposition({ serveUrl, id: "Sheet", inputProps });
-    await renderStill({ composition, serveUrl, inputProps, output: out(`${story}-sheet${i + 1}.jpg`), imageFormat: "jpeg", jpegQuality: 85 });
-  }));
+  for (const [i, at] of sheets.entries()) {
+    const inputProps = { at };
+    const composition = await selectComposition({ serveUrl, port, id: "Sheet", inputProps });
+    await renderStill({ composition, serveUrl, port, inputProps, output: out(`${story}-sheet${i + 1}.jpg`), imageFormat: "jpeg", jpegQuality: 85 });
+  }
 } else {
-  const composition = await selectComposition({ serveUrl, id: story, inputProps });
-  await renderMedia({ composition, serveUrl, inputProps, codec: "h264", muted: !voice, crf: 18, outputLocation: out(`${name}.mp4`) });
+  const composition = await selectComposition({ serveUrl, port, id: "Story", inputProps });
+  await renderMedia({ composition, serveUrl, port, inputProps, codec: "h264", muted: !voice, crf: 18, outputLocation: out(`${name}.mp4`) });
   console.log(`${name}.mp4: ${(composition.durationInFrames / composition.fps).toFixed(1)} s`);
 }
