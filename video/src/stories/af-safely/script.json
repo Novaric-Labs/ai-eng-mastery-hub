@@ -1,0 +1,17 @@
+{
+  "title": "Using AI responsibly",
+  "tagline": "A voice can be copied, so call back on a number that you already have.",
+  "end": 47,
+  "lines": [
+    { "at": 0, "say": "Late at night, Vera's phone rings. It's Vera's grandchild Ellie, in tears.", "caption": "Late at night, Vera's phone rings. It's Vera's grandchild Ellie, in tears." },
+    { "at": 5.2, "say": "There's been an accident. Ellie needs three thousand dollars in gift cards, right now, and nobody can know.", "caption": "There's been an accident. Ellie needs $3,000 in gift cards right now, and nobody can know." },
+    { "at": 12.6, "say": "It sounds exactly like Ellie. But it isn't Ellie!", "caption": "It sounds exactly like Ellie, but it isn't Ellie.", "land": { "word": "isn't", "at": 14.6 } },
+    { "at": 16.6, "say": "AI can copy a voice so well that you can't hear the difference.", "caption": "AI can copy a voice so well that you can't hear the difference." },
+    { "at": 21.4, "say": "So don't listen harder. Look at the request.", "caption": "Don't listen harder. Look at the request." },
+    { "at": 24.6, "say": "Hurry, secrecy and gift cards are common signs of a scam.", "caption": "Hurry, secrecy and gift cards are common signs of a scam." },
+    { "at": 28.8, "say": "Hang up. Then call Ellie on the number you already have.", "caption": "Hang up, and call Ellie on the number you already have." },
+    { "at": 33, "say": "And a sleepy Ellie answers, safe in bed the whole time!", "caption": "A sleepy Ellie answers, and has been safe in bed the whole time.", "land": { "word": "sleepy", "at": 33.6 } },
+    { "at": 37.2, "say": "So don't ask if it sounds real. Ask how you can check.", "caption": "Don't ask if it sounds real. Ask how you can check." },
+    { "at": 41.4, "say": "That's using AI responsibly. A fake can sound perfect, but it can't answer Ellie's phone!" }
+  ]
+}

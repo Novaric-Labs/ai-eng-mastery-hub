@@ -1,0 +1,16 @@
+{
+  "title": "The context window",
+  "tagline": "In a long chat, repeat what matters right before you need it.",
+  "end": 47,
+  "lines": [
+    { "at": 0, "say": "Lena plans her book club in one long chat with an AI app.", "caption": "Lena plans her book club in one long chat with an AI app." },
+    { "at": 4, "say": "First, she writes: Theo is blind, so every book needs an audio version.", "caption": "First, she writes that Theo is blind, so every book needs an audio version." },
+    { "at": 9, "say": "Weeks later, the app suggests a book that only exists in print!", "caption": "Weeks later, the app suggests a book that exists only in print.", "land": { "word": "only", "at": 12 } },
+    { "at": 14, "say": "Here's why. The model reads your chat through a window, and its size is fixed.", "caption": "The model reads your chat through a window, and the window has a fixed size." },
+    { "at": 19.5, "say": "As the chat grows, the first messages can slide out of view.", "caption": "As the chat grows, the first messages can slide out of view." },
+    { "at": 24.5, "say": "Some apps drop them. Others shorten them, and the part about Theo can get lost.", "caption": "Some apps drop them. Others shorten them, and a detail can get lost." },
+    { "at": 30.5, "say": "The fix takes one sentence! Just say it again.", "caption": "The fix takes one sentence. Just say it again." },
+    { "at": 34.5, "say": "Now it's back in the window, and the next book works for Theo too!", "caption": "Now it's back in the window, and the next book works for Theo too." },
+    { "at": 40, "say": "That's the context window. From your chat, the model can only use what's in view. So keep what matters there." }
+  ]
+}

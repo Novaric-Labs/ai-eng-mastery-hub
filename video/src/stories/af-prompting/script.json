@@ -1,0 +1,16 @@
+{
+  "title": "Writing a good prompt",
+  "tagline": "Say exactly what you want, and share the facts that only you know.",
+  "end": 44,
+  "lines": [
+    { "at": 0, "say": "Dana wants to become a supervisor, so they ask an app: write a cover letter.", "caption": "Dana wants to become a supervisor and asks an app for a cover letter." },
+    { "at": 5.2, "say": "It sounds fine. But it could be from anybody!", "caption": "The letter sounds fine, but it could be from anybody.", "land": { "word": "anybody", "at": 7 } },
+    { "at": 9.2, "say": "Look closely, and the letter is really a stencil, full of holes.", "caption": "Look closely, and the letter is really a stencil full of holes." },
+    { "at": 13.6, "say": "Dana's request didn't fill them, so the app slid in phrases that fit everyone.", "caption": "Dana's request didn't fill them, so the app used phrases that fit everyone." },
+    { "at": 18.8, "say": "It knew nothing about the nine years in the warehouse, or the twelve people Dana trained.", "caption": "It knew nothing about the nine years in the warehouse or the 12 people Dana trained." },
+    { "at": 24.6, "say": "So Dana asks again, and this time, the facts go in!", "caption": "So Dana asks again, and this time the facts go in." },
+    { "at": 28.2, "say": "Nine years. Twelve people. Now it's about Dana!", "caption": "Now the letter is about Dana." },
+    { "at": 32.4, "say": "And if something's missing? Tell the app to leave a blank, not to make it up.", "caption": "If a fact is missing, tell the app to leave a blank and not to make it up." },
+    { "at": 37.6, "say": "That's a good prompt. There are no magic words. You bring the facts, and the app helps you say them." }
+  ]
+}

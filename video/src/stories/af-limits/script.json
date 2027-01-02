@@ -1,0 +1,16 @@
+{
+  "title": "What models get wrong",
+  "tagline": "If it matters, find out what it's tied to.",
+  "end": 45,
+  "lines": [
+    { "at": 0, "say": "An app gives Noah a beautiful quote for a poster about an old flood. It says the town's schoolteacher said it.", "caption": "An app gives Noah a quote for a flood poster and says it's from the town's schoolteacher." },
+    { "at": 6.8, "say": "But where does it come from? Nobody can find it!", "caption": "Where does the quote come from? Nobody can find it.", "land": { "word": "Nobody", "at": 8.8 } },
+    { "at": 11.2, "say": "Picture everything an app tells you as a kite. Up in the sky, they all look the same.", "caption": "Picture every statement as a kite. Up in the sky, they all look the same." },
+    { "at": 17, "say": "Follow this string down, and it's tied to an old newspaper.", "caption": "Follow this string down, and it's tied to an old newspaper." },
+    { "at": 21.4, "say": "Now follow the quote. It's tied to nothing!", "caption": "Follow the string of the quote, and it's tied to nothing.", "land": { "word": "nothing", "at": 23.9 } },
+    { "at": 25.6, "say": "The app didn't lie. It wrote what a teacher might say, because that sounded likely.", "caption": "The app didn't lie. It wrote what a teacher might say, because that sounded likely." },
+    { "at": 31.2, "say": "And if you ask, are you sure? You just get another kite!", "caption": "Ask “Are you sure?” and you just get another kite." },
+    { "at": 35.4, "say": "So follow names, numbers and quotes down to a real source.", "caption": "So follow names, numbers and quotes down to a real source." },
+    { "at": 39.8, "say": "That's what models get wrong. Sounding right isn't being right. If it matters, find out what it's tied to." }
+  ]
+}

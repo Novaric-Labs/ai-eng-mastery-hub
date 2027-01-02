@@ -159,7 +159,7 @@ a:hover { text-decoration: underline; }
 .ls-note.is-off svg { color: var(--red); }
 .ls-flow { display: flex; gap: 20px; }
 .ls-phase { flex-basis: 0; }
-.ls-stages { display: flex; gap: 8px; }
+.ls-stages { display: flex; flex-wrap: wrap; gap: 8px; }
 .ls-stage { flex: 1; padding-inline: 8px; }
 .ls-detail { margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--border); font-size: 16px; }
 .ls-detail dt { font-size: 14px; color: var(--dim); }
