@@ -93,6 +93,8 @@ export type VideoMeta = {
   src: string;
   poster?: string;
   vtt?: string;
+  /** Short captions are already drawn in the picture, so the full ones start off. */
+  captionsInPicture?: boolean;
   duration?: number;
   title?: string;
   caption?: string;

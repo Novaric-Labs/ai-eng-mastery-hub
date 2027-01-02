@@ -54,6 +54,8 @@ function resolve(section: string, server: unknown, local: unknown): unknown {
 function mergeValue(section: string, base: unknown, server: unknown, local: unknown): unknown {
   if (server === undefined) return local;
   if (local === undefined || same(server, local)) return server;
+  // Steps completed in a lesson only go up too.
+  if (section === "steps") return Math.max(Number(server), Number(local));
   // Scores only go up, whichever side is newer.
   if (section === "quiz" || section === "exams") {
     const s = server as Score, l = local as Score;
