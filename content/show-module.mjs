@@ -23,6 +23,7 @@ if (!mod) {
 }
 const out = {
   MODULES: mod,
+  STEPS: d.STEPS?.[id],
   PLAIN: d.PLAIN[id],
   DEEP: d.DEEP[id],
   DEPTH: d.DEPTH[id],
