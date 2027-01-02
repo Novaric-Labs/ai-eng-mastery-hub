@@ -1,0 +1,82 @@
+---
+title: "How to Evaluate LLM Outputs: A Beginner's Guide to Evals"
+description: "Learn how to evaluate LLM outputs with evals: build a test set, pick the right graders, and catch regressions before your users do."
+date: "2026-12-22"
+author: "Novacademy"
+tags: ["Evals", "LLM", "Testing"]
+draft: false
+---
+
+You tweak a prompt, try three examples, and the answers look great. You ship it. A week later, a user finds a case you never tried, and it's broken. Sound familiar? The fix isn't more careful eyeballing. It's **evals**: a repeatable way to measure whether your LLM feature actually works.
+
+## What is an eval?
+
+An eval is a test suite for an AI system. You collect a set of example inputs, run your system on each one, and score the outputs against a standard. Unlike a normal unit test, the output of an LLM varies, so scoring is often fuzzier than a simple "equals" check. The goal is still the same: **know whether a change made things better or worse**.
+
+Without evals, every prompt edit, model swap, or retrieval tweak is a guess.
+
+## Step 1: Build a small test set
+
+Start with real examples, not imagined ones. A good test set includes:
+
+- **Typical cases** — the everyday questions your feature should nail.
+- **Edge cases** — empty input, very long input, ambiguous requests.
+- **Known failures** — every bug a user reports becomes a permanent test.
+- **Cases that should be refused** — questions the system should decline or answer with "I don't know."
+
+You don't need thousands of examples to begin. A few dozen well-chosen ones will teach you more than none. Grow the set as you learn.
+
+## Step 2: Choose how to grade
+
+There are three common graders, and most real systems use a mix.
+
+| Grader | How it works | Best for |
+| --- | --- | --- |
+| **Code-based checks** | Exact match, regex, schema validation, "does the answer contain X?" | Classification, extraction, structured output |
+| **LLM-as-judge** | A second model scores the output against a rubric | Tone, helpfulness, faithfulness to source text |
+| **Human review** | A person reads and rates outputs | Calibrating the other graders, subjective quality |
+
+Prefer the cheapest grader that does the job. If you can check an answer with code, do. Reach for an LLM judge only when the quality you care about can't be reduced to a rule.
+
+## Step 3: Write a clear rubric
+
+Vague criteria like "is this a good answer?" produce vague scores. Break quality into specific questions:
+
+- Does the answer address what the user asked?
+- Is every claim supported by the provided context?
+- Does it follow the required format?
+
+If you use an LLM as a judge, give it that rubric and ask for a short reason alongside the score. Then **spot-check the judge against your own judgment**. A judge model can be wrong or biased, so treat it as a tool you've verified, not an oracle.
+
+## Step 4: Run it on every change
+
+Here is the shape of a minimal eval loop:
+
+```python
+results = []
+for case in test_cases:
+    output = my_llm_feature(case["input"])
+    score = grade(output, case["expected"])  # code check or LLM judge
+    results.append({"case": case["id"], "score": score})
+
+print(f"Passed {sum(r['score'] for r in results)} of {len(results)}")
+```
+
+Run it before and after each change to your prompt, model, or retrieval setup, and compare. Look at *which* cases changed, not just the total. A prompt that fixes five cases and quietly breaks three others may still be a net win, but only if you can see it.
+
+## Common mistakes
+
+- **Testing only the happy path.** Failures hide in the edge cases.
+- **Overfitting to your test set.** If you tune a prompt until every test passes, keep some examples held back to check it still generalizes.
+- **Trusting one number.** An average score can hide a category that's failing badly. Slice results by case type.
+- **Never updating the set.** Real usage drifts. Add new failures as you find them.
+
+> Rule of thumb: every time you're surprised by a bad output, turn it into a test case. Your eval set becomes a memory of everything that has gone wrong.
+
+## Evals for RAG and agents
+
+The same ideas apply when your system is more than a single prompt. For retrieval systems, evaluate the retrieval step separately from the generated answer, since most failures start there (see [what breaks in production](/blog/rag-what-breaks-in-production), and [what RAG is](/blog/what-is-rag) if you're new to it). For prompt changes, evals tell you whether your edits helped, which pairs naturally with our [prompt engineering guide](/blog/prompt-engineering-guide).
+
+---
+
+Evals are the habit that separates a demo from a dependable product. If you want to practice building them for RAG pipelines and agents, hands-on, take a look at the [Novacademy courses](/pricing).
