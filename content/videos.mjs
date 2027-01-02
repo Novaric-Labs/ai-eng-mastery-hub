@@ -1,13 +1,15 @@
 // Preface-video registry for the 'ai-eng' course, seeded as its public `videos` content row.
 // The videos are the animated stories in video/src/stories/, rendered with video/scripts/story.mjs.
 // Files are in the private course-video bucket. The older slide videos are still there as
-// <id>/preface.*. Captions are drawn in the picture, so `vtt` is left out: the player would
-// show a second set on top. The full narration is uploaded as <id>/story.en.vtt.
+// <id>/preface.*. Short captions are drawn in the picture (`captionsInPicture`), so the player
+// offers the full narration below the video instead of on top of it.
 
 export const VIDEOS = {
   "llm": {
     "src": "llm/story.mp4",
     "poster": "llm/story.jpg",
+    "vtt": "llm/story.en.vtt",
+    "captionsInPicture": true,
     "duration": 42,
     "tier": "public",
     "title": "The answer sounded certain, but nobody had checked",
@@ -16,6 +18,8 @@ export const VIDEOS = {
   "prompt": {
     "src": "prompt/story.mp4",
     "poster": "prompt/story.jpg",
+    "vtt": "prompt/story.en.vtt",
+    "captionsInPicture": true,
     "duration": 41,
     "tier": "public",
     "title": "A poem on a plant label",
@@ -24,6 +28,8 @@ export const VIDEOS = {
   "context": {
     "src": "context/story.mp4",
     "poster": "context/story.jpg",
+    "vtt": "context/story.en.vtt",
+    "captionsInPicture": true,
     "duration": 42,
     "tier": "public",
     "title": "Two pages beat sixty",
@@ -32,6 +38,8 @@ export const VIDEOS = {
   "landscape": {
     "src": "landscape/story.mp4",
     "poster": "landscape/story.jpg",
+    "vtt": "landscape/story.en.vtt",
+    "captionsInPicture": true,
     "duration": 40,
     "tier": "public",
     "title": "Your model retires in 60 days",
@@ -40,6 +48,8 @@ export const VIDEOS = {
   "rag": {
     "src": "rag/story.mp4",
     "poster": "rag/story.jpg",
+    "vtt": "rag/story.en.vtt",
+    "captionsInPicture": true,
     "duration": 52,
     "tier": "public",
     "title": "Fourteen days, or thirty?",
@@ -48,6 +58,8 @@ export const VIDEOS = {
   "embed": {
     "src": "embed/story.mp4",
     "poster": "embed/story.jpg",
+    "vtt": "embed/story.en.vtt",
+    "captionsInPicture": true,
     "duration": 47,
     "tier": "public",
     "title": "Finding a page that shares no words",
@@ -56,6 +68,8 @@ export const VIDEOS = {
   "vecdb": {
     "src": "vecdb/story.mp4",
     "poster": "vecdb/story.jpg",
+    "vtt": "vecdb/story.en.vtt",
+    "captionsInPicture": true,
     "duration": 43,
     "tier": "public",
     "title": "One question, 50 million passages",
@@ -64,6 +78,8 @@ export const VIDEOS = {
   "memory": {
     "src": "memory/story.mp4",
     "poster": "memory/story.jpg",
+    "vtt": "memory/story.en.vtt",
+    "captionsInPicture": true,
     "duration": 41,
     "tier": "public",
     "title": "The assistant that forgot dinner",
@@ -72,6 +88,8 @@ export const VIDEOS = {
   "agents": {
     "src": "agents/story.mp4",
     "poster": "agents/story.jpg",
+    "vtt": "agents/story.en.vtt",
+    "captionsInPicture": true,
     "duration": 44,
     "tier": "public",
     "title": "“All twelve reports are complete”",
@@ -80,6 +98,8 @@ export const VIDEOS = {
   "tools": {
     "src": "tools/story.mp4",
     "poster": "tools/story.jpg",
+    "vtt": "tools/story.en.vtt",
+    "captionsInPicture": true,
     "duration": 47,
     "tier": "public",
     "title": "The customer who was refunded twice",
@@ -88,6 +108,8 @@ export const VIDEOS = {
   "harness": {
     "src": "harness/story.mp4",
     "poster": "harness/story.jpg",
+    "vtt": "harness/story.en.vtt",
+    "captionsInPicture": true,
     "duration": 45,
     "tier": "public",
     "title": "The same model scored 51% and 95%",
@@ -96,6 +118,8 @@ export const VIDEOS = {
   "coding": {
     "src": "coding/story.mp4",
     "poster": "coding/story.jpg",
+    "vtt": "coding/story.en.vtt",
+    "captionsInPicture": true,
     "duration": 43,
     "tier": "public",
     "title": "The agent that lowered the bar",
@@ -104,6 +128,8 @@ export const VIDEOS = {
   "computer": {
     "src": "computer/story.mp4",
     "poster": "computer/story.jpg",
+    "vtt": "computer/story.en.vtt",
+    "captionsInPicture": true,
     "duration": 42,
     "tier": "public",
     "title": "A hidden note on the web page",
@@ -112,6 +138,8 @@ export const VIDEOS = {
   "multi": {
     "src": "multi/story.mp4",
     "poster": "multi/story.jpg",
+    "vtt": "multi/story.en.vtt",
+    "captionsInPicture": true,
     "duration": 40,
     "tier": "public",
     "title": "Six workers, or just one?",
@@ -120,6 +148,8 @@ export const VIDEOS = {
   "design": {
     "src": "design/story.mp4",
     "poster": "design/story.jpg",
+    "vtt": "design/story.en.vtt",
+    "captionsInPicture": true,
     "duration": 40,
     "tier": "public",
     "title": "What the demo didn't show",
@@ -128,6 +158,8 @@ export const VIDEOS = {
   "evals": {
     "src": "evals/story.mp4",
     "poster": "evals/story.jpg",
+    "vtt": "evals/story.en.vtt",
+    "captionsInPicture": true,
     "duration": 40,
     "tier": "public",
     "title": "Better on three questions, worse in an emergency",
@@ -136,6 +168,8 @@ export const VIDEOS = {
   "halluc": {
     "src": "halluc/story.mp4",
     "poster": "halluc/story.jpg",
+    "vtt": "halluc/story.en.vtt",
+    "captionsInPicture": true,
     "duration": 40,
     "tier": "public",
     "title": "The book that was never written",
@@ -144,6 +178,8 @@ export const VIDEOS = {
   "lead": {
     "src": "lead/story.mp4",
     "poster": "lead/story.jpg",
+    "vtt": "lead/story.en.vtt",
+    "captionsInPicture": true,
     "duration": 42,
     "tier": "public",
     "title": "Two doors",
@@ -152,6 +188,8 @@ export const VIDEOS = {
   "finetune": {
     "src": "finetune/story.mp4",
     "poster": "finetune/story.jpg",
+    "vtt": "finetune/story.en.vtt",
+    "captionsInPicture": true,
     "duration": 43,
     "tier": "public",
     "title": "The same page, 500,000 times a day",
@@ -160,6 +198,8 @@ export const VIDEOS = {
   "serving": {
     "src": "serving/story.mp4",
     "poster": "serving/story.jpg",
+    "vtt": "serving/story.en.vtt",
+    "captionsInPicture": true,
     "duration": 42,
     "tier": "public",
     "title": "Perfect demo, blank screens",
@@ -168,6 +208,8 @@ export const VIDEOS = {
   "aisec": {
     "src": "aisec/story.mp4",
     "poster": "aisec/story.jpg",
+    "vtt": "aisec/story.en.vtt",
+    "captionsInPicture": true,
     "duration": 43,
     "tier": "public",
     "title": "One tiny line in an email",
@@ -176,6 +218,8 @@ export const VIDEOS = {
   "mlops": {
     "src": "mlops/story.mp4",
     "poster": "mlops/story.jpg",
+    "vtt": "mlops/story.en.vtt",
+    "captionsInPicture": true,
     "duration": 44,
     "tier": "public",
     "title": "Every light says “OK”",
@@ -184,6 +228,8 @@ export const VIDEOS = {
   "dataeng": {
     "src": "dataeng/story.mp4",
     "poster": "dataeng/story.jpg",
+    "vtt": "dataeng/story.en.vtt",
+    "captionsInPicture": true,
     "duration": 42,
     "tier": "public",
     "title": "The warning that fell off",
@@ -192,6 +238,8 @@ export const VIDEOS = {
   "multimodal": {
     "src": "multimodal/story.mp4",
     "poster": "multimodal/story.jpg",
+    "vtt": "multimodal/story.en.vtt",
+    "captionsInPicture": true,
     "duration": 42,
     "tier": "public",
     "title": "The file was right there",
@@ -200,6 +248,8 @@ export const VIDEOS = {
   "voice": {
     "src": "voice/story.mp4",
     "poster": "voice/story.jpg",
+    "vtt": "voice/story.en.vtt",
+    "captionsInPicture": true,
     "duration": 44,
     "tier": "public",
     "title": "Three seconds of silence",
