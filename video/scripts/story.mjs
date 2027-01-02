@@ -48,14 +48,15 @@ function silenceFinder(mp3) {
   const file = fs.readFileSync(wav);
   fs.rmSync(wav);
   const data = file.indexOf("data") + 8, step = 160; // 10 ms
-  const quiet = (n) => {
+  const quiet = (n, level) => {
     let sum = 0;
     for (let i = n * step; i < (n + 1) * step; i++) sum += file.readInt16LE(data + i * 2) ** 2;
-    return Math.sqrt(sum / step) < 33; // about -60 dB
+    return Math.sqrt(sum / step) < level;
   };
   return (start) => {
     const near = Math.round(start * 100);
-    for (let n = near + 5; n > near - 60; n--) if ([0, 1, 2, 3, 4].every((k) => quiet(n - k))) return (n - 1) / 100;
+    // About -60 dB, or -52 dB where the speaker barely pauses.
+    for (const level of [33, 82]) for (let n = near + 5; n > near - 60; n--) if ([0, 1, 2, 3, 4].every((k) => quiet(n - k, level))) return (n - 1) / 100;
     throw new Error(`No silence near ${start.toFixed(2)} s in the recording.`);
   };
 }
