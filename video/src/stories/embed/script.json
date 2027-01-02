@@ -1,0 +1,18 @@
+{
+  "title": "Embeddings",
+  "tagline": "Turn meaning into a position, so that search can find what people meant.",
+  "end": 46,
+  "lines": [
+    { "at": 0, "say": "A customer searches your help pages: my parcel never came.", "caption": "A customer searches your help pages for “my parcel never came”." },
+    { "at": 3.4, "say": "The search finds nothing!", "land": { "word": "nothing", "at": 4.2 } },
+    { "at": 6, "say": "But the right page is there. It's just called: missing or late deliveries.", "caption": "The right page exists, but it shares no words with the search." },
+    { "at": 11, "say": "An embedding model can fix this. It turns any text into a long list of numbers.", "caption": "An embedding model turns any text into a long list of numbers." },
+    { "at": 16, "say": "Think of those numbers as a position on a map.", "caption": "Those numbers work like a position on a map." },
+    { "at": 19.5, "say": "Texts that mean similar things land close together.", "caption": "Texts with similar meanings land close together." },
+    { "at": 23.5, "say": "So the question lands right next to the page it needs!", "caption": "So the question lands right next to the page it needs." },
+    { "at": 28, "say": "But here's the catch: every model draws its own map.", "caption": "Every model draws its own map." },
+    { "at": 31.5, "say": "Embed your questions with a new model, and leave your documents on the old one, and the results are nonsense.", "caption": "If questions and documents use different models, the results are nonsense." },
+    { "at": 36, "say": "So when you switch models, embed every document again.", "caption": "When you switch models, embed every document again." },
+    { "at": 40.5, "say": "That's an embedding. It turns meaning into a position, so search can find what people meant, not just what they typed." }
+  ]
+}

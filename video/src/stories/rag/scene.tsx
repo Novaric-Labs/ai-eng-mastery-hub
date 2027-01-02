@@ -1,54 +1,11 @@
-import { useEffect, useState } from "react";
-import { AbsoluteFill, Audio, cancelRender, continueRender, delayRender, Easing, interpolate, random, Sequence, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
-import { NovaMark } from "../NovaMark";
-import { silentCues, storyTime, type Voice } from "./timing";
-import jost from "./fonts/jost.woff2";
-import atkinson from "./fonts/atkinson.woff2";
+import { AbsoluteFill, interpolate, random } from "remotion";
+import { Bubble, c, Chart, clamp, Dots, between, fly, Label, mix, Page, ramp, Star, type SceneProps } from "../kit";
 
-// Sample of the redesigned RAG preface. One continuous picture: a chat,
-// what the model is given, and the document library drawn as a star chart.
-// Yellow marks the one thing that matters; pale blue is structure.
-
-const c = {
-  bg: "#101b3b", bg2: "#162449", bg3: "#1e2e59", line: "#293a69", line2: "#40528a",
-  text: "#f2f5fc", dim: "#a9b6d8", yellow: "#ffd05a", onYellow: "#101b3b", blue: "#a9c1ff", green: "#63d3a4", red: "#ff8580",
-};
-const display = "Jost Sample";
-const body = "Atkinson Sample";
-
-const fontsReady = Promise.all([
-  new FontFace(display, `url(${jost})`, { weight: "100 900" }).load(),
-  new FontFace(body, `url(${atkinson})`, { weight: "200 800" }).load(),
-]).then((loaded) => loaded.forEach((f) => (document.fonts as unknown as Set<FontFace>).add(f)));
-
-/** Registered from the component: a wait that starts while the page is still loading is forgotten. */
-function useFonts() {
-  const [wait] = useState(() => delayRender("fonts"));
-  useEffect(() => {
-    fontsReady.then(() => continueRender(wait), cancelRender);
-  }, [wait]);
-}
-
-const clamp = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
-const inOut = Easing.inOut(Easing.cubic);
-/** 0 before `a`, 1 after `b`, eased between. */
-const ramp = (t: number, a: number, b: number) => interpolate(t, [a, b], [0, 1], { ...clamp, easing: inOut });
-const between = (t: number, a: number, b: number, fade = 0.5) => ramp(t, a, a + fade) * (1 - ramp(t, b - fade, b));
-const mix = (a: number, b: number, k: number) => a + (b - a) * k;
+// One continuous picture: a chat, what the model is given, and the document
+// library drawn as a star chart.
 
 /* ---- when things happen, in seconds ---- */
 const T = { move: 9.6, flood: 16, drain: 21.4, search: 23.4, fetch: 29.2, answer: 34, title: 40.2 };
-
-/** First and last spoken line that each caption covers, and its words. */
-const CAPTIONS: [number, number, string][] = [
-  [0, 1, "Your support bot gets a simple question, and it answers right away."],
-  [2, 2, "It sounds confident, but your policy says 30 days."],
-  [3, 4, "The model has never seen your policy. It only knows its training and what is in the prompt."],
-  [5, 6, "Sending every document is slow and expensive, and the one line you need gets buried."],
-  [7, 7, "Search first, and pull out just the passages that match the question."],
-  [8, 8, "Only the best passages make it into the prompt."],
-  [9, 10, "Now the bot gets it right, and the shopper can see where the answer came from."],
-];
 
 /* ---- the library ---- */
 const HUB = { x: 1555, y: 470 };
@@ -71,42 +28,6 @@ const DOCS = (() => {
   return out;
 })();
 
-function Page({ x, y, rot = 0, scale = 1, opacity = 1, color = c.dim, fill = c.bg3 }: {
-  x: number; y: number; rot?: number; scale?: number; opacity?: number; color?: string; fill?: string;
-}) {
-  return (
-    <g transform={`translate(${x} ${y}) rotate(${rot}) scale(${scale})`} opacity={opacity}>
-      <rect x={-17} y={-22} width={34} height={44} rx={4} fill={fill} stroke={color} strokeWidth={2} />
-      {[-10, -1, 8].map((ly, i) => (
-        <line key={ly} x1={-9} x2={i === 2 ? 3 : 9} y1={ly} y2={ly} stroke={color} strokeWidth={2.5} strokeLinecap="round" />
-      ))}
-    </g>
-  );
-}
-
-function Label({ x, y, opacity, children }: { x: number; y: number; opacity: number; children: string }) {
-  return (
-    <div style={{ position: "absolute", left: x, top: y, opacity, color: c.dim, fontSize: 27, whiteSpace: "nowrap" }}>{children}</div>
-  );
-}
-
-function Bubble({ y, mine, opacity, shift = 0, children }: {
-  y: number; mine?: boolean; opacity: number; shift?: number; children: React.ReactNode;
-}) {
-  return (
-    <div
-      style={{
-        position: "absolute", top: y + shift, [mine ? "right" : "left"]: 0, maxWidth: 470, opacity,
-        padding: "20px 26px", borderRadius: 22, [mine ? "borderBottomRightRadius" : "borderBottomLeftRadius"]: 5,
-        background: mine ? c.line : c.bg2, border: `2px solid ${mine ? c.line : c.line2}`,
-        color: c.text, fontSize: 32, lineHeight: 1.3,
-      }}
-    >
-      {children}
-    </div>
-  );
-}
-
 function Chat({ t, now }: { t: number; now: number }) {
   const moved = ramp(t, T.move, T.move + 1.3);
   const first = ramp(t, 3.5, 3.9) * (1 - ramp(t, T.answer, T.answer + 0.4));
@@ -125,11 +46,7 @@ function Chat({ t, now }: { t: number; now: number }) {
         How long do I have to return a jacket?
       </Bubble>
       <Bubble y={154} opacity={Math.min(1, typing)}>
-        <span style={{ display: "flex", gap: 10, padding: "13px 4px" }}>
-          {[0, 1, 2].map((i) => (
-            <span key={i} style={{ width: 13, height: 13, borderRadius: 9, background: c.dim, opacity: 0.35 + 0.65 * Math.max(0, Math.sin(now * 7 - i)) }} />
-          ))}
-        </span>
+        <Dots now={now} />
       </Bubble>
       <Bubble y={154} opacity={first}>
         You have{" "}
@@ -222,15 +139,7 @@ function Library({ t, now }: { t: number; now: number }) {
     <>
       <Label x={1290} y={BOX.y - 50 - 66} opacity={show * (1 - ending)}>Your documents</Label>
       <svg width={1920} height={1080} style={{ position: "absolute", inset: 0 }}>
-        {/* the chart: rings and hour marks */}
-        <g opacity={show * (1 - ending * 0.5)} stroke={c.line} fill="none" strokeWidth={2}>
-          {[120, 220, 320].map((r) => <circle key={r} cx={HUB.x} cy={HUB.y} r={r} />)}
-          <g transform={`rotate(${now * 0.8} ${HUB.x} ${HUB.y})`}>
-            {Array.from({ length: 24 }, (_, i) => (
-              <line key={i} x1={HUB.x} x2={HUB.x} y1={HUB.y - 320} y2={HUB.y - (i % 6 ? 310 : 298)} transform={`rotate(${i * 15} ${HUB.x} ${HUB.y})`} />
-            ))}
-          </g>
-        </g>
+        <Chart x={HUB.x} y={HUB.y} now={now} opacity={show * (1 - ending * 0.5)} />
         {ring > 0 && ring < 360 && (
           <circle cx={HUB.x} cy={HUB.y} r={ring} fill="none" stroke={c.yellow} strokeWidth={4} opacity={1 - ring / 360} />
         )}
@@ -265,10 +174,7 @@ function Library({ t, now }: { t: number; now: number }) {
           );
         })}
         {/* the question, as the star everything is measured from */}
-        <g transform={`translate(${mix(BOX.x + BOX.w - 60, HUB.x, ask)} ${mix(BOX.y + 60, HUB.y, ask) - Math.sin(ask * Math.PI) * 70}) scale(${2.1 * ramp(t, T.search, T.search + 0.3)})`}>
-          <path transform="translate(-12 -12)" fill={c.yellow}
-            d="M12 1.5C12.9 8 16 11.1 22.5 12C16 12.9 12.9 16 12 22.5C11.1 16 8 12.9 1.5 12C8 11.1 11.1 8 12 1.5Z" />
-        </g>
+        <Star {...fly({ x: BOX.x + BOX.w - 60, y: BOX.y + 60 }, HUB, ask)} scale={2.1 * ramp(t, T.search, T.search + 0.3)} />
       </svg>
       {MATCHES.map((m, i) => (
         <div key={m.name} style={{ position: "absolute", left: m.x - 130, width: 260, top: m.y + m.label, textAlign: "center", fontSize: 25, color: i ? c.blue : c.yellow, fontWeight: i ? 400 : 600, opacity: ramp(t, T.search + 2.9 + i * 0.25, T.search + 3.4 + i * 0.25) * (1 - ending) }}>
@@ -279,18 +185,9 @@ function Library({ t, now }: { t: number; now: number }) {
   );
 }
 
-/** `at` shows one fixed moment, in seconds. */
-export const RagPreface: React.FC<{ at?: number; voice?: Voice }> = ({ at, voice }) => {
-  useFonts();
-  const { fps } = useVideoConfig();
-  const frame = useCurrentFrame();
-  const now = at ?? frame / fps;
-  const cues = voice?.cues ?? silentCues;
-  const t = storyTime(now, cues);
-  const ending = ramp(t, T.title - 0.3, T.title + 0.5);
-  const title = ramp(t, T.title + 0.4, T.title + 1.2);
+export function Scene({ t, now, ending }: SceneProps) {
   return (
-    <AbsoluteFill style={{ background: c.bg, fontFamily: body, color: c.text }}>
+    <>
       <Library t={t} now={now} />
       <AbsoluteFill style={{ opacity: 1 - ending }}>
         <Prompt t={t} />
@@ -302,39 +199,9 @@ export const RagPreface: React.FC<{ at?: number; voice?: Voice }> = ({ at, voice
         <Chat t={t} now={now} />
         <PolicySlip t={t} />
       </AbsoluteFill>
-
-      {voice && cues.map((cue, i) => {
-        const frames = Math.max(1, Math.round((cue.to - cue.from) * fps));
-        const first = Math.round(cue.from * fps);
-        return (
-          <Sequence key={i} from={Math.round(cue.start * fps)} durationInFrames={frames} layout="none">
-            <Audio src={staticFile(voice.audioSrc)} startFrom={first} endAt={first + frames} />
-          </Sequence>
-        );
-      })}
-
-      {CAPTIONS.map(([first, last, text]) => {
-        const a = cues[first].start + 0.1;
-        const o = between(now, a, cues[last].start + cues[last].length, 0.4);
-        return o > 0 && (
-          <div key={a} style={{ position: "absolute", left: 120, right: 120, top: 876, maxWidth: 1500, opacity: o, fontFamily: display, fontSize: 50, lineHeight: 1.25, fontWeight: 500, textWrap: "balance" } as React.CSSProperties}>
-            {text}
-          </div>
-        );
-      })}
-
-      <div style={{ position: "absolute", left: 120, top: 330, width: 1060, opacity: title, transform: `translateY(${(1 - title) * 20}px)` }}>
-        <div style={{ fontFamily: display, fontSize: 104, lineHeight: 1.06, fontWeight: 600, letterSpacing: "-0.015em" }}>Retrieval-augmented generation</div>
-        <div style={{ marginTop: 34, fontSize: 42, lineHeight: 1.4, color: "#cdd6ed", textWrap: "balance", opacity: ramp(t, T.title + 1.2, T.title + 1.9) } as React.CSSProperties}>
-          Find the right passages first. Then let the model answer from them.
-        </div>
-        <div style={{ marginTop: 64, display: "flex", alignItems: "center", gap: 14, fontFamily: display, fontSize: 34, fontWeight: 500, opacity: ramp(t, T.title + 1.9, T.title + 2.5) }}>
-          <span style={{ color: c.yellow, display: "flex" }}><NovaMark size={40} /></span>Novacademy
-        </div>
-      </div>
-    </AbsoluteFill>
+    </>
   );
-};
+}
 
 /** The pages again, drawn over the prompt while they travel into it. */
 function Overlay({ t, now }: { t: number; now: number }) {
