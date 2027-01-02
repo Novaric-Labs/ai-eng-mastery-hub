@@ -1,8 +1,8 @@
-// Sample of the redesigned RAG preface. Everything stays in out/ and public/.
-//   node scripts/rag-sample.mjs --sheets                     review pictures only
-//   node scripts/rag-sample.mjs                              silent video
-//   node scripts/rag-sample.mjs --test-voice                 tones instead of speech; no key, no cost
-//   node --env-file=.env scripts/rag-sample.mjs --voice      ElevenLabs narration
+// Animated, narrated prefaces. Everything stays in out/stories/ and public/stories/.
+//   node scripts/story.mjs embed --sheets                     review pictures, every 2.5 seconds
+//   node scripts/story.mjs embed                              silent video
+//   node scripts/story.mjs embed --test-voice                 tones instead of speech; no key, no cost
+//   node --env-file=.env scripts/story.mjs embed --voice      ElevenLabs narration
 import { execFileSync } from "node:child_process";
 import crypto from "node:crypto";
 import fs from "node:fs";
@@ -12,10 +12,13 @@ import { bundle } from "@remotion/bundler";
 import { ensureBrowser, renderMedia, renderStill, selectComposition } from "@remotion/renderer";
 
 const ROOT = path.resolve(fileURLToPath(import.meta.url), "../..");
-const PUB = path.join(ROOT, "public", "rag-sample");
-const out = (f) => path.join(ROOT, "out", "rag-sample", f);
+const PUB = path.join(ROOT, "public", "stories");
+const out = (f) => path.join(ROOT, "out", "stories", f);
+const story = process.argv[2];
+const read = (f) => JSON.parse(fs.readFileSync(path.join(ROOT, "src", "stories", f), "utf8"));
 const has = (flag) => process.argv.includes(flag);
-const { lines, end, voice: narrator } = JSON.parse(fs.readFileSync(path.join(ROOT, "src", "rag", "narration.json"), "utf8"));
+const { lines, end } = read(`${story}/script.json`);
+const narrator = read("voice.json");
 const text = lines.map((l) => l.say).join(" ");
 fs.mkdirSync(PUB, { recursive: true });
 fs.mkdirSync(out(""), { recursive: true });
@@ -77,7 +80,7 @@ async function narrate() {
   } else console.log("using the saved recording");
   const a = JSON.parse(fs.readFileSync(json, "utf8"));
   if (a?.characters.join("") !== text) throw new Error(`The timings in ${json} do not match the script.`);
-  return { audioSrc: `rag-sample/${id}.mp3`, cues: toCues(a.character_start_times_seconds, a.character_end_times_seconds, silenceFinder(mp3)) };
+  return { audioSrc: `stories/${id}.mp3`, cues: toCues(a.character_start_times_seconds, a.character_end_times_seconds, silenceFinder(mp3)) };
 }
 
 /** 14 characters a second, with a different tone for each line and silence after it. */
@@ -93,22 +96,22 @@ function testVoice() {
   cues.forEach((c, i) => {
     for (let n = Math.ceil((c.from + 0.05) * rate); n < (c.to - 0.3) * rate; n++) wav.writeInt16LE(Math.round(8000 * Math.sin((2 * Math.PI * (300 + i * 100) * n) / rate)), 44 + n * 2);
   });
-  fs.writeFileSync(path.join(PUB, "test.wav"), wav);
-  return { audioSrc: "rag-sample/test.wav", cues };
+  fs.writeFileSync(path.join(PUB, `${story}-test.wav`), wav);
+  return { audioSrc: `stories/${story}-test.wav`, cues };
 }
 
 const stamp = (s) => new Date(Math.round(s * 1000)).toISOString().slice(11, 23);
 const mode = has("--voice") ? "voice" : has("--test-voice") ? "test" : "silent";
 const voice = mode === "voice" ? await narrate() : mode === "test" ? testVoice() : undefined;
 const inputProps = voice ? { voice } : {};
-const name = { voice: `rag-preface-${narrator.name}`, test: "rag-preface-test", silent: "rag-preface-sample" }[mode];
+const name = mode === "voice" ? story : `${story}-${mode}`;
 if (voice) {
   fs.writeFileSync(out(`${name}.json`), JSON.stringify(voice, null, 1));
   fs.writeFileSync(out(`${name}.en.vtt`), "WEBVTT\n\n" + voice.cues.map((c, i) => `${stamp(c.start)} --> ${stamp(c.start + c.to - c.from)}\n${lines[i].say}\n`).join("\n"));
 }
 
 await ensureBrowser();
-const serveUrl = await bundle({ entryPoint: path.join(ROOT, "src", "rag", "index.tsx"),
+const serveUrl = await bundle({ entryPoint: path.join(ROOT, "src", "stories", "index.tsx"),
   // Fonts travel inside the bundle, so no frame has to wait for them to download.
   webpackOverride: (config) => ({
     ...config,
@@ -116,13 +119,16 @@ const serveUrl = await bundle({ entryPoint: path.join(ROOT, "src", "rag", "index
   }),
 });
 if (has("--sheets")) {
-  const sheets = [[1.6, 3, 4.4, 7.5, 10.8, 13], [17.2, 19.5, 22, 24.8, 26, 28.5], [30, 31.2, 33, 35, 38, 44]];
+  const given = process.argv.find((a) => a.startsWith("--at="))?.slice(5).split(",").map(Number);
+  const moments = given ?? Array.from({ length: Math.ceil(end / 2.5) }, (_, i) => Math.min(end - 0.1, i * 2.5 + 1.5));
+  const sheets = Array.from({ length: Math.ceil(moments.length / 6) }, (_, i) => moments.slice(i * 6, i * 6 + 6));
   await Promise.all(sheets.map(async (at, i) => {
-    const composition = await selectComposition({ serveUrl, id: "Sheet", inputProps: { at } });
-    await renderStill({ composition, serveUrl, inputProps: { at }, output: out(`sheet${i + 1}.jpg`), imageFormat: "jpeg", jpegQuality: 85 });
+    const inputProps = { id: story, at };
+    const composition = await selectComposition({ serveUrl, id: "Sheet", inputProps });
+    await renderStill({ composition, serveUrl, inputProps, output: out(`${story}-sheet${i + 1}.jpg`), imageFormat: "jpeg", jpegQuality: 85 });
   }));
 } else {
-  const composition = await selectComposition({ serveUrl, id: "RagPreface", inputProps });
+  const composition = await selectComposition({ serveUrl, id: story, inputProps });
   await renderMedia({ composition, serveUrl, inputProps, codec: "h264", muted: !voice, crf: 18, outputLocation: out(`${name}.mp4`) });
   console.log(`${name}.mp4: ${(composition.durationInFrames / composition.fps).toFixed(1)} s`);
 }

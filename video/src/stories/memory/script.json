@@ -1,0 +1,16 @@
+{
+  "title": "Memory systems",
+  "tagline": "The hard part is choosing what to remember.",
+  "end": 47,
+  "lines": [
+    { "at": 0, "say": "On Monday, Maya tells your assistant: I'm vegetarian.", "caption": "On Monday, Maya tells your assistant, “I'm vegetarian.”", "land": { "word": "I'm", "at": 1.2 } },
+    { "at": 4.5, "say": "On Friday, it suggests steak!", "caption": "On Friday, it suggests steak.", "land": { "word": "steak", "at": 6.6 } },
+    { "at": 9, "say": "Nothing is broken. The model keeps nothing when a conversation ends.", "caption": "Nothing is broken. The model keeps nothing when a conversation ends." },
+    { "at": 14, "say": "So give it a notebook. Save the facts that matter, and add them to the next prompt.", "caption": "Save the facts that matter, and add them to the next prompt." },
+    { "at": 20.5, "say": "But be careful what goes in it!", "caption": "Choose carefully what goes into the notebook." },
+    { "at": 23, "say": "Maya pastes in a scam email, just to ask if it's real.", "caption": "Maya pastes in a scam email to ask whether it's real." },
+    { "at": 28, "say": "Save those words as a fact, and the scammer is now in your memory.", "caption": "If you save its words as a fact, the scammer is now in your memory." },
+    { "at": 33, "say": "So save only what people say about themselves. Then let them see it, fix it, or delete it.", "caption": "Save only what people say about themselves, and let them see, fix or delete it." },
+    { "at": 41, "say": "That's a memory system. Remembering is easy. The hard part is choosing what to remember." }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "title": "Vector databases",
+  "tagline": "A fast search index, not the home of your data.",
+  "end": 46,
+  "lines": [
+    { "at": 0, "say": "You have fifty million passages, and one question.", "caption": "You have 50 million passages and one question." },
+    { "at": 4, "say": "Check every single one, and your answer is perfect. But your user is still waiting.", "caption": "Checking every passage gives a perfect answer, but it takes too long." },
+    { "at": 9.5, "say": "A vector database takes a shortcut. It links each passage to its neighbors.", "caption": "A vector index links each passage to its neighbors." },
+    { "at": 14.5, "say": "Then a search hops from link to link, straight toward the closest match!", "caption": "A search hops along those links toward the closest match." },
+    { "at": 20, "say": "It's incredibly fast. But sometimes it misses one.", "caption": "It's very fast, but it can miss a good match.", "land": { "word": "misses", "at": 22.4 } },
+    { "at": 25, "say": "So measure it! Run the same questions through an exact search, and compare.", "caption": "Compare it with an exact search to see how much it misses." },
+    { "at": 30, "say": "And never keep your only copy of the text in the index.", "caption": "Never keep your only copy of the text in the index." },
+    { "at": 34, "say": "Store the originals somewhere safe, and you can rebuild the index whenever you need to.", "caption": "Store the originals somewhere safe, so that you can rebuild the index." },
+    { "at": 40.5, "say": "That's a vector database. It's a fast way to search your data, not the place where your data lives." }
+  ]
+}
