@@ -70,10 +70,6 @@ export type Activity = { ask: string } & (
 export type Step = {
   title: string;
   scene: string;
-  q: string;
-  /** [option, feedback when picked] */
-  o: [string, string][];
-  a: number;
   say: string;
   try?: Activity;
   key: string;

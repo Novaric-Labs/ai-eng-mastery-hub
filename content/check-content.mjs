@@ -76,9 +76,7 @@ for (const { course, json } of picked) {
   for (const [id, steps] of Object.entries(d.STEPS || {})) {
     steps.forEach((s, i) => {
       const at = `${course} STEPS.${id}[${i}]`;
-      for (const k of ['title', 'scene', 'q', 'say', 'key']) if (!s[k]) fails.push(`${at}: ${k} is missing`);
-      if (!(s.o?.length > 1) || s.o.some((o) => o.length !== 2 || !o[0] || !o[1])) fails.push(`${at}: every option needs text and feedback`);
-      if (!s.o?.[s.a]) fails.push(`${at}: the answer is not one of the options`);
+      for (const k of ['title', 'scene', 'say', 'key']) if (!s[k]) fails.push(`${at}: ${k} is missing`);
       if (s.try?.kind === 'compare') {
         const keys = s.try.groups.reduce((acc, g) => acc.flatMap((a) => g.opts.map((_, n) => [...a, n])), [[]]).map((k) => k.join('-'));
         for (const k of keys) if (!s.try.views[k]?.items?.length || !s.try.views[k].note) fails.push(`${at}: no view for choice ${k}`);

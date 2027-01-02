@@ -135,13 +135,6 @@ a:hover { text-decoration: underline; }
 .page .ls-title { margin: 0 0 12px; font-family: var(--font-display); font-size: clamp(24px, 4vw, 30px); font-weight: 600; line-height: 1.2; color: var(--text); text-wrap: balance; }
 .ls-title:focus { outline: none; }
 .page .ls-scene { margin-bottom: 20px; font-size: 18px; line-height: 1.55; }
-.page .ls-q { margin-bottom: 10px; font-size: 17px; font-weight: 700; color: var(--text); }
-.ls-opt { align-items: center; font-size: 16px; }
-.ls-mark { display: grid; place-items: center; flex: none; width: 20px; height: 20px; border: 1.5px solid var(--border2); border-radius: 50%; }
-.opt.right .ls-mark { background: var(--green); border-color: var(--green); color: var(--on-accent); }
-.opt.wrong .ls-mark { background: var(--red); border-color: var(--red); color: var(--on-accent); }
-.page .ls-feedback { margin: 4px 0 8px; font-size: 16px; color: var(--text); }
-.page .ls-feedback:empty { margin: 0; }
 .page .ls-say { margin: 22px 0; font-size: 17px; line-height: 1.6; }
 .ls-say b { color: var(--text); }
 .ls-try { padding: 20px; border: 1px solid var(--border); border-radius: var(--r-xl); background: var(--bg2); }

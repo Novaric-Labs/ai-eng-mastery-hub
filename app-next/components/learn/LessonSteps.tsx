@@ -6,8 +6,8 @@ import { useCourseStore } from "./StoreProvider";
 import Html from "./Html";
 import type { Activity, Step } from "@/lib/course";
 
-// A lesson taught one idea at a time: a situation, a guess, then the
-// explanation with something to try. Which step the learner reached is saved.
+// A lesson taught one idea at a time: a problem, a short explanation, then
+// something to try. Which step the learner reached is saved.
 export default function LessonSteps({
   id,
   steps,
@@ -27,8 +27,6 @@ export default function LessonSteps({
     quizLength: s.course.quizzes[id]?.length ?? 0,
   }));
   const [at, setAt] = useState(() => (read ? 0 : Math.min(done, steps.length - 1)));
-  const [picked, setPicked] = useState<Record<number, number>>({});
-  const [skipped, setSkipped] = useState<Record<number, boolean>>({});
   const heading = useRef<HTMLHeadingElement>(null);
   const moved = useRef(false);
 
@@ -44,10 +42,6 @@ export default function LessonSteps({
   };
 
   const step = steps[at];
-  const choice = picked[at];
-  const answered = choice !== undefined;
-  const shown = answered ? choice : skipped[at] ? step.a : undefined; // whose feedback to show
-  const open = shown !== undefined || at < done || read;
   const last = at === steps.length - 1;
 
   const next = () => {
@@ -83,60 +77,26 @@ export default function LessonSteps({
       <h3 className="ls-title" ref={heading} tabIndex={-1}>{step.title}</h3>
       <p className="ls-scene">{step.scene}</p>
 
-      <p className="ls-q" id={`ls-q-${at}`}>{step.q}</p>
-      <div role="group" aria-labelledby={`ls-q-${at}`}>
-        {step.o.map(([text], n) => {
-          const state = shown === undefined ? "" : n === step.a ? " right" : n === choice ? " wrong" : "";
-          return (
-            <button
-              type="button"
-              key={n}
-              className={`opt ls-opt${state}`}
-              aria-pressed={choice === n}
-              onClick={() => setPicked((p) => ({ ...p, [at]: n }))}
-            >
-              <span className="ls-mark" aria-hidden>
-                {state === " right" && <Check size={16} strokeWidth={2.5} />}
-                {state === " wrong" && <X size={16} strokeWidth={2.5} />}
-              </span>
-              {text}
-            </button>
-          );
-        })}
-      </div>
-      <p className="ls-feedback" aria-live="polite" aria-atomic="true">
-        {answered ? step.o[choice][1] : skipped[at] ? `The answer is “${step.o[step.a][0]}”.` : ""}
+      <Html as="p" className="ls-say" html={step.say} />
+      {at === 0 && intro}
+      {step.try && <Try key={at} activity={step.try} />}
+      <p className="ls-key">
+        <Star size={20} strokeWidth={1.75} aria-hidden />
+        <span>{step.key}</span>
       </p>
-      {!open && (
-        <button type="button" className="tablink" onClick={() => setSkipped((s) => ({ ...s, [at]: true }))}>
-          Skip the question
-        </button>
-      )}
-
-      {open && (
-        <>
-          <Html as="p" className="ls-say" html={step.say} />
-          {at === 0 && intro}
-          {step.try && <Try key={at} activity={step.try} />}
-          <p className="ls-key">
-            <Star size={20} strokeWidth={1.75} aria-hidden />
-            <span>{step.key}</span>
-          </p>
-          <div className="ls-nav">
-            {at > 0 && (
-              <button type="button" className="btn ghost" onClick={() => goTo(at - 1)}>Back</button>
-            )}
-            {!(last && read) && (
-              <button type="button" className="btn" onClick={next}>{last ? "Finish lesson" : "Next step"}</button>
-            )}
-            {last && read && quizLength > 0 && (
-              <button type="button" className="btn" onClick={() => startQuiz(id)}>
-                Take the {quizLength}-question quiz
-              </button>
-            )}
-          </div>
-        </>
-      )}
+      <div className="ls-nav">
+        {at > 0 && (
+          <button type="button" className="btn ghost" onClick={() => goTo(at - 1)}>Back</button>
+        )}
+        {!(last && read) && (
+          <button type="button" className="btn" onClick={next}>{last ? "Finish lesson" : "Next step"}</button>
+        )}
+        {last && read && quizLength > 0 && (
+          <button type="button" className="btn" onClick={() => startQuiz(id)}>
+            Take the {quizLength}-question quiz
+          </button>
+        )}
+      </div>
     </section>
   );
 }
