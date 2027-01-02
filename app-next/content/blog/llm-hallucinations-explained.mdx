@@ -1,0 +1,94 @@
+---
+title: "LLM Hallucinations Explained: Why AI Makes Things Up (and How to Reduce It)"
+description: "LLMs sometimes state falsehoods with total confidence. Here's why that happens, what it looks like in practice, and the concrete techniques that actually reduce it."
+date: "2026-12-01"
+author: "Novacademy"
+tags: ["LLM", "Hallucinations", "Fundamentals"]
+draft: false
+---
+
+You ask an LLM to summarize a research paper. It gives you a crisp, confident summary — and cites a study that doesn't exist. No hedging. No "I'm not sure." Just a clean, well-formatted lie.
+
+This is **hallucination**: when a language model generates text that sounds plausible but isn't grounded in reality. It's one of the first things people run into when they go beyond toy demos, and it's the first thing they want to fix.
+
+Here's what's actually happening — and what you can do about it.
+
+## Why LLMs hallucinate
+
+LLMs don't retrieve facts the way a search engine does. They don't have a database of verified statements. They learned statistical patterns across a massive amount of text, and at inference time they're generating the *most likely next token* given everything so far.
+
+That means:
+
+- If a plausible-sounding fact often appears in a certain context, the model will generate it — even if the specific claim is wrong.
+- The model has no internal signal for "I know this" vs. "I'm pattern-matching here." It generates both kinds of output with equal confidence.
+- Longer, more complex queries give the model more surface area to drift.
+
+The model isn't lying. It doesn't have intentions. It's completing a sequence, and sometimes the completion that *reads like a good answer* isn't a *true* answer.
+
+## What hallucinations look like in practice
+
+Hallucinations aren't random noise — they tend to cluster around a few patterns:
+
+**Fabricated specifics.** Real names, fake details. The model knows a person is real and fills in plausible (but wrong) publication dates, job titles, or quotes.
+
+**Confident extrapolation.** The model knows a topic well enough to sound authoritative, then extends slightly beyond what it actually learned — generating a "fact" that fits the pattern but isn't real.
+
+**Citation invention.** Ask for sources and many models will invent plausible-sounding paper titles, journal names, and author lists. The structure is correct; the content is fabricated.
+
+**Contradiction within a single response.** A long answer can state something in paragraph two that contradicts paragraph five — the model isn't tracking truth, it's tracking coherence at the sentence level.
+
+## What actually reduces hallucinations
+
+There's no switch that turns hallucinations off. But a few techniques reliably move the needle.
+
+### 1. Ground the model in a retrieved context
+
+This is the core insight behind [RAG (retrieval-augmented generation)](/blog/what-is-rag): instead of asking the model to recall facts from training, you *hand it the facts* in the prompt. When a model is asked to answer only from provided text, hallucination rates drop significantly — because it's now reading, not recalling.
+
+```text
+System: Answer only using the context below. If the answer isn't in the context, say "I don't know."
+Context: [retrieved documents]
+User: [question]
+```
+
+The key phrase is "if the answer isn't in the context, say 'I don't know.'" Without that instruction, models will often fill gaps rather than admit uncertainty.
+
+### 2. Ask for citations and check them
+
+Requiring the model to quote the specific passage it used to answer forces it to anchor each claim. It won't eliminate fabrication, but it makes the output auditable — you can programmatically verify that the quoted text actually appears in the source.
+
+### 3. Use temperature to your advantage
+
+Higher temperature = more creative, more likely to stray. For factual retrieval tasks, keep temperature low (0–0.3). For creative tasks where hallucination is acceptable (brainstorming, drafting), higher is fine.
+
+### 4. Add a verification step
+
+In a [workflow or agent](/blog/agents-vs-workflows), you can add a second model call whose only job is to check the first answer against the retrieved context:
+
+| Step | Model call | Purpose |
+|---|---|---|
+| 1 | Generate answer | Produce initial response from context |
+| 2 | Verify answer | Check each claim against source passages |
+| 3 | Revise or flag | Fix unsupported claims or return "uncertain" |
+
+This costs more, but for high-stakes domains (legal, medical, finance) the tradeoff is usually worth it.
+
+### 5. Constrain the output format
+
+Structured outputs — asking the model to return JSON with specific keys — reduce hallucination because the model has less room to wander. A free-form answer lets the model fill paragraphs; a schema with defined fields keeps it focused.
+
+> Rule of thumb: **the vaguer the prompt, the more the model fills gaps with plausible-sounding invention. Specific instructions and constrained formats give hallucination less room to hide.**
+
+## When it matters most
+
+Not all hallucinations are equally costly.
+
+In a customer-facing FAQ bot, one wrong answer can mislead real users. In an internal draft-writing tool, a small factual error a human will catch is a minor inconvenience. The right level of mitigation depends on the stakes.
+
+Before you over-engineer a verification pipeline, ask: what actually breaks if the model is wrong here? In many cases, human review and clear attribution ("this answer was generated by AI") is sufficient. In others, grounded retrieval and explicit verification are non-negotiable.
+
+The common mistake is building for the worst case first. Start with RAG and a clear system prompt, measure your actual error rate on real examples, and add more layers only where the data says you need them.
+
+---
+
+Hallucination is a real limitation, not a flaw that will be patched away. Learning to design around it — with the right retrieval setup, prompts, and verification steps — is a core AI engineering skill. If you want to build that foundation from scratch, our [courses](/pricing) cover it end to end: from chunking and retrieval to the eval harnesses that show you where your system is actually failing.
