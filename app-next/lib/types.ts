@@ -8,6 +8,7 @@ export type ProgressState = {
   cards?: Record<string, { box: number; due: string }>;
   scen?: Record<string, "nailed" | "partial" | "missed">;
   scennote?: Record<string, string>;
+  steps?: Record<string, number>; // steps completed per step-by-step lesson
   visits?: string[];
   act?: string[];
   toured?: boolean; // legacy single-tour flag (superseded by `tours`)
