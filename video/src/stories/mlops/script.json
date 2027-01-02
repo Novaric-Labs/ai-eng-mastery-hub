@@ -1,0 +1,15 @@
+{
+  "title": "Running AI in production",
+  "tagline": "“OK” means that it's running. It doesn't mean that it's right.",
+  "end": 46,
+  "lines": [
+    { "at": 0, "say": "A library's assistant says you can keep a book for six weeks. The real limit is three!", "caption": "A library's assistant says “six weeks”, but the real limit is three.", "land": { "word": "three", "at": 4.8 } },
+    { "at": 6.2, "say": "For weeks, the control room stays calm. Answers are fast, nothing crashes, and every light says OK.", "caption": "For weeks, the control room stays calm, because every light says “OK”." },
+    { "at": 13, "say": "Then the visitors show up, and they're not happy!", "caption": "Then the visitors show up, and they're not happy." },
+    { "at": 16.6, "say": "The lights weren't lying. They just never asked if the answers were right.", "caption": "The lights never asked whether the answers were right." },
+    { "at": 21.6, "say": "So add one more light. Pick a few real answers at random, and let a second model grade them.", "caption": "So add a light for quality. A second model grades a few real answers, picked at random." },
+    { "at": 28.2, "say": "And the new light is red! Only seventy-one percent are right, and the target is ninety.", "caption": "Only 71% of the answers are right, and the target is 90%." },
+    { "at": 34.2, "say": "Don't sound the alarm for every bad answer. Watch the average over several days.", "caption": "Don't sound the alarm for every bad answer. Watch the average over several days." },
+    { "at": 39.8, "say": "That's running AI in production. OK means that it's running. It doesn't mean that it's right." }
+  ]
+}

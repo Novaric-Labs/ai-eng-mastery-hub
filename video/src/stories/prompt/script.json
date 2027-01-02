@@ -1,0 +1,16 @@
+{
+  "title": "Prompt engineering",
+  "tagline": "Tell the model what you would tell a skilled colleague on their first day.",
+  "end": 46,
+  "lines": [
+    { "at": 0, "say": "You ask a model for a product description of lavender.", "caption": "You ask a model to write a product description for lavender." },
+    { "at": 4, "say": "And you get a hundred and eighty words of poetry!", "caption": "You get 180 words of poetry.", "land": { "word": "hundred", "at": 4.8 } },
+    { "at": 8, "say": "But the plant label only has room for thirty. And how much sun does it need? The poem doesn't say.", "caption": "The plant label has room for 30 words, and the poem never says how much sun it needs." },
+    { "at": 15, "say": "The model can write. It just didn't know about the label, because you never told it.", "caption": "The model can write, but nobody told it about the label." },
+    { "at": 21, "say": "So think of a skilled colleague on their first day. What would they ask you?", "caption": "Think of a skilled colleague on their first day. What would they ask you?" },
+    { "at": 26.5, "say": "Who will read it? How long can it be? What must it include? Where will it go?", "caption": "They would ask about the reader, the length, the content and the place." },
+    { "at": 32, "say": "Put those answers in your prompt.", "caption": "Put those answers in your prompt." },
+    { "at": 35.5, "say": "It's the same model. But this time, it fits!", "caption": "It's the same model, but this time the text fits the label.", "land": { "word": "fits", "at": 38.4 } },
+    { "at": 40, "say": "That's prompt engineering. The model could always do the work. Now it knows what the work is." }
+  ]
+}

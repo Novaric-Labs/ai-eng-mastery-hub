@@ -1,0 +1,17 @@
+{
+  "title": "Choosing a model",
+  "tagline": "You can't choose a model forever, so make choosing easy.",
+  "end": 45.6,
+  "lines": [
+    { "at": 0, "say": "Your booking assistant works beautifully. Then an email arrives.", "caption": "Your booking assistant works well, and then an email arrives." },
+    { "at": 4.3, "say": "The model behind it stops working in sixty days!", "caption": "The model behind it will stop working in 60 days.", "land": { "word": "sixty", "at": 6.2 } },
+    { "at": 8, "say": "Its name is written in fourteen places in your code, and you have to change every one.", "caption": "Its name is in 14 places in your code, and you have to change every one." },
+    { "at": 13.6, "say": "Miss just one, and that part goes dead!", "caption": "If you miss one, that part stops working.", "land": { "word": "dead", "at": 15.5 } },
+    { "at": 17, "say": "So send every request through one switchboard instead.", "caption": "Send every request through one switchboard instead. It's often called a gateway." },
+    { "at": 21.2, "say": "Before you switch, run your own real cases on the new model.", "caption": "Before you switch, run your own real cases on the new model." },
+    { "at": 25.6, "say": "It gets two wrong! So fix those prompts while you still have time.", "caption": "It gets two wrong, so fix those prompts while you still have time.", "land": { "word": "two", "at": 26.1 } },
+    { "at": 30.6, "say": "Then move one wire, and your whole assistant is on the new model.", "caption": "Then move one wire, and the whole assistant is on the new model." },
+    { "at": 35.4, "say": "Another email will come one day. This time, you're ready!", "caption": "Another email will come one day, and this time you're ready." },
+    { "at": 39.8, "say": "That's how you choose a model. You can't choose one forever, so make choosing easy." }
+  ]
+}

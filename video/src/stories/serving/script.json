@@ -1,0 +1,15 @@
+{
+  "title": "Serving your own model",
+  "tagline": "Don't just ask if the model fits. Ask how many people fit beside it.",
+  "end": 45.5,
+  "lines": [
+    { "at": 0, "say": "Five people try your chatbot, and the demo is perfect!", "caption": "Five people try your chatbot, and the demo is perfect." },
+    { "at": 3.8, "say": "On launch day, twenty people paste in long contracts, and most of them get a blank screen!", "caption": "On launch day, 20 people paste in long contracts, and most of them get a blank screen." },
+    { "at": 10, "say": "So look inside the chip's memory. The model takes up a lot of it, but that part never grows.", "caption": "In the chip's memory, the model takes up a lot of space, but it never grows." },
+    { "at": 16.2, "say": "The rest is for notes, because the model keeps some on every conversation. Five short chats fit easily.", "caption": "The model also keeps notes on every conversation. Five short chats fit easily." },
+    { "at": 23, "say": "But long contracts need far more notes! Seven people fill the space, and the other thirteen wait.", "caption": "Long contracts need far more notes, so seven people fill the space and 13 wait." },
+    { "at": 29.5, "say": "You can limit the length, store the notes in fewer bits, or add a second chip.", "caption": "You can limit the length, store the notes in fewer bits, or add a second chip." },
+    { "at": 35.2, "say": "And plan for your busiest hour, not for the demo.", "caption": "Plan for your busiest hour, not for the demo." },
+    { "at": 39, "say": "That's serving a model. Don't just ask if it fits. Ask how many people fit beside it." }
+  ]
+}

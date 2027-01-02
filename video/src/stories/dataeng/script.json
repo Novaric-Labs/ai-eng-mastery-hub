@@ -1,0 +1,17 @@
+{
+  "title": "Data engineering",
+  "tagline": "A model can't make up for text that your pipeline lost.",
+  "end": 47,
+  "lines": [
+    { "at": 0, "say": "A customer asks your assistant: is this hedge safe for my dog?", "caption": "A customer asks, “Is this hedge safe for my dog?”" },
+    { "at": 4.2, "say": "It says yes. But that's wrong!", "caption": "The assistant says yes, but that's wrong.", "land": { "word": "wrong", "at": 5.8 } },
+    { "at": 7.5, "say": "So you buy a stronger model. It gives the same wrong answer, in a nicer sentence.", "caption": "A stronger model gives the same wrong answer in a nicer sentence." },
+    { "at": 13, "say": "The supplier's sheet did warn about dogs. So where did the warning go?", "caption": "The supplier's sheet did warn about dogs, so where did the warning go?" },
+    { "at": 18, "say": "Follow the sheet down the line. One machine collects it, and the next one reads it.", "caption": "One program collects the sheet, and the next one reads it." },
+    { "at": 23.5, "say": "And right there, the warning falls off!", "caption": "Right there, the warning falls off.", "land": { "word": "falls", "at": 25.2 } },
+    { "at": 27, "say": "Nothing reports an error. Everything after that machine, even the best model, works without it.", "caption": "Nothing reports an error, and every later step works without the warning." },
+    { "at": 33.5, "say": "Fix that one step, and the warning makes it through.", "caption": "Fix that one step, and the warning makes it through." },
+    { "at": 37.5, "say": "Now even your old model gets it right!", "caption": "Now even the old model gets it right." },
+    { "at": 41, "say": "That's your data pipeline. Before you blame the model, look at what it was given." }
+  ]
+}

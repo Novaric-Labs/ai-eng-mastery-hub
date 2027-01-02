@@ -1,0 +1,16 @@
+{
+  "title": "Multi-agent systems",
+  "tagline": "Split the reading. Don't split the letter.",
+  "end": 45,
+  "lines": [
+    { "at": 0, "say": "A family of four needs rail passes for six countries.", "caption": "A family of four needs rail passes for six countries." },
+    { "at": 4, "say": "Your agent reads two hundred web pages to compare them.", "caption": "Your agent reads 200 web pages to compare them." },
+    { "at": 8.2, "say": "The family's note gets buried, and it picks passes for one adult!", "caption": "The family's note gets buried, and the agent picks passes for one adult.", "land": { "word": "one adult", "at": 11.2 } },
+    { "at": 13.2, "say": "So bring in a team. Six workers each read about one country, at their own desks.", "caption": "Six workers each read about one country, at their own desks." },
+    { "at": 18.8, "say": "Each one sends back a single card, and the lead agent can see the note again.", "caption": "Each one sends back a single card, and the lead agent can see the note again." },
+    { "at": 24.6, "say": "Now you ask the same team to write one letter of apology.", "caption": "Now you ask the same team to write one letter of apology." },
+    { "at": 28.6, "say": "Four workers write a paragraph each, and the letter says sorry three times!", "caption": "Four workers write a paragraph each, and the letter says sorry three times." },
+    { "at": 33.6, "say": "Each paragraph depends on the one before, so one agent should write them all.", "caption": "Each paragraph depends on the one before, so one agent should write them all." },
+    { "at": 39.4, "say": "That's a multi-agent system. Split the reading. Don't split the letter." }
+  ]
+}

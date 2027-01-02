@@ -1,0 +1,16 @@
+{
+  "title": "Evals",
+  "tagline": "Don't ask whether it feels better. Ask what broke.",
+  "end": 45,
+  "lines": [
+    { "at": 0, "say": "You've improved the prompt for a vet clinic's assistant.", "caption": "You've improved the prompt for a vet clinic's assistant." },
+    { "at": 3.8, "say": "You try three questions, and all three answers are better. So you release it!", "caption": "You try three questions, and all three answers are better. So you release it." },
+    { "at": 9.2, "say": "Then a dog eats chocolate. The old prompt said to call right away. The new one doesn't!", "caption": "Then a dog eats chocolate. The old prompt said to call right away, and the new one doesn't." },
+    { "at": 15.4, "say": "Three good answers can't tell you what broke.", "caption": "Three good answers can't tell you what broke." },
+    { "at": 18.8, "say": "So save forty real questions, and give the same ones to both prompts.", "caption": "So save 40 real questions, and give the same ones to both prompts." },
+    { "at": 23.4, "say": "The old prompt gets thirty-four right. The new one gets thirty-four right. It's a tie!", "caption": "The old prompt gets 34 right, and so does the new one. It's a tie." },
+    { "at": 29.4, "say": "But look where the red cards are now. Everyday questions improved, and four emergencies broke.", "caption": "But the red cards have moved. Everyday questions improved, and four emergencies broke." },
+    { "at": 35.6, "say": "So hold the release, and fix those four first.", "caption": "So hold the release, and fix those four first." },
+    { "at": 39, "say": "That's an eval. Don't ask whether it feels better. Ask what broke." }
+  ]
+}

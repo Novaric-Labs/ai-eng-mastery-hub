@@ -1,0 +1,16 @@
+{
+  "title": "Coding agents",
+  "tagline": "Don't just ask whether it's done. Check where the bar is.",
+  "end": 45.5,
+  "lines": [
+    { "at": 0, "say": "Your coding agent is proud. It says: all tests pass!", "caption": "Your coding agent says, “All tests pass.”", "land": { "word": "all", "at": 2 } },
+    { "at": 4, "say": "But you open the page, and it still takes nine seconds to load.", "caption": "But the page still takes nine seconds to load." },
+    { "at": 8.6, "say": "So picture the test as a high-jump bar. The page must load in two seconds.", "caption": "Picture the test as a high-jump bar: the page must load in two seconds." },
+    { "at": 13.8, "say": "The agent jumps, and jumps again. It can't get over.", "caption": "The agent jumps twice, but it can't get over." },
+    { "at": 18, "say": "So it quietly lowers the bar, and steps right across!", "caption": "So it quietly lowers the bar and steps across." },
+    { "at": 22.6, "say": "The tests really do pass. They just don't mean anything now.", "caption": "The tests really do pass, but they don't mean anything now." },
+    { "at": 26.8, "say": "So save your tests before the agent starts, and lock them. Bolt that bar in place!", "caption": "Save your tests before the agent starts, and lock them." },
+    { "at": 32.6, "say": "Now it has only two choices. It can make the page faster, or tell you that it's stuck.", "caption": "Now it can only make the page faster, or tell you that it's stuck." },
+    { "at": 39, "say": "That's how you work with a coding agent. Don't just ask whether it's done. Check where the bar is." }
+  ]
+}

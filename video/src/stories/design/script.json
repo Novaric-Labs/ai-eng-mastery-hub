@@ -1,0 +1,17 @@
+{
+  "title": "AI system design",
+  "tagline": "The model writes the answer. You build everything that keeps it working.",
+  "end": 43,
+  "lines": [
+    { "at": 0, "say": "Your restaurant demo books a table, and everybody claps!", "caption": "Your restaurant demo books a table, and everybody claps." },
+    { "at": 4.2, "say": "Then you launch, and real guests arrive.", "caption": "Then you launch, and real guests arrive." },
+    { "at": 7.4, "say": "They all ask when you open, and you pay for the same answer a thousand times.", "caption": "They all ask when you open, and you pay for the same answer a thousand times." },
+    { "at": 12.4, "say": "So save that answer, and use it again.", "caption": "So save that answer in a cache, and use it again." },
+    { "at": 15.6, "say": "Next, the assistant gives out a guest's phone number!", "caption": "Next, the assistant gives out a guest's phone number.", "land": { "word": "phone", "at": 17.6 } },
+    { "at": 19.6, "say": "So check every answer before it goes out.", "caption": "So check every answer before it goes out." },
+    { "at": 22.8, "say": "Then, on Friday night, the model goes down.", "caption": "Then, on Friday night, the model goes down.", "land": { "word": "down", "at": 24.4 } },
+    { "at": 26, "say": "But you planned for that. The gateway notices, and a simple booking form takes over. Guests still get their tables!", "caption": "The gateway notices, and a simple booking form takes over. Guests still get their tables." },
+    { "at": 33.4, "say": "The model was only ever one of the boxes.", "caption": "The model was only ever one of the boxes." },
+    { "at": 36.8, "say": "That's system design. The model writes the answer. You build everything that keeps it working." }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "title": "Tool calling",
+  "tagline": "The model asks. Your code makes sure it happens once.",
+  "end": 49.4,
+  "lines": [
+    { "at": 0, "say": "A customer returns some shoes, and your assistant asks for an eighty dollar refund.", "caption": "A customer returns some shoes, and your assistant asks for an $80 refund." },
+    { "at": 5.6, "say": "The payment company sends the money, but its reply gets lost!", "caption": "The payment company sends the money, but its reply gets lost.", "land": { "word": "lost", "at": 8.8 } },
+    { "at": 9.8, "say": "Your system hears nothing, so it tries again.", "caption": "Your system hears nothing, so it tries again." },
+    { "at": 13, "say": "Out goes another eighty dollars! The customer gets paid twice.", "caption": "Another $80 goes out, and the customer is paid twice.", "land": { "word": "twice", "at": 15.9 } },
+    { "at": 17.3, "say": "Silence doesn't mean that nothing happened.", "caption": "A missing reply doesn't mean that nothing happened." },
+    { "at": 20.3, "say": "So your code gives the refund a label, and puts it on every try.", "caption": "So your code gives the refund a label, and puts it on every try." },
+    { "at": 24.7, "say": "The first try pays, and the payment company remembers the label.", "caption": "The first try pays, and the payment company remembers the label." },
+    { "at": 29.1, "say": "The reply gets lost again. But now the second try has the same label, so the door stays shut!", "caption": "The reply gets lost again, but the second try has the same label, so the door stays shut.", "land": { "word": "door", "at": 34 } },
+    { "at": 35.4, "say": "The money stays put, and the first answer comes back.", "caption": "No more money goes out, and the first answer comes back." },
+    { "at": 39.1, "say": "Just label the refund, not the order. One order can have two refunds.", "caption": "Label the refund, not the order, because one order can have two refunds." },
+    { "at": 43.8, "say": "That's tool calling. The model asks. Your code makes sure it happens once." }
+  ]
+}

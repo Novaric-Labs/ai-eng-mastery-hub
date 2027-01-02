@@ -1,0 +1,16 @@
+{
+  "title": "Multimodal systems",
+  "tagline": "First ask what a page is. Then decide how to read it.",
+  "end": 48,
+  "lines": [
+    { "at": 0, "say": "A vet searches the clinic's files for a penicillin allergy.", "caption": "A vet searches the clinic's files for “penicillin allergy”." },
+    { "at": 4, "say": "Nothing! But Biscuit the dog has one, and the file is right there.", "caption": "The search finds nothing, but Biscuit has that allergy and the file is right there." },
+    { "at": 9, "say": "So hold two pages up to the light.", "caption": "Hold two pages up to the light." },
+    { "at": 12.5, "say": "This one was typed on a computer. Under the surface, the real letters are stored in the file.", "caption": "This page was typed on a computer, so the real letters are stored in the file." },
+    { "at": 18.5, "say": "But Biscuit's page was scanned. It's only a photo, so there are no words to search!", "caption": "Biscuit's page was scanned. It's only a photo, so there are no words to search." },
+    { "at": 24.5, "say": "A vision model can read both. But then you pay it to read words that you already have.", "caption": "A vision model can read both, but you'd pay it to read words you already have." },
+    { "at": 31, "say": "So sort the pages first. Copy the text where it exists, and let the vision model read the photos.", "caption": "Sort first. Copy the text where it exists, and let the vision model read the photos." },
+    { "at": 37.8, "say": "And now the vet finds Biscuit's allergy!", "caption": "Now the vet finds Biscuit's allergy." },
+    { "at": 41.5, "say": "That's the first rule of multimodal systems. Ask what a page is, and then decide how to read it." }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "title": "Context engineering",
+  "tagline": "Give the model everything it needs for this question, and little else.",
+  "end": 47,
+  "lines": [
+    { "at": 0, "say": "A tax adviser asks: can this client claim a home office?", "caption": "A tax adviser asks whether a client can claim a home office this year." },
+    { "at": 4.2, "say": "The answer is in your files. But the model can't see your files! So it guesses.", "caption": "The answer is in your files, but the model can't see them, so it guesses.", "land": { "word": "guesses", "at": 8 } },
+    { "at": 10, "say": "Apart from its training, it only has what you put on its desk.", "caption": "Apart from its training, the model only has what you put on its desk." },
+    { "at": 14.5, "say": "So, to be safe, you pile on all sixty documents.", "caption": "To be safe, you pile on all 60 documents." },
+    { "at": 19, "say": "Now the right page is buried, and it uses an old letter, with the rules from the wrong year!", "caption": "Now the right page is buried, and the model uses old rules from the wrong year.", "land": { "word": "old", "at": 21.4 } },
+    { "at": 26, "say": "More paper didn't help. Models get less accurate as the pile grows.", "caption": "Models become less accurate as the amount of text grows." },
+    { "at": 31, "say": "So clear the desk. Keep this year's rules, and the client's form.", "caption": "Clear the desk, and keep only this year's rules and the client's form." },
+    { "at": 36.5, "say": "Two documents, and the answer is right!", "caption": "With only two documents, the answer is right." },
+    { "at": 40.5, "say": "That's context engineering. A model works with what's on its desk. You choose what goes there." }
+  ]
+}

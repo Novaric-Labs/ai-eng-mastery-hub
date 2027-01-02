@@ -1,0 +1,16 @@
+{
+  "title": "Fine-tuning",
+  "tagline": "Teach the model a new job, and check that it kept the old ones.",
+  "end": 46,
+  "lines": [
+    { "at": 0, "say": "An AI model sorts a company's messages. Before each one, it reads the same page of examples.", "caption": "Before an AI model sorts each message, it reads the same page of examples." },
+    { "at": 6.2, "say": "That's half a million times a day, and you pay every time!", "caption": "That's 500,000 times a day, and you pay every time." },
+    { "at": 10.2, "say": "First, try a better prompt, and caching. If the cost is still a problem, you can fine-tune.", "caption": "Try a better prompt and caching first. If the cost is still a problem, you can fine-tune." },
+    { "at": 16.2, "say": "One way leaves the big model as it is, and trains a small part that clips on.", "caption": "One way leaves the big model as it is, and trains a small part that clips on." },
+    { "at": 21.5, "say": "Now it sorts without the page!", "caption": "Now it sorts without the page." },
+    { "at": 24.5, "say": "But look! Another light just went dark.", "caption": "But another light just went dark.", "land": { "word": "dark", "at": 26.4 } },
+    { "at": 27.7, "say": "Training on one narrow job can weaken what the model could already do.", "caption": "Training on one narrow job can weaken what the model could already do." },
+    { "at": 32.7, "say": "So test every old skill too. If one drops, mix in general examples, and train again.", "caption": "Test every old skill too. If one drops, mix in general examples and train again." },
+    { "at": 39, "say": "That's fine-tuning. Teach it the new job, and check that it kept the old ones." }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "title": "Voice agents",
+  "tagline": "On the phone, a good answer also has to be on time.",
+  "end": 46,
+  "lines": [
+    { "at": 0, "say": "A caller asks your voice agent: when will my taxi get here?", "caption": "A caller asks, “When will my taxi get here?”" },
+    { "at": 4, "say": "The agent knows the answer. But for three whole seconds, the line is silent!", "caption": "The agent knows the answer, but the line is silent for three seconds.", "land": { "word": "three", "at": 5.8 } },
+    { "at": 9.5, "say": "Hello? Are you there? And the caller hangs up.", "caption": "“Hello? Are you there?” The caller hangs up.", "land": { "word": "hangs", "at": 12 } },
+    { "at": 13.5, "say": "So what took so long? Every reply is a relay race.", "caption": "Every reply is a relay race." },
+    { "at": 17, "say": "One runner turns speech into text. The next writes the answer. The last one says it aloud.", "caption": "One runner turns speech into text, the next writes the answer, and the last says it aloud." },
+    { "at": 23, "say": "And each one stands still until the runner before has finished!", "caption": "Each one stands still until the runner before has finished." },
+    { "at": 27.5, "say": "But nobody has to wait that long. Pass on the first sentence while the rest is still being written.", "caption": "Pass on the first sentence while the rest is still being written." },
+    { "at": 34.5, "say": "Now the voice starts early, and the caller hears an answer in about a second!", "caption": "Now the caller hears an answer in about a second." },
+    { "at": 40, "say": "That's a voice agent. On the phone, a good answer also has to be on time." }
+  ]
+}
